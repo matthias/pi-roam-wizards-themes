@@ -13,7 +13,10 @@ const LINE = "var(--semantic-color-border-primary)";
 
 const outline = (color: string) => `box-shadow: inset 0 0 0 1px var(--semantic-color-${color});`;
 
-/** The rows of the sidebar are buttons too, but stay rows. The rows of a list with lines between them fill the space from
+/** A page whose message field is one surface with what is around it sets `--wizards-field-edge: none` and
+ * `--wizards-field: transparent` around it (`sheet.ts` has the other one).
+ *
+ * The rows of the sidebar are buttons too, but stay rows. The rows of a list with lines between them fill the space from
  * line to line, so their corners are square. */
 export const SHAPE_CSS = `${SHAPED} {
 	--wizards-font-heading: "Space Grotesk", var(--primitive-font-family-sans-serif);
@@ -46,7 +49,7 @@ ${PIXELS} :is(button, a)[data-hierarchy="primary"]:not([data-icon-button]):activ
 ${PIXELS} .wizards-ui { ${appFonts(PIXEL)} --radius: 0px; --radius-button: 0px; }
 ${PIXELS} .wizards-ui :is(button, input, textarea, [class*="rounded"], [class*="ui-card"]) { border-radius: 0; }
 ${OUTLINED} [data-hierarchy="secondary"] { ${outline("border-primary")} }
-${OUTLINED} [data-composer-field] { ${outline("border-primary")} }
+${OUTLINED} [data-composer-field] { box-shadow: var(--wizards-field-edge, inset 0 0 0 1px var(--semantic-color-border-primary)); }
 ${OUTLINED}:root:root aside[data-coding-sidebar] [data-coding-item] > div:has([data-active]):not(:has([data-coding-item])) { ${outline("border-primary")} }
 ${OUTLINED}[${STYLE_ATTRIBUTE}="rounded"] [data-coding-app="desktop"] > main { box-shadow: 0 0 0 1px var(--semantic-color-border-secondary); }
 ${OUTLINED} .wizards-ui {

@@ -115,7 +115,7 @@ ${LIST} > :first-child {
 	mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
 }
 ${LIST} > [aria-hidden="true"], ${HERE} [data-main-foot] > :has([data-coding-here], [data-subagents-bar])::before { background: none; }
-${HERE} [data-composer-field] { background: var(--wizards-glass-field); }`;
+${HERE} [data-composer-field] { background: var(--wizards-field, var(--wizards-glass-field)); }`;
 
 /** Empty while all is as the plugin comes. */
 export function sheetOf(chosen: Chosen): string {

@@ -37,6 +37,7 @@ export type Shown = { readonly settings: BackgroundSettings; readonly palette: P
 
 /** Behind the page: below everything in it, and in nobody's way. */
 export function PageScene({ isPlayed, ...shown }: Shown & { readonly isPlayed: boolean }) {
+	// Other plugins ask for `canvas[data-wizards-scene]` to know that there is a background: the name stays.
 	return createPortal(
 		<SceneCanvas
 			{...shown}
