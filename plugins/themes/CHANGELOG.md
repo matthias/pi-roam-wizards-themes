@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- The small pictures of Sky, Snowy mountains, Open sea and Under water in the menu and the settings show the whole background, not only its colors.
+- A background of your own with the speed at 0 shows all of it too.
+
 ## [0.1.4] - 2026-12-29
 
 ### Changed
