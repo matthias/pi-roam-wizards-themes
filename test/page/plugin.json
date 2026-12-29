@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "test.page",
+	"version": "0.1.0",
+	"title": "Page",
+	"description": "A page as the wizards apps have it, for the tests of Themes."
+}

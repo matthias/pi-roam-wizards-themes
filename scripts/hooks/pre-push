@@ -1,0 +1,10 @@
+#!/bin/sh
+# Refuses to push commits that show a private e-mail address. To turn it on: git config core.hooksPath scripts/hooks
+while read -r _ sha _ _; do
+	case $sha in *[!0]*) ;; *) continue ;; esac # a branch that is deleted
+	found=$(git log --format='%h %ae %ce' "$sha" --not --remotes | grep -vE '^[^ ]+( ([^ ]+@users\.noreply|noreply@)\.?github\.com){2}$')
+	[ -z "$found" ] && continue
+	echo "Not pushed. These commits have an address that isn't a GitHub noreply address:" >&2
+	echo "$found" | head -5 | cut -d' ' -f1 >&2
+	exit 1
+done

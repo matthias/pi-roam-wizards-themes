@@ -1,0 +1,59 @@
+// A Pi with Themes and two pages in a place, open in a browser.
+
+import { cpSync, rmSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { BACKGROUND_CONTEXT as context, type ThingId, type WorkspaceId } from "@earendil-works/pi-roam/v1";
+import {
+	type OpenedPage,
+	openPage,
+	owner,
+	Place,
+	TEST_PLACES,
+	targetPath,
+	thingsStore,
+	type Viewport,
+} from "@earendil-works/pi-roam/v1/testing";
+import { PageKind } from "./page/contract.ts";
+
+const HERE = fileURLToPath(new URL("./", import.meta.url));
+
+/** The plugin's folder alone, as people get it: nothing from the repository around it can be reached. */
+export function alone(name: string): string {
+	const to = `${HERE}../.data/${name}`;
+	rmSync(to, { recursive: true, force: true });
+	cpSync(`${HERE}../plugins/themes`, to, { recursive: true });
+	return to;
+}
+
+export type World = {
+	readonly page: OpenedPage;
+	/** The path of a page. */
+	path(): string;
+	close(): Promise<void>;
+};
+
+export async function openWorld(viewport: Viewport): Promise<World> {
+	let path = "";
+	const page = await openPage(
+		{
+			plugins: [alone(`installed-${process.pid}`), `${HERE}page`, TEST_PLACES],
+			viewport,
+			colorScheme: "light",
+			as: async (server, ctx) => {
+				const person = await owner(server, ctx);
+				const by = { kind: "person", person: person.person } as const;
+				const store = await thingsStore(server.host, ctx);
+				const input = { kind: Place.name, workspace: store.pi, name: "Studio", input: {}, by };
+				const workspace: WorkspaceId = await store.makeWorkspace(input, ctx);
+				const make = (name: string): Promise<ThingId> =>
+					store.make({ kind: PageKind.name, workspace, name, input: {}, by }, ctx);
+				const thing = await make("First page");
+				await make("Second page");
+				path = targetPath([store.pi, workspace], { kind: "thing", workspace, thing });
+				return person;
+			},
+		},
+		context,
+	);
+	return { page, path: () => path, close: () => page.close(context) };
+}

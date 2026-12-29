@@ -1,0 +1,14 @@
+:root {
+	--ground: var(--wizards-page, oklch(1 0 0));
+}
+[data-wizards-dark] {
+	--ground: var(--semantic-color-background-canvas);
+}
+main:has([data-coding-hosted-view] .wizards-app):not(:has(main .wizards-app)) {
+	background: var(--ground);
+}
+.wizards-app {
+	--card: var(--wizards-card, oklch(0.978 0.004 80));
+	height: 100%;
+	background: var(--ground);
+}
