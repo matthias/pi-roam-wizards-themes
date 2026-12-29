@@ -20,7 +20,7 @@ pi-roam plugin install git:github.com/matthias/pi-roam-wizards-themes
 
 Both need git and no npm, so they work in the Mac app too. On a Mac without Apple's Command Line Tools, run `xcode-select --install` in Terminal first. **Check for updates** on the Plugins page finds new versions.
 
-What it does, and how to come from an older version: [plugins/themes](plugins/themes).
+What is new: [CHANGELOG](plugins/themes/CHANGELOG.md).
 
 ## Working on it
 

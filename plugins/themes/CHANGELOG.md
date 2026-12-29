@@ -4,7 +4,7 @@
 
 ### Changed
 
-- Themes has a place of its own on GitHub, `git:github.com/matthias/pi-roam-wizards-themes`. New versions come from there only. The README says how to change over; what you chose stays.
+- Themes has a place of its own on GitHub, `git:github.com/matthias/pi-roam-wizards-themes`. New versions come from there only.
 
 ## [0.1.3] - 2026-12-29
 
