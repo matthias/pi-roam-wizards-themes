@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "wizards.themes",
-	"version": "0.1.4",
+	"version": "0.1.5",
 	"title": "Themes",
 	"description": "Colors, fonts and moving backgrounds for Pi and the wizards apps in it. Everyone picks their own in the settings, under Themes.",
 	"icon": "draw"
