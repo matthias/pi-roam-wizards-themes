@@ -2,15 +2,26 @@
 
 Colors, fonts and moving backgrounds for all of Pi. Everyone picks their own in the settings, under Themes, or with a right click on the sidebar.
 
-It needs [Pi Roam](https://pi.dev/roam) 1.11 or newer.
+<img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/open-sea.webp" alt="A chat in Pi with the background Open sea: a lighthouse, a sailing boat and the sun low over the water">
+
+More pictures: [plugins/themes](plugins/themes).
 
 ## Install
 
-Press Cmd+K, type "plugins" and open the Plugins page. Choose **Add plugin**, paste this, press **Look up**, then **Install**:
+You need [Pi Roam](https://pi.dev/roam) 1.11 or newer, and git. No npm. On a Mac without git, macOS offers to install it, or you run `xcode-select --install` in Terminal.
 
-```text
-git:github.com/matthias/pi-roam-wizards-themes
-```
+If you use the wizards apps in version 0.1.3 or older, update them and restart Pi first.
+
+### By hand
+
+1. Press Cmd+K, type "plugins" and open the **Plugins** page.
+2. Choose **Add plugin** and paste this:
+
+   ```text
+   git:github.com/matthias/pi-roam-wizards-themes
+   ```
+
+3. Press **Look up**, then **Install**.
 
 Or in a terminal:
 
@@ -18,7 +29,31 @@ Or in a terminal:
 pi-roam plugin install git:github.com/matthias/pi-roam-wizards-themes
 ```
 
-Both need git and no npm, so they work in the Mac app too. On a Mac without Apple's Command Line Tools, run `xcode-select --install` in Terminal first. **Check for updates** on the Plugins page finds new versions.
+### By prompt
+
+Copy this into a chat in Pi:
+
+```text
+Please install the plugin Themes in this Pi.
+
+Source: git:github.com/matthias/pi-roam-wizards-themes
+
+Use Pi's own tool for installing plugins, pi__control__plugins__install, with exactly this source. Don't use shell commands, don't clone anything, and don't change other plugins or settings.
+
+If you don't have that tool, or aren't allowed to use it, stop and tell me so. Then give me these steps: open the Plugins page, choose Add plugin, paste the source, press Look up, then Install.
+
+If Pi refuses or asks for something, such as a restart, tell me what it says and wait for my answer.
+
+When it is installed, tell me where to find it: in the settings under Themes, or with a right click on an empty part of the sidebar.
+```
+
+The chat's agent needs the role **Work** on **This device**. Without it, Pi refuses, and you install by hand.
+
+### Then
+
+Open the settings and choose **Themes**, or right-click an empty part of the sidebar. Everyone picks their own.
+
+**Check for updates** on the Plugins page finds new versions.
 
 What is new: [CHANGELOG](plugins/themes/CHANGELOG.md).
 

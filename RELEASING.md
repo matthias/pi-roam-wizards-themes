@@ -62,5 +62,6 @@ Start from GitHub's `main`.
 `git:github.com/matthias/pi-roam-wizards-themes` names no branch, so Pi follows GitHub's default branch. That is `plugin`: the plugin alone, at the top and without a `package.json`, as Pi runs npm for any source that has one and the Mac app has none. Only a release writes to it, through `scripts/plugin-branch.sh`.
 
 - `plugin` stays the default branch. With `main` as the default, everybody's next update would ask for npm.
+- The README's pictures are on the branch `media`, so they aren't installed with the plugin.
 - Pull requests go to `main`; GitHub suggests `plugin`, so pick it: `gh pr create --base main`.
 - `git:github.com/matthias/pi-roam-wizards-themes@plugin` is the same.
