@@ -1,8 +1,8 @@
 # Themes for Pi Roam
 
-Colors, fonts and moving backgrounds for all of Pi. Everyone picks their own in the settings, under Themes, or with a right click on the sidebar.
+Colors, styles and fonts for all of Pi, and moving backgrounds if you like. Everyone picks their own in the settings, under Themes, or with a right click on the sidebar.
 
-<img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/open-sea.webp" alt="A chat in Pi with the background Open sea: a lighthouse, a sailing boat and the sun low over the water">
+<img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/top.webp" alt="A chat in Pi in the colors Petrol and the style Rounded: a plan for an online shop as a table, and a question about shipping">
 
 More pictures: [plugins/themes](plugins/themes).
 
