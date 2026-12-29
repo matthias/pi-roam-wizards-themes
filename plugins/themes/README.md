@@ -1,8 +1,8 @@
 # Themes
 
-Colors, fonts and moving backgrounds for all of [Pi Roam](https://pi.dev/roam) and the wizards apps in it. Everyone picks their own in the settings, under Themes, or with a right click on the sidebar.
+Colors, styles and fonts for all of [Pi Roam](https://pi.dev/roam) and the wizards apps in it, and moving backgrounds if you like. Everyone picks their own in the settings, under Themes, or with a right click on the sidebar.
 
-<img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/open-sea.webp" alt="A chat in Pi with the background Open sea: a lighthouse, a sailing boat and the sun low over the water">
+<img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/top.webp" alt="A chat in Pi in the colors Petrol and the style Rounded: a plan for an online shop as a table, and a question about shipping">
 
 ## Install
 
@@ -59,41 +59,75 @@ Open the settings and choose **Themes**, or right-click an empty part of the sid
 
 **Check for updates** on the Plugins page finds new versions.
 
+## Styles
+
+<table>
+<tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/style-rounded.webp" alt="Rounded: the page is set into the frame, with round corners"><br>Rounded</td>
+<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/style-pixel.webp" alt="Pixel: the same page with square corners and a fixed-width font"><br>Pixel</td>
+</tr>
+</table>
+
+The third style is Pi's own. Each goes with all the colors.
+
+## Colors
+
+<table>
+<tr>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-pi.webp" alt="A chat in Pi's own colors"><br>Pi</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-contrast.webp" alt="The same chat in High contrast: black on white with clear outlines"><br>High contrast</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-forest.webp" alt="The same chat in Forest, a light green"><br>Forest</td>
+</tr>
+<tr>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-ocean.webp" alt="The same chat in Ocean, a light blue"><br>Ocean</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-cobalt.webp" alt="The same chat in Cobalt, a strong blue"><br>Cobalt</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-violet.webp" alt="The same chat in Violet"><br>Violet</td>
+</tr>
+<tr>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-berry.webp" alt="The same chat in Berry, a dark red purple"><br>Berry</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-petrol.webp" alt="The same chat in Petrol, a dark blue green"><br>Petrol</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-brick.webp" alt="The same chat in Brick, a dark red brown"><br>Brick</td>
+</tr>
+<tr>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-own.webp" alt="The same chat in own colors, made from one orange"><br>Your own, made from one orange</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-pi-dark.webp" alt="The same chat in Pi's own colors in dark mode"><br>Pi, dark</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/color-contrast-dark.webp" alt="The same chat in High contrast in dark mode: white on black"><br>High contrast, dark</td>
+</tr>
+</table>
+
+All of them have a dark mode, and can follow your system.
+
+## The menu
+
+Right-click an empty part of the sidebar.
+
+<table>
+<tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/menu-style.webp" alt="The menu on the sidebar with color mode, colors, style, background, font and font size, and the styles opened beside it"><br>Color mode, colors, style, font and font size</td>
+<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/menu-background.webp" alt="The same menu with small pictures of the backgrounds opened beside it"><br>The backgrounds</td>
+</tr>
+</table>
+
+All of it is in the settings too, under **Themes**.
+
+<img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/settings.webp" alt="The settings under Themes: ten sets of colors, color mode and style">
+
 ## Backgrounds
 
 <table>
 <tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/sky.webp" alt="Sky: green hills, clouds, soap bubbles and a small whale behind a chat"><br>Sky</td>
-<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/snowy-mountains.webp" alt="Snowy mountains at night, with northern lights and a hut"><br>Snowy mountains</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/open-sea.webp" alt="Open sea: a lighthouse, a sailing boat and the sun low over the water"><br>Open sea</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/sky.webp" alt="Sky: green hills, clouds, soap bubbles and a small whale"><br>Sky</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/snowy-mountains.webp" alt="Snowy mountains at night, with northern lights and a hut"><br>Snowy mountains</td>
 </tr>
 <tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/under-water.webp" alt="Under water: plants, corals, fish and a jellyfish"><br>Under water</td>
-<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/curvy-road.webp" alt="Curvy road: a pixel car drives into the sunset"><br>Curvy road</td>
-</tr>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/space-arcade.webp" alt="Space arcade: pixel invaders and a planet with a ring"><br>Space arcade</td>
-<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/city.webp" alt="City: Vienna at dusk, with lit windows by the river"><br>City: follows the time of day where you are, or in a city you choose</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/under-water.webp" alt="Under water: plants, corals, fish and a jellyfish"><br>Under water</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/curvy-road.webp" alt="Curvy road: a pixel car drives into the sunset"><br>Curvy road</td>
+<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/city.webp" alt="City: Vienna at dusk, with lit windows by the river"><br>City, at the time of day where you are</td>
 </tr>
 </table>
 
-There are seven more, quieter ones, and you can make your own. Each works in light and dark, and you choose how much of it shows through. They stand still if your system asks for less motion.
-
-## Colors and styles
-
-<table>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/settings.webp" alt="The settings under Themes: ten sets of colors, color mode and style"><br>The settings</td>
-<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/menu.webp" alt="The menu on the sidebar: color mode, colors, style, background, font and font size"><br>Right click on the sidebar</td>
-</tr>
-</table>
-
-<table>
-<tr>
-<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/own-colors.webp" alt="A chat in own colors, made from one orange"><br>Your own colors</td>
-<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/high-contrast.webp" alt="A chat in high contrast: black on white with clear outlines"><br>High contrast</td>
-<td width="33%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/pixel.webp" alt="A chat in the style Pixel, in violet, with square corners and a fixed-width font"><br>The style Pixel</td>
-</tr>
-</table>
+There are eight more, most of them quieter, and you can make your own. You choose how much of it shows through. They stand still if your system asks for less motion.
 
 It needs no other plugin and works beside the [wizards apps](https://github.com/matthias/pi-roam-wizards-apps).
 
@@ -101,7 +135,7 @@ It needs no other plugin and works beside the [wizards apps](https://github.com/
 
 Type `pi` over some of the backgrounds, quickly and outside of any text field. Escape ends it. Space arcade and Curvy road can be played with the mouse or with the arrow keys and space.
 
-<img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/whale.webp" alt="The small whale is pulled back, leaps along a dotted line and opens the chat it lands on">
+<img width="420" src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/whale.webp" alt="The small whale is pulled back, leaps along a dotted line and opens the chat it lands on">
 
 ## License
 
