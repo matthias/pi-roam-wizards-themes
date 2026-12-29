@@ -75,6 +75,8 @@ export function SceneCanvas({
 	const moved = useRef(0);
 	/** Since when it is finished. Another scene or other colors start with plain colors again. */
 	const begun = useRef<{ readonly key: string; isAsked: boolean; since?: number }>({ key: "", isAsked: false });
+	/** Draws once more. A part that takes long is asked for once and may be finished after a change: then this is the new one. */
+	const again = useRef<() => void>(undefined);
 	useEffect(() => {
 		const at = canvas.current;
 		const pen = at?.getContext("2d", { alpha: false });
@@ -92,6 +94,7 @@ export function SceneCanvas({
 				if (timer === undefined && frame === undefined) draw();
 			});
 		};
+		again.current = askAgain;
 		const { ground, inks, shine, warm, deep } = palette;
 		const key = [settings.scene, ground, ...inks, shine, warm, deep].join();
 		if (begun.current.key !== key) begun.current = { key, isAsked: false };
@@ -124,7 +127,7 @@ export function SceneCanvas({
 				seed: settings.seed,
 				palette,
 				isPlayed,
-				again: askAgain,
+				again: () => again.current?.(),
 				...(spot && { spot, now: timeFor(place, spot, Date.now()) }),
 			};
 			// The plain colors are there at once; what takes longer comes after them.
@@ -134,7 +137,8 @@ export function SceneCanvas({
 			const now = performance.now();
 			drawn = now;
 			if (isWhole) start.since ??= now;
-			seen = start.since === undefined ? 0 : isStill.matches ? 1 : Math.min(1, (now - start.since) / FADE);
+			const isSudden = !isMoving || isStill.matches;
+			seen = start.since === undefined ? 0 : isSudden ? 1 : Math.min(1, (now - start.since) / FADE);
 			if (seen < 1) {
 				const colors = scene.plain?.(moment) ?? [ground, ground];
 				const plain = pen.createLinearGradient(0, 0, 0, height);
@@ -144,7 +148,8 @@ export function SceneCanvas({
 				pen.fillRect(0, 0, width, height);
 				pen.globalAlpha = 1;
 			}
-			if (!start.isAsked || (seen > 0 && seen < 1)) askAgain();
+			// Also at the very start of the fade: nothing else draws a scene that stands still.
+			if (!start.isAsked || (start.since !== undefined && seen < 1)) askAgain();
 			start.isAsked = true;
 		};
 		let last: number | undefined;
@@ -188,6 +193,7 @@ export function SceneCanvas({
 		document.addEventListener("visibilitychange", follow);
 		return () => {
 			stop();
+			again.current = undefined;
 			if (asked !== undefined) cancelAnimationFrame(asked);
 			size.disconnect();
 			isStill.removeEventListener("change", follow);
