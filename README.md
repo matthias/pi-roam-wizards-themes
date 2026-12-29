@@ -38,13 +38,19 @@ Please install the plugin Themes in this Pi.
 
 Source: git:github.com/matthias/pi-roam-wizards-themes
 
-Use Pi's own tool for installing plugins, pi__control__plugins__install, with exactly this source. Don't use shell commands, don't clone anything, and don't change other plugins or settings.
+Use Pi's own tool for installing plugins, pi__control__plugins__install, with
+exactly this source. Don't use shell commands, don't clone anything, and don't
+change other plugins or settings.
 
-If you don't have that tool, or aren't allowed to use it, stop and tell me so. Then give me these steps: open the Plugins page, choose Add plugin, paste the source, press Look up, then Install.
+If you don't have that tool, or aren't allowed to use it, stop and tell me so. Then
+give me these steps: open the Plugins page, choose Add plugin, paste the source,
+press Look up, then Install.
 
-If Pi refuses or asks for something, such as a restart, tell me what it says and wait for my answer.
+If Pi refuses or asks for something, such as a restart, tell me what it says and
+wait for my answer.
 
-When it is installed, tell me where to find it: in the settings under Themes, or with a right click on an empty part of the sidebar.
+When it is installed, tell me where to find it: in the settings under Themes, or
+with a right click on an empty part of the sidebar.
 ```
 
 The chat's agent needs the role **Work** on **This device**. Without it, Pi refuses, and you install by hand.
