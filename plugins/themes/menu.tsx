@@ -27,7 +27,7 @@ import { BackgroundChoice, useBackgroundName } from "./background-settings.tsx";
 import { Choices } from "./choices.tsx";
 import { usePlaceName } from "./city/city-fields.tsx";
 import { ColorField } from "./color-field.tsx";
-import { FontList, SizeStepper, useFontName } from "./font-choice.tsx";
+import { FontList, useFontName } from "./font-choice.tsx";
 import { SIDEBAR } from "./frame.ts";
 import { Monitor, Moon, Sun } from "./icons.tsx";
 import { messages } from "./messages.ts";
@@ -38,7 +38,6 @@ import {
 	type Choice,
 	CityChoice,
 	FontChoice,
-	FontSize,
 	Look,
 	MAKE,
 	Own,
@@ -193,9 +192,6 @@ export function walk(event: KeyPress<HTMLElement>): void {
 	if (!(target instanceof HTMLElement && menu.contains(target))) return;
 	const isRadio = target instanceof HTMLInputElement && target.type === "radio";
 	if (key === "Enter" && isRadio) target.click();
-	const steps = [...(target.closest(`.${styles.stepper}`)?.querySelectorAll<HTMLElement>("button") ?? [])];
-	if (steps.length > 0 && key === "ArrowLeft") steps[0]?.focus();
-	if (steps.length > 0 && key === "ArrowRight") steps.at(-1)?.focus();
 	const by = key === "ArrowDown" ? 1 : key === "ArrowUp" ? -1 : 0;
 	if (by === 0 || (target instanceof HTMLInputElement && target.type === "color")) return;
 	const group = isRadio ? target.closest("[role=radiogroup]") : null;
@@ -208,12 +204,8 @@ export function walk(event: KeyPress<HTMLElement>): void {
 		next.click();
 		return;
 	}
-	const stops = [
-		...menu.querySelectorAll<HTMLElement>(
-			`button:not(.${styles.stepper} button + button, .${styles.stepper} output ~ button), input:not([type=radio]), input:checked`,
-		),
-	];
-	stops.at((stops.indexOf(steps[0] ?? target) + by) % stops.length)?.focus();
+	const stops = [...menu.querySelectorAll<HTMLElement>("button, input:not([type=radio]), input:checked")];
+	stops.at((stops.indexOf(target) + by) % stops.length)?.focus();
 }
 
 /** Light, dark or as the system. */
@@ -250,13 +242,6 @@ export function ColorDots({ own, onPress }: { readonly own?: OwnColors; readonly
 			title={t("colors")}
 		/>
 	);
-}
-
-/** A menu keeps the size it opened in, so nothing moves away under the pointer. */
-export function useSteadyZoom(): number {
-	const [size] = usePreference(FontSize);
-	const [opened] = useState(size);
-	return opened / size;
 }
 
 /** What takes room, and so opens beside the menu. */
@@ -299,16 +284,14 @@ function usePieces(onLeave: () => void) {
 	return { pieces, go };
 }
 
-/** Style, background, font and size, and the way to all of it in the settings. */
+/** Style, background and font, and the way to all of it in the settings. */
 function ThemeRows({
 	onLeave,
 	onShow,
-	zoom,
 }: {
 	readonly onLeave: () => void;
 	/** Shows a piece another way than beside the menu. */
 	readonly onShow?: (piece: Piece) => void;
-	readonly zoom: number;
 }) {
 	const { t } = useMessages(messages);
 	const { pieces, go } = usePieces(onLeave);
@@ -318,14 +301,13 @@ function ThemeRows({
 	const nameOfFont = useFontName();
 	const nameOfBackground = useBackgroundName();
 	const opening = (piece: keyof Pieces, value: string) => (
-		<Opening {...pieces[piece]} onShow={onShow && (() => onShow(piece))} piece={piece} value={value} zoom={zoom} />
+		<Opening {...pieces[piece]} onShow={onShow && (() => onShow(piece))} piece={piece} value={value} />
 	);
 	return (
 		<>
 			{opening("style", t(style))}
 			{opening("background", nameOfBackground(background))}
 			{opening("font", nameOfFont(font))}
-			<SizeStepper />
 			<hr />
 			<button className={styles.entry} data-wizards-pick="all" onClick={() => go()} type="button">
 				{t("all")}
@@ -335,18 +317,15 @@ function ThemeRows({
 }
 
 /** The row of another menu that opens the choices about the theme beside it. */
-export function ThemesOpening({ onLeave, zoom }: { readonly onLeave: () => void; readonly zoom: number }) {
+export function ThemesOpening({ onLeave }: { readonly onLeave: () => void }) {
 	const { t } = useMessages(messages);
-	return (
-		<Opening content={<ThemeRows onLeave={onLeave} zoom={zoom} />} piece="themes" title={t("themes")} zoom={zoom} />
-	);
+	return <Opening content={<ThemeRows onLeave={onLeave} />} piece="themes" title={t("themes")} />;
 }
 
 function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
 	const { t } = useMessages(messages);
 	const [own, setOwn, problem] = useSlowPreference(Own);
 	const { pieces } = usePieces(onLeave);
-	const zoom = useSteadyZoom();
 	const [isNarrow] = useState(() => window.matchMedia(NARROW).matches);
 	/** Shown in place of the menu where it is narrow. */
 	const [shown, setShown] = useState<Piece>();
@@ -367,7 +346,7 @@ function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
 	if (shown !== undefined && shown !== "themes") {
 		const { title, content } = shown === "own" ? ownPiece : pieces[shown];
 		return (
-			<div className={styles.menu} data-wizards-flyout={shown} style={{ zoom }}>
+			<div className={styles.menu} data-wizards-flyout={shown}>
 				<button
 					className={`${styles.entry} ${styles.back}`}
 					data-wizards-pick="back"
@@ -383,7 +362,7 @@ function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
 		);
 	}
 	return (
-		<div className={styles.menu} style={{ zoom }}>
+		<div className={styles.menu}>
 			{collapse() === null ? null : (
 				<>
 					<button
@@ -415,11 +394,11 @@ function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
 				/>
 			</div>
 			<Popover.Root modal={false} popup={ownColor}>
-				<Beside anchor={colors} piece="own" title={ownPiece.title} zoom={zoom}>
+				<Beside anchor={colors} piece="own" title={ownPiece.title}>
 					{ownPiece.content}
 				</Beside>
 			</Popover.Root>
-			<ThemeRows onLeave={onLeave} onShow={isNarrow ? setShown : undefined} zoom={zoom} />
+			<ThemeRows onLeave={onLeave} onShow={isNarrow ? setShown : undefined} />
 		</div>
 	);
 }
@@ -430,14 +409,12 @@ function Opening({
 	title,
 	value,
 	content,
-	zoom,
 	onShow,
 }: {
 	readonly piece: Piece;
 	readonly title: string;
 	readonly value?: string;
 	readonly content: ReactNode;
-	readonly zoom: number;
 	readonly onShow?: (() => void) | undefined;
 }) {
 	const popup = usePopup();
@@ -470,7 +447,7 @@ function Opening({
 			>
 				{row}
 			</Popover.Trigger>
-			<Beside onClose={() => popup.onOpenChange(false)} piece={piece} title={title} zoom={zoom}>
+			<Beside onClose={() => popup.onOpenChange(false)} piece={piece} title={title}>
 				{content}
 			</Beside>
 		</Popover.Root>
@@ -485,14 +462,12 @@ const isRow = (target: EventTarget, menu: Element) =>
 function Beside({
 	piece,
 	title,
-	zoom,
 	anchor,
 	onClose,
 	children,
 }: {
 	readonly piece: Piece;
 	readonly title: string;
-	readonly zoom: number;
 	readonly anchor?: RefObject<HTMLElement | null>;
 	readonly onClose?: () => void;
 	readonly children: ReactNode;
@@ -524,9 +499,7 @@ function Beside({
 						onClose?.();
 					}}
 				>
-					<div className={`${styles.menu} ${styles.beside}`} style={{ zoom }}>
-						{children}
-					</div>
+					<div className={`${styles.menu} ${styles.beside}`}>{children}</div>
 				</Popover.Popup>
 			</Popover.Positioner>
 		</Popover.Portal>

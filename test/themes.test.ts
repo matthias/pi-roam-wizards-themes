@@ -251,8 +251,6 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	await page.open(world!.path());
 	await once("the same at the next visit", `${side} !== null && ${top} === 8 && ${width} < 80`);
 	await choose("pi.chrome.theme", "dark", `document.documentElement.dataset.colorScheme === "dark"`);
-	const box = () => js<number>(`${menu}.offsetWidth`);
-	const before = await box();
 	await choose(
 		"background",
 		"sea",
@@ -263,14 +261,7 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 		offeredScenes().length,
 		"every background as a picture",
 	);
-	const bigger = `Number.parseFloat(getComputedStyle(document.documentElement).fontSize)`;
-	const size = await js<number>(bigger);
-	await once("larger", `(document.querySelector('[data-font-step="1"]').click(), ${bigger} > ${size})`);
-	assert.equal(await box(), before, "it stays as large");
-	await once(
-		"the size as before",
-		`(${bigger} > ${size} && document.querySelector('[data-font-step="-1"]').click(), ${bigger} === ${size})`,
-	);
+	assert.equal(await js(`document.querySelector("[data-font-step]")`), null, "the size is in the settings alone");
 	// The sidebar is a sheet of its own over a background, as far from the window's edge as the page.
 	const sheets = await js<string>(
 		`[${side}, ${side}.parentElement.querySelector(":scope > main")].map((e) => [e.getBoundingClientRect().top, innerHeight - e.getBoundingClientRect().bottom, getComputedStyle(e).borderRadius].join()).join("|")`,
