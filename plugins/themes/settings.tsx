@@ -4,14 +4,16 @@
 import { EditIcon, ErrorLine, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { Theme as Scheme } from "@earendil-works/pi-roam/v1/web/chrome";
 import { type PreferenceSectionProps, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
+import { AvatarSection } from "./avatar/editor.tsx";
 import { BackgroundSection } from "./background-settings.tsx";
-import { Choices } from "./choices.tsx";
+import { Choices, OnOff } from "./choices.tsx";
 import { ColorField } from "./color-field.tsx";
 import { facesOf, useFontName } from "./font-choice.tsx";
 import { FONT_NAMES, FONTS, type FontName, SIZES } from "./fonts.ts";
 import { ALargeSmall, Contrast } from "./icons.tsx";
 import { messages } from "./messages.ts";
 import {
+	AVATAR,
 	CHOICES,
 	FontChoice,
 	FontSize,
@@ -26,7 +28,6 @@ import {
 } from "./preference.ts";
 import { Preview } from "./preview.tsx";
 import { useAskedDark } from "./scheme.ts";
-import { FIELD_CHOICES } from "./seasons/match.ts";
 import styles from "./settings.module.css";
 import { lookOf } from "./sheet.ts";
 import { useSlowPreference } from "./slow-set.ts";
@@ -36,7 +37,6 @@ export function ThemesSection({ piece, onPiece }: PreferenceSectionProps) {
 	const [look] = usePreference(Look);
 	const [style] = usePreference(Style);
 	const [own, setOwn, problem] = useSlowPreference(Own);
-	const [field] = usePreference(MessageField);
 	const isDark = useAskedDark();
 	const nameOf = useFontName();
 	return (
@@ -112,16 +112,11 @@ export function ThemesSection({ piece, onPiece }: PreferenceSectionProps) {
 			/>
 			<div className={styles.apart}>
 				<BackgroundSection isAsked={piece[0] === MAKE} isDark={isDark} onAnswered={() => onPiece([], "replace")} />
-				<Choices
-					icon={<EditIcon />}
-					label={(value) => t(value)}
-					options={FIELD_CHOICES}
-					preference={MessageField}
-					title={t("messageField")}
-				>
-					{field === "match" ? <span className={styles.note}>{t("matchWhat")}</span> : null}
-				</Choices>
+				<OnOff icon={<EditIcon />} preference={MessageField} title={t("messageField")}>
+					<span className={styles.note}>{t("messageFieldWhat")}</span>
+				</OnOff>
 			</div>
+			<AvatarSection isAsked={piece[0] === AVATAR} />
 		</div>
 	);
 }

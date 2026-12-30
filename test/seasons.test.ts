@@ -1,50 +1,43 @@
-// The seasons on the message field: which one it gets, and that they are only there for who asked.
+// The seasons on the message field: which one it gets with which background, and that they can be turned off.
 
 import assert from "node:assert/strict";
 import { after, it } from "node:test";
-import { readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
 import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
-import { SHIPPED } from "../plugins/themes/backgrounds.ts";
+import { isNewYearTime, OWN_SCENES, offeredScenes, SHIPPED } from "../plugins/themes/backgrounds.ts";
 import { MessageField } from "../plugins/themes/preference.ts";
-import { DRESSES, SEASONS, type Season, seasonAt, seasonOf } from "../plugins/themes/seasons/match.ts";
+import { DRESS_OF } from "../plugins/themes/seasons/match.ts";
 import { yearOf } from "../plugins/themes/seasons/newyear.ts";
 import { openWorld, type World } from "./world.ts";
 
 let world: World | undefined;
 after(() => world?.close());
 
-it("fits the background, else the season of the year", () => {
-	const summer = new Date(2026, 6, 15);
-	assert.equal(MessageField.default, "none");
-	assert.equal(readPreferenceValue(MessageField, { version: MessageField.version, value: "hail" }), "none");
-	assert.equal(seasonOf("none", SHIPPED.mountains, summer), undefined);
-	assert.equal(seasonOf("leaves", SHIPPED.mountains, summer), "leaves");
-	assert.equal(seasonOf("match", SHIPPED.mountains, summer), "snow");
-	assert.equal(seasonOf("match", SHIPPED.reef, summer), "water");
-	assert.equal(seasonOf("match", SHIPPED.sky, summer), "flowers");
-	assert.equal(seasonOf("match", SHIPPED.road, summer), "leaves");
-	const months = Array.from({ length: 12 }, (_, month) => new Date(2026, month, 15));
-	const inVienna = months.map((date) => seasonAt(48.2, date)[0]).join("");
-	assert.equal(inVienna, "ssfffwwwllls");
-	assert.equal(
-		months.map((date) => seasonAt(-33.9, date)[0]).join(""),
-		"wwlllsssfffw",
-		"the other way round in Sydney",
-	);
-	assert.equal(seasonAt(1.3, months[0]!), "water", "no snow in Singapore");
-	const sydney = { ...SHIPPED.city, city: { place: "sydney", hour: -1 } };
-	assert.ok(SEASONS.includes(seasonOf("match", sydney, summer) as Season));
-});
-
-it("is New Year with its background, and with all of them on the last day of the year and the first", () => {
-	assert.equal(seasonOf("match", SHIPPED.newyear, new Date(2026, 6, 15)), "newyear");
-	const on = (month: number, day: number) => seasonOf("match", SHIPPED.road, new Date(2026, month, day));
-	assert.deepEqual([on(11, 30), on(11, 31), on(0, 1), on(0, 2)], ["leaves", "newyear", "newyear", "leaves"]);
-	assert.equal(seasonOf("none", SHIPPED.newyear, new Date(2026, 11, 31)), undefined, "not for who did not ask");
+it("fits the background, and is on until a person turns it off", () => {
+	assert.equal(MessageField.default, true);
+	assert.equal(DRESS_OF[SHIPPED.mountains.scene], "snow");
+	assert.equal(DRESS_OF[SHIPPED.newyear.scene], "newyear");
+	assert.equal(DRESS_OF[SHIPPED.arcade.scene], undefined, "nothing fits space");
 	assert.deepEqual([yearOf(new Date(2026, 11, 31)), yearOf(new Date(2027, 0, 1))], [2027, 2027]);
 });
 
-it("is on every message field once it is picked, lets clicks through, and goes without a trace", async () => {
+it("has New Year from a week before it to a week after", () => {
+	const days: [number, number][] = [
+		[11, 24],
+		[11, 25],
+		[11, 31],
+		[0, 1],
+		[0, 7],
+		[0, 8],
+		[6, 1],
+	];
+	const is = days.map(([month, day]) => isNewYearTime(new Date(2026, month, day)));
+	assert.deepEqual(is, [false, true, true, true, true, false, false]);
+	assert.ok(!offeredScenes(new Date(2026, 6, 1)).includes("newyear"));
+	assert.ok(offeredScenes(new Date(2026, 11, 28)).includes("newyear"));
+	assert.ok(!OWN_SCENES.includes("newyear"), "nor in one of a person's own, which would stay all year");
+});
+
+it("is on every message field with a background it fits, lets clicks through, and goes without a trace", async () => {
 	world = await openWorld(DESKTOP);
 	const { page } = world;
 	const js = <T>(code: string) => page.browser.evaluate<T>(code);
@@ -53,13 +46,23 @@ it("is on every message field once it is picked, lets clicks through, and goes w
 			if (Date.now() > end) throw new Error(`never: ${what}`);
 	};
 	await page.open(`${world.path()}?modal=pi.chrome.me/wizards-themes`);
-	const pick = (value: string) =>
+	const pick = (background: string) =>
 		once(
-			`${value} picked`,
+			`${background} picked`,
 			`(() => {
-				const input = document.querySelector('[data-preference-choice="wizards.themes.message-field"] input[value="${value}"]');
+				const input = document.querySelector('[data-preference-choice="wizards.themes.background"] input[value="${background}"]');
 				if (input && !input.checked) input.click();
 				return input?.checked === true;
+			})()`,
+		);
+	const turn = (isOn: boolean) =>
+		once(
+			`turned ${isOn}`,
+			`(() => {
+				const button = document.querySelector('[data-preference-choice="wizards.themes.message-field"] [role=switch]');
+				const is = button?.getAttribute("aria-checked") === "${isOn}";
+				if (!is) button?.click();
+				return is;
 			})()`,
 		);
 	const add = (id: string) =>
@@ -72,10 +75,12 @@ it("is on every message field once it is picked, lets clicks through, and goes w
 		})()`);
 	const seasons = `[...document.querySelectorAll("canvas[data-wizards-season]")].map((one) => one.parentElement.id + one.dataset.wizardsSeason).join()`;
 	await add("a");
-	await pick("none");
-	assert.equal(await js(seasons), "", "nothing until it is asked for");
-	for (const season of DRESSES) {
-		await pick(season);
+	await turn(true);
+	assert.equal(await js(seasons), "", "nothing without a background");
+	for (const background of offeredScenes()) {
+		const season = DRESS_OF[background];
+		if (season === undefined) continue;
+		await pick(background);
 		await once(season, `${seasons} === "a${season}"`);
 		await once(
 			`${season} is drawn`,
@@ -85,14 +90,17 @@ it("is on every message field once it is picked, lets clicks through, and goes w
 			})()`,
 		);
 	}
+	await pick("arcade");
+	await once("nothing fits space", `${seasons} === ""`);
+	await pick("mountains");
 	await add("b");
-	await once("a field that comes later", `${seasons} === "anewyear,bnewyear"`);
+	await once("a field that comes later", `${seasons} === "asnow,bsnow"`);
 	assert.equal(
 		await js(`getComputedStyle(document.querySelector("canvas[data-wizards-season]")).pointerEvents`),
 		"none",
 	);
 	await js(`document.querySelector("#b").remove()`);
-	await pick("none");
+	await turn(false);
 	await once("none of it left", `${seasons} === ""`);
 	assert.equal(await js(`document.querySelector("#a").style.isolation`), "");
 });

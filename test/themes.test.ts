@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { after, it } from "node:test";
 import { readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
 import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
+import { offeredScenes } from "../plugins/themes/backgrounds.ts";
 import { Look } from "../plugins/themes/preference.ts";
-import { SCENE_NAMES } from "../plugins/themes/scenes.ts";
 import { THEMES, type Theme } from "../plugins/themes/themes.ts";
 import { contrast, deepOf, PI_TOKENS, tokensOf } from "../plugins/themes/tokens.ts";
 import { openWorld, type World } from "./world.ts";
@@ -260,7 +260,7 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	);
 	assert.equal(
 		await js(`${beside}.querySelectorAll("canvas").length`),
-		SCENE_NAMES.length,
+		offeredScenes().length,
 		"every background as a picture",
 	);
 	const bigger = `Number.parseFloat(getComputedStyle(document.documentElement).fontSize)`;

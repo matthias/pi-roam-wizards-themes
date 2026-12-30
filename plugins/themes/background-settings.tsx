@@ -20,7 +20,9 @@ import {
 	LONGEST_NAME,
 	MOST_BACKGROUNDS,
 	newSeed,
+	OWN_SCENES,
 	type OwnBackground,
+	offeredScenes,
 	SHIPPED,
 } from "./backgrounds.ts";
 import { Choices, Options } from "./choices.tsx";
@@ -42,7 +44,6 @@ import {
 } from "./preference.ts";
 import { Preview } from "./preview.tsx";
 import { SceneCanvas } from "./scene.tsx";
-import { SCENE_NAMES } from "./scenes.ts";
 import styles from "./settings.module.css";
 import { wholeLook } from "./sheet.ts";
 import { useSlowPreference } from "./slow-set.ts";
@@ -58,7 +59,7 @@ export function useBackgroundName(): (value: string) => string {
 	const [saved] = usePreference(OwnBackgrounds);
 	return (value) =>
 		readableBackgrounds(saved).find(({ id }) => id === value)?.name ??
-		t(SCENE_NAMES.find((name) => name === value) ?? "off");
+		t(offeredScenes().find((name) => name === value) ?? "off");
 }
 
 /** Every background to choose from, as still pictures; `children` below them. */
@@ -84,7 +85,7 @@ export function BackgroundChoice({
 		<Choices
 			label={nameOf}
 			layout={layout}
-			options={[OFF, ...SCENE_NAMES, ...own.map(({ id }) => id)]}
+			options={[OFF, ...offeredScenes(), ...own.map(({ id }) => id)]}
 			picture={(value) => {
 				const shown = backgroundOf(value, own, city);
 				return shown === undefined ? (
@@ -129,7 +130,7 @@ export function BackgroundSection({
 	const settings = backgroundOf(chosen, own, city);
 	const mine = own.find(({ id }) => id === chosen);
 	const make = () => {
-		const start = settings ?? SHIPPED.drift;
+		const start = settings && OWN_SCENES.includes(settings.scene) ? settings : SHIPPED.drift;
 		const { scene, speed, density, strength } = start;
 		setDraft({
 			id: uuidv7(),
@@ -280,7 +281,7 @@ function Maker({
 				label={(value) => t(value)}
 				name="scene"
 				onPick={(scene) => change({ scene })}
-				options={SCENE_NAMES}
+				options={OWN_SCENES}
 				title={t("kind")}
 			/>
 			{draft.scene === "city" ? (

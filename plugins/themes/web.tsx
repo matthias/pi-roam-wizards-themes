@@ -6,6 +6,7 @@ import { DrawIcon, pageHold, useHeld } from "@earendil-works/pi-roam/v1/web";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { loadFonts } from "./app-fonts.ts";
+import { AvatarSpot } from "./avatar/spot.tsx";
 import { offerFonts } from "./font-files.ts";
 import { dressPage } from "./head.ts";
 import { BarMenu } from "./menu.tsx";
@@ -13,12 +14,14 @@ import { messages } from "./messages.ts";
 import { hasGame, mayPlay, play, whenAsked } from "./play/play.ts";
 import {
 	ATTRIBUTE,
+	AvatarShown,
 	Background,
 	CityChoice,
 	FontChoice,
 	FontSize,
 	Look,
 	MessageField,
+	MyAvatar,
 	OWN_GROUND,
 	Own,
 	OwnBackgrounds,
@@ -34,7 +37,7 @@ import {
 import { PageScene } from "./scene.tsx";
 import { useAskedDark } from "./scheme.ts";
 import { dressFields } from "./seasons/field.ts";
-import { seasonOf } from "./seasons/match.ts";
+import { DRESS_OF } from "./seasons/match.ts";
 import { ThemesSection } from "./settings.tsx";
 import { type Chosen, lookOf, PI_SIZE, type Scenery, sceneryOf, sheetOf } from "./sheet.ts";
 import { SidebarExtras } from "./sidebar.tsx";
@@ -74,6 +77,8 @@ function LookHold() {
 	const scenery = useMemo(() => chosen && sceneryOf(chosen), [chosen]);
 	useSeason(chosen, scenery, isDark);
 	const isPlayed = usePlay(scenery, isDark);
+	const avatar = useKnown(MyAvatar);
+	const isShown = useKnown(AvatarShown);
 	return (
 		<>
 			{scenery ? (
@@ -81,14 +86,15 @@ function LookHold() {
 			) : null}
 			{style === "rounded" ? <SidebarExtras /> : null}
 			{chosen ? <BarMenu /> : null}
+			{avatar && isShown ? <AvatarSpot avatar={avatar} /> : null}
 		</>
 	);
 }
 
 /** What is on the message fields. Made anew when the colors around it change: it reads from the page how dark it is. */
 function useSeason(chosen: Chosen | undefined, scenery: Scenery | undefined, isDark: boolean): void {
-	const field = useKnown(MessageField);
-	const season = field && chosen ? seasonOf(field, scenery?.settings) : undefined;
+	const isAsked = useKnown(MessageField);
+	const season = isAsked && scenery ? DRESS_OF[scenery.settings.scene] : undefined;
 	const { look, own } = chosen ?? {};
 	// biome-ignore lint/correctness/useExhaustiveDependencies: the colors are not used here, but read from the page.
 	useEffect(() => (season ? dressFields(season) : undefined), [season, isDark, look, own]);

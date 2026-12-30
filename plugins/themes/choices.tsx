@@ -1,5 +1,7 @@
-// One preference as radio buttons: cards with a picture each, the parts of one bar beside the title, or a list.
+// One preference as radio buttons: cards with a picture each, the parts of one bar beside the title, or a list. Or as a
+// switch.
 
+import { Switch } from "@earendil-works/elanor-react";
 import type { JsonValue, Preference } from "@earendil-works/pi-roam/v1";
 import { CheckIcon, ErrorLine, useAction } from "@earendil-works/pi-roam/v1/web";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
@@ -32,7 +34,8 @@ export function Choices<Value extends string | number>({
 	return (
 		<Options
 			{...look}
-			chosen={chosen}
+			// One that is not offered now counts as the first, which is none.
+			chosen={look.options.includes(chosen) ? chosen : look.options[0]!}
 			error={action.error}
 			name={preference.name}
 			onPick={(value) => void action.overlap((ctx) => set(value as Value & JsonValue, ctx))}
@@ -110,6 +113,40 @@ export function Options<Value extends string | number>({
 			</div>
 			{children}
 			<ErrorLine text={error} />
+		</div>
+	);
+}
+
+export function OnOff({
+	preference,
+	title,
+	icon,
+	children,
+}: {
+	readonly preference: Preference<boolean>;
+	readonly title: string;
+	readonly icon?: ReactNode;
+	/** Below it. */
+	readonly children?: ReactNode;
+}) {
+	const [isOn, set] = usePreference(preference);
+	const action = useAction();
+	const id = useId();
+	return (
+		<div className={`${styles.row} ${styles.onOff}`} data-preference-choice={preference.name}>
+			<div className={styles.title} id={id}>
+				{icon}
+				{title}
+			</div>
+			<Switch.Root
+				aria-labelledby={id}
+				checked={isOn}
+				onCheckedChange={(value) => void action.overlap((ctx) => set(value, ctx))}
+			>
+				<Switch.Thumb />
+			</Switch.Root>
+			{children}
+			<ErrorLine text={action.error} />
 		</div>
 	);
 }

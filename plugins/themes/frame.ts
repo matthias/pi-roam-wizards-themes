@@ -14,7 +14,13 @@ const ARCHIVE = "[data-coding-archive-fold]";
 const CHAT = '[data-coding-item-of="session"]';
 /** A row that begins with an icon. In one step: a `:has()` within another is no CSS. */
 const WITH_ICON = ":has(> div > :is(button, span):first-child svg)";
+const TABS = `${APP} > main [data-pane-tabs]`;
+/** Between a tab and the edge of the page. */
+const TAB_GAP = "0.3125rem";
 const CHAT_ICON = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>')}")`;
+
+/** The place of the avatar in the sidebar (`avatar/spot.tsx`). */
+export const PERSON = "[data-wizards-person]";
 
 /** Runs once wherever Pi Roam's sidebar comes onto the page: how the plugin's web side learns of it. */
 export const SIDEBAR_CAME = "wizards-sidebar-came";
@@ -26,6 +32,22 @@ export const RAIL = {
 } as const;
 
 export const FRAME_CSS = `@keyframes ${SIDEBAR_CAME} { from { outline-color: transparent; } }
+${SIDEBAR} { animation: ${SIDEBAR_CAME} 1ms; }
+/* The avatar opens what Pi Roam's name at the end of the title bar opens: one of them is enough. */
+:root:has(${SIDEBAR} > ${PERSON}) header[data-top-bar] [data-account] { display: none; }
+${DENSE} > [data-coding-title-row]:has(+ ${PERSON}) { margin-block-end: 0; }
+/* Pi Roam's own sidebar: the avatar is as far from its edges as the rows are, and collapsed below the line of the tabs. */
+:root:not([${STYLE_ATTRIBUTE}="rounded"]) ${SIDEBAR} {
+	> ${PERSON} { padding-block-start: var(--semantic-dimension-space-gap-small); }
+	&[data-collapsed] > ${PERSON} { padding-inline: calc(50% - 20px); }
+	&[data-collapsed] > ${PERSON} > button { padding: 0; }
+	&[data-collapsed] ${PERSON} [data-wizards-person-name] { display: none; }
+	${PERSON} + [data-coding-compact-top] { margin-block-start: 0; }
+}
+:root:not([${STYLE_ATTRIBUTE}="rounded"]) [data-coding-app="desktop"]:has([data-title-row="up"]) ${SIDEBAR}[data-collapsed] > ${PERSON} {
+	padding-block-start: calc(var(--app-title-row, 0px) - var(--title-row-block-size, 0px) + var(--semantic-dimension-space-gap-small));
+}
+${DENSE} ${PERSON} [data-wizards-person-name] { opacity: 0; }
 ${FRAMED} {
 	--wizards-gap: 0.5rem;
 	--wizards-move: 220ms cubic-bezier(0.3, 0.7, 0.2, 1);
@@ -44,6 +66,12 @@ ${APP} > main {
 ${FRAMED} :has(> * [data-coding-app="desktop"]) > header[data-top-bar="row"] { inset-block-start: calc(var(--titlebar-area-y, 0px) + var(--wizards-gap)); left: calc(-1 * var(--wizards-gap)); }
 ${APP} .wizards-bar[data-top] { top: calc(var(--titlebar-area-y, 0px) + var(--wizards-gap)); }
 ${FRAMED}:has(${SIDEBAR} [data-coding-thing][data-active]) header[data-top-bar="row"] > [data-title-bar-slot="title"] { display: none; }
+/* The tabs of a page lie in its round corner: round themselves, away from its edge, and without the lines of a square tab. */
+${TABS}[data-top-band] { box-sizing: border-box; padding-inline-start: calc(var(--band-clear-left, 0px) + ${TAB_GAP}); }
+${TABS} [role="tablist"] { gap: 2px; }
+${TABS} [data-pane-tab] { block-size: calc(100% - 2 * ${TAB_GAP}); align-self: center; border-radius: var(--semantic-dimension-radius-small); }
+${TABS} [data-pane-tab]::before { content: none; }
+${TABS} [data-pane-tab][data-active] { background: var(--semantic-color-background-fill-ghost-neutral-hover); }
 ${APP} > [data-coding-splitter]:not(:hover, :focus-visible) { background: transparent; }
 ${BAR} {
 	border-color: transparent;
@@ -51,7 +79,6 @@ ${BAR} {
 	background: transparent;
 	padding-block-start: var(--wizards-gap);
 	overflow: hidden;
-	animation: ${SIDEBAR_CAME} 1ms;
 }
 ${BAR} ${LINE}:has([data-active]) { background: var(--wizards-page, var(--semantic-color-background-canvas)); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
 ${DENSE} { inline-size: calc(2 * (var(--rail-inset) + var(--rail-row-start)) + var(--semantic-dimension-size-icon)); }

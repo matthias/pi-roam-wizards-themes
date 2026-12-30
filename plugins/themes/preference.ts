@@ -4,6 +4,7 @@
 
 import {
 	arr,
+	bool,
 	checkValue,
 	int,
 	type JsonValue,
@@ -15,6 +16,7 @@ import {
 	str,
 	unknown,
 } from "@earendil-works/pi-roam/v1";
+import { type Avatar, AvatarSchema, FIRST } from "./avatar/traits.ts";
 import { LONGEST_NAME, MOST_BACKGROUNDS, MOST_SEED, type OwnBackground } from "./backgrounds.ts";
 import { type CitySettings, NO_CHOICE, NOW } from "./city/spot.ts";
 import { FONT_NAMES, type FontName, type Size } from "./fonts.ts";
@@ -22,7 +24,6 @@ import type { Through } from "./glass.ts";
 import type { OwnColors } from "./own.ts";
 import { themesPlugin } from "./plugin.ts";
 import { SCENE_NAMES } from "./scenes.ts";
-import { FIELD_CHOICES, type FieldChoice } from "./seasons/match.ts";
 import { THEMES, type ThemeName } from "./themes.ts";
 
 /** `pi`: Pi Roam's own colors; `own`: the person's (`Own`). */
@@ -120,16 +121,27 @@ export const ShowThrough = themesPlugin.preference<Through>("show-through", {
 	default: "medium",
 });
 
-/** What is on the field a message is written in. */
-export const MessageField = themesPlugin.preference<FieldChoice>("message-field", {
+/** Whether the field a message is written in gets what fits the background (`seasons/match.ts`). */
+export const MessageField = themesPlugin.preference<boolean>("message-field", {
 	version: 1,
-	schema: oneOf(...FIELD_CHOICES),
-	default: "none",
+	schema: bool(),
+	default: true,
+});
+
+/** The person's figure at the top of the sidebar. */
+export const MyAvatar = themesPlugin.preference<Avatar>("avatar", { version: 1, schema: AvatarSchema, default: FIRST });
+
+export const AvatarShown = themesPlugin.preference<boolean>("avatar-shown", {
+	version: 1,
+	schema: bool(),
+	default: true,
 });
 
 /** The section of the settings, and the place in it where a background is made: `?modal=pi.chrome.me/wizards-themes/make`. */
 export const SECTION = "wizards-themes";
 export const MAKE = "make";
+/** The place where the avatar is changed. */
+export const AVATAR = "avatar";
 
 export const REMEMBERED_STYLE = themesPlugin.id("remembered-style");
 

@@ -3,6 +3,7 @@
 import { type BackgroundSettings, backgroundOf, type OwnBackground } from "./backgrounds.ts";
 import type { CitySettings } from "./city/spot.ts";
 import { appFonts, asTall, FONTS, type FontName, pageFonts, type Size } from "./fonts.ts";
+import { PERSON } from "./frame.ts";
 import { type Glass, glassOf, type Palette, paletteOf, type Through } from "./glass.ts";
 import { type OwnColors, ownSheets } from "./own.ts";
 import { ATTRIBUTE, type Choice, GROUND, STYLE_ATTRIBUTE, type StyleChoice } from "./preference.ts";
@@ -105,6 +106,7 @@ ${ROUNDED} > aside {
 	border-radius: 0.875rem;
 	background: var(--wizards-glass-frame);
 }
+${ROUNDED} > aside > ${PERSON} { padding-block-start: var(--semantic-dimension-space-gap-small); }
 ${ROUNDED} > :is(aside, main) { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.06); }
 ${ROUNDED} > main { margin-inline-start: var(--wizards-gap); }
 ${ROUNDED} > [data-coding-splitter] { margin-inline-start: calc(var(--wizards-gap) / 2); margin-block: calc(var(--wizards-gap) + 0.875rem); }

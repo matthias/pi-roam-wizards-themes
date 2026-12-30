@@ -184,7 +184,7 @@ const NARROW = "(width < 40rem)";
 const ACROSS = 4;
 
 /** Up and down go from row to row, as in Pi Roam's own menus; in a row left and right change the choice, as ever. */
-function walk(event: KeyPress<HTMLElement>): void {
+export function walk(event: KeyPress<HTMLElement>): void {
 	const { currentTarget: menu, target, key } = event;
 	// What a popup beside the menu was asked arrives here too.
 	if (!(target instanceof HTMLElement && menu.contains(target))) return;
@@ -211,6 +211,42 @@ function walk(event: KeyPress<HTMLElement>): void {
 		),
 	];
 	stops.at((stops.indexOf(steps[0] ?? target) + by) % stops.length)?.focus();
+}
+
+/** Light, dark or as the system. */
+export function SchemeChoice() {
+	const { t } = useMessages(messages);
+	return (
+		<Choices
+			label={(value) => t(value)}
+			layout="icons"
+			mark={(value) => {
+				const Icon = SCHEME_ICONS[value];
+				return <Icon aria-hidden="true" size={16} />;
+			}}
+			options={SCHEMES}
+			preference={Scheme}
+			title={t("scheme")}
+		/>
+	);
+}
+
+/** Every theme as a dot. `own`: a person's own colors while they change. */
+export function ColorDots({ own, onPress }: { readonly own?: OwnColors; readonly onPress?: (value: Choice) => void }) {
+	const { t } = useMessages(messages);
+	const isDark = useAskedDark();
+	const [saved] = usePreference(Own);
+	return (
+		<Choices
+			label={(value) => t(value)}
+			layout="dots"
+			onPress={onPress}
+			options={CHOICES}
+			picture={(value) => <span className={styles.dot} style={dotOf(value, own ?? saved, isDark)} />}
+			preference={Look}
+			title={t("colors")}
+		/>
+	);
 }
 
 function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
@@ -321,30 +357,15 @@ function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
 					<hr />
 				</>
 			)}
-			<Choices
-				label={(value) => t(value)}
-				layout="icons"
-				mark={(value) => {
-					const Icon = SCHEME_ICONS[value];
-					return <Icon aria-hidden="true" size={16} />;
-				}}
-				options={SCHEMES}
-				preference={Scheme}
-				title={t("scheme")}
-			/>
+			<SchemeChoice />
 			<div ref={colors}>
-				<Choices
-					label={(value) => t(value)}
-					layout="dots"
+				<ColorDots
 					onPress={(value) => {
 						if (value !== "own") return;
 						if (isNarrow) setShown("own");
 						else ownColor.onOpenChange(true);
 					}}
-					options={CHOICES}
-					picture={(value) => <span className={styles.dot} style={dotOf(value, own, isDark)} />}
-					preference={Look}
-					title={t("colors")}
+					own={own}
 				/>
 			</div>
 			<Popover.Root modal={false} popup={ownColor}>
