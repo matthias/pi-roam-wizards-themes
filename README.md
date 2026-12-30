@@ -127,13 +127,19 @@ All of it is in the settings too, under **Themes**.
 </tr>
 </table>
 
-There are eight more, most of them quieter, and you can make your own. You choose how much of it shows through. They stand still if your system asks for less motion.
+There are eight more, most of them quieter, and one for New Year, from 25 December to 7 January. You can make your own. You choose how much of it shows through. They stand still if your system asks for less motion.
 
 It needs no other plugin and works beside the [wizards apps](https://github.com/matthias/pi-roam-wizards-apps).
 
+With some of them the message field moves too: snow lies on it in the mountains, flowers grow on it under the sky. One switch in the settings turns that off.
+
+## Your avatar
+
+A small pixel figure at the top of the sidebar, with your name. Click it for the color mode, the colors and your settings. You choose its hair, glasses, clothes and more in the settings, under **Themes**, or turn it off there.
+
 ## Bored?
 
-Type `pi` over some of the backgrounds, quickly and outside of any text field. Escape ends it. Space arcade and Curvy road can be played with the mouse or with the arrow keys and space.
+Type `pi` over some of the backgrounds, quickly and outside of any text field. Escape ends it. Space arcade, Curvy road and New Year can be played with the mouse or with the arrow keys and space.
 
 <img width="420" src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/whale.webp" alt="The small whale is pulled back, leaps along a dotted line and opens the chat it lands on">
 

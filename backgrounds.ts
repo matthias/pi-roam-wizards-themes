@@ -2,7 +2,7 @@
 // settings under a name.
 
 import type { CitySettings } from "./city/spot.ts";
-import type { SceneName } from "./scenes.ts";
+import { SCENE_NAMES, type SceneName } from "./scenes.ts";
 
 export type BackgroundSettings = {
 	readonly scene: SceneName;
@@ -42,6 +42,7 @@ export const SHIPPED: Readonly<Record<SceneName, BackgroundSettings>> = {
 	road: of("road", 4, { strength: 100 }),
 	arcade: of("arcade", 5, { strength: 100 }),
 	city: of("city", 6, { strength: 100 }),
+	newyear: of("newyear", 9, { strength: 100 }),
 	drift: of("drift", 3, { strength: 80 }),
 	lines: of("lines", 11),
 	contours: of("contours", 6, { strength: 90 }),
@@ -51,12 +52,26 @@ export const SHIPPED: Readonly<Record<SceneName, BackgroundSettings>> = {
 	letters: of("letters", 4),
 };
 
-/** The settings behind a choice; none when it is off, or was a background that is gone. */
+/** New Year is there from a week before it to a week after: 25 December to 7 January. */
+export function isNewYearTime(date = new Date()): boolean {
+	return date.getMonth() === 11 ? date.getDate() >= 25 : date.getMonth() === 0 && date.getDate() <= 7;
+}
+
+/** The backgrounds that can be picked on this day. */
+export const offeredScenes = (date?: Date): readonly SceneName[] =>
+	SCENE_NAMES.filter((name) => name !== "newyear" || isNewYearTime(date));
+
+/** What a background of one's own can be made of: what is there all year. */
+export const OWN_SCENES: readonly SceneName[] = SCENE_NAMES.filter((name) => name !== "newyear");
+
+/** The settings behind a choice; none when it is off, or was a background that is gone. New Year stays chosen when its
+ * time is over, and is back the next year. */
 export function backgroundOf(
 	choice: string,
 	own: readonly OwnBackground[],
 	city?: CitySettings,
 ): BackgroundSettings | undefined {
+	if (choice === "newyear" && !isNewYearTime()) return undefined;
 	if (choice === "city" && city !== undefined) return cityAt(city);
 	return Object.hasOwn(SHIPPED, choice) ? SHIPPED[choice as SceneName] : own.find(({ id }) => id === choice);
 }

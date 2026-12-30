@@ -22,7 +22,7 @@ import { type Color, colorOf, layer, layered, noiseOf, raster, type Work } from 
 import { terrain } from "./terrain.ts";
 
 /** The range: ridges that branch, white where snow holds, and rock where it is too steep. */
-function* massif(pen: Pen, fineness: number, { width, height, seed, palette }: Moment): Work {
+export function* massif(pen: Pen, fineness: number, { width, height, seed, palette }: Moment): Work {
 	const { shine, inks, deep, warm, isDark } = palette;
 	const [air, blue, haze] = inks;
 	const noise = noiseOf(seed);
@@ -89,10 +89,17 @@ function* massif(pen: Pen, fineness: number, { width, height, seed, palette }: M
 	);
 }
 
-type Needles = { readonly dark: string; readonly body: string; readonly snow: string; readonly dim: string };
+export type Needles = { readonly dark: string; readonly body: string; readonly snow: string; readonly dim: string };
 
 /** A fir: rows of branches that hang, each with snow on it, lit from the left. */
-function fir(pen: Pen, seed: number, x: number, base: number, tall: number, { dark, body, snow, dim }: Needles): void {
+export function fir(
+	pen: Pen,
+	seed: number,
+	x: number,
+	base: number,
+	tall: number,
+	{ dark, body, snow, dim }: Needles,
+): void {
 	const rows = Math.max(7, Math.min(17, Math.round(tall / 8)));
 	const slim = 0.17 + random(seed, 1, 66) * 0.06;
 	pen.fillStyle = dark;
@@ -150,7 +157,7 @@ const slope = (seed: number, n: number, width: number, height: number, base: num
 		swing * 0.3 * Math.sin((x / width) * TURN * 1.9 + random(seed, n, 32) * TURN));
 
 /** Snow the wind has shaped: long soft waves, lit from the left, finer the further away. */
-function* drifts(
+export function* drifts(
 	pen: Pen,
 	fine: number,
 	{ width, height, seed, palette }: Moment,

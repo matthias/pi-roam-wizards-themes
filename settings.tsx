@@ -1,22 +1,25 @@
 // The section of a person's settings for the themes: every theme as a small picture of the page in it, the colors of
 // their own, Pi Roam's own light and dark, the style, the font and the background.
 
-import { ErrorLine, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { EditIcon, ErrorLine, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { Theme as Scheme } from "@earendil-works/pi-roam/v1/web/chrome";
 import { type PreferenceSectionProps, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
+import { AvatarSection } from "./avatar/editor.tsx";
 import { BackgroundSection } from "./background-settings.tsx";
-import { Choices } from "./choices.tsx";
+import { Choices, OnOff } from "./choices.tsx";
 import { ColorField } from "./color-field.tsx";
 import { facesOf, useFontName } from "./font-choice.tsx";
 import { FONT_NAMES, FONTS, type FontName, SIZES } from "./fonts.ts";
 import { ALargeSmall, Contrast } from "./icons.tsx";
 import { messages } from "./messages.ts";
 import {
+	AVATAR,
 	CHOICES,
 	FontChoice,
 	FontSize,
 	Look,
 	MAKE,
+	MessageField,
 	Own,
 	SCHEMES,
 	STYLES,
@@ -109,7 +112,11 @@ export function ThemesSection({ piece, onPiece }: PreferenceSectionProps) {
 			/>
 			<div className={styles.apart}>
 				<BackgroundSection isAsked={piece[0] === MAKE} isDark={isDark} onAnswered={() => onPiece([], "replace")} />
+				<OnOff icon={<EditIcon />} preference={MessageField} title={t("messageField")}>
+					<span className={styles.note}>{t("messageFieldWhat")}</span>
+				</OnOff>
 			</div>
+			<AvatarSection isAsked={piece[0] === AVATAR} />
 		</div>
 	);
 }

@@ -48,6 +48,11 @@
 	grid-column: 1 / -1;
 }
 
+.onOff,
+.section .onOff {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+
 .bar {
 	display: grid;
 	grid-auto-columns: minmax(0, 1fr);

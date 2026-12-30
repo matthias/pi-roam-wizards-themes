@@ -1,9 +1,23 @@
 // What the preferences say, in the languages of Pi Roam.
 
+import { NAMES } from "./avatar/names.ts";
 import { themesPlugin } from "./plugin.ts";
 
 export const messages = themesPlugin.messages({
 	en: {
+		...NAMES.en,
+		avatar: "Avatar",
+		avatarPlace: "Avatar in the sidebar",
+		avatarChange: "Change avatar",
+		avatarTurn: "Turn the figure",
+		avatarAny: "Surprise me",
+		head: "Head",
+		clothes: "Clothes",
+		extras: "Extras",
+		colorOf: (trait: string) => `${trait}: color`,
+		person: (name: string) => `${name}: avatar and settings`,
+		mySettings: "Your settings",
+		signOut: "Sign out",
 		colors: "Colors",
 		themes: "Themes",
 		style: "Style",
@@ -50,6 +64,7 @@ export const messages = themesPlugin.messages({
 		road: "Curvy road",
 		arcade: "Space arcade",
 		city: "City",
+		newyear: "New Year",
 		place: "Place",
 		here: "Where I am",
 		useHere: "Use my exact location",
@@ -72,6 +87,9 @@ export const messages = themesPlugin.messages({
 		low: "A little",
 		medium: "Medium",
 		high: "A lot",
+		messageField: "Animate the message field",
+		messageFieldWhat:
+			"Fits the background: snow, flowers, water, leaves or New Year. Backgrounds without a match stay plain.",
 		make: "Make your own",
 		edit: "Edit",
 		kind: "Kind",
@@ -92,6 +110,19 @@ export const messages = themesPlugin.messages({
 		full: (most: number) => `You have ${most} backgrounds. Delete one to make another.`,
 	},
 	de: {
+		...NAMES.de,
+		avatar: "Avatar",
+		avatarPlace: "Avatar in der Seitenleiste",
+		avatarChange: "Avatar ändern",
+		avatarTurn: "Figur drehen",
+		avatarAny: "Überrasch mich",
+		head: "Kopf",
+		clothes: "Kleidung",
+		extras: "Extras",
+		colorOf: (trait: string) => `${trait}: Farbe`,
+		person: (name: string) => `${name}: Avatar und Einstellungen`,
+		mySettings: "Deine Einstellungen",
+		signOut: "Abmelden",
 		colors: "Farben",
 		themes: "Themes",
 		style: "Stil",
@@ -138,6 +169,7 @@ export const messages = themesPlugin.messages({
 		road: "Kurvige Straße",
 		arcade: "Weltraum-Arcade",
 		city: "Stadt",
+		newyear: "Silvester",
 		place: "Ort",
 		here: "Mein Standort",
 		useHere: "Genauen Standort verwenden",
@@ -160,6 +192,9 @@ export const messages = themesPlugin.messages({
 		low: "Wenig",
 		medium: "Mittel",
 		high: "Stark",
+		messageField: "Nachrichtenfeld animieren",
+		messageFieldWhat:
+			"Passend zum Hintergrund: Schnee, Blumen, Wasser, Laub oder Silvester. Hintergründe, zu denen nichts passt, bleiben ohne.",
 		make: "Eigenen erstellen",
 		edit: "Bearbeiten",
 		kind: "Art",
