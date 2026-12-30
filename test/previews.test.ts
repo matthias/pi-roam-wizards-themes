@@ -2,7 +2,7 @@
 
 import { after, it } from "node:test";
 import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
-import { SCENE_NAMES } from "../plugins/themes/scenes.ts";
+import { offeredScenes } from "../plugins/themes/backgrounds.ts";
 import { openWorld, type World } from "./world.ts";
 
 let world: World | undefined;
@@ -25,7 +25,7 @@ const PICTURED = `(canvas) => {
 /** The names of the previews that are only plain colors, or not there. */
 const plain = (root: string) => `(() => {
 	const isPictured = ${PICTURED};
-	return ${JSON.stringify(SCENE_NAMES)}.filter((name) => {
+	return ${JSON.stringify(offeredScenes())}.filter((name) => {
 		const canvas = document.querySelector('${root} input[value="' + name + '"]')?.closest("label")?.querySelector("canvas");
 		return !canvas?.width || !isPictured(canvas);
 	}).join();

@@ -8,6 +8,7 @@ import { arcade } from "./arcade.ts";
 import { fishing } from "./fishing.ts";
 import { letters } from "./letters.ts";
 import { race } from "./race.ts";
+import { rockets } from "./rockets.ts";
 import { snow } from "./snow.ts";
 import { beneath, type Key, type Play, type Pointer } from "./stage.ts";
 import type { Thing } from "./things.ts";
@@ -35,6 +36,7 @@ const PLAYS: Partial<Record<SceneName, (open: (thing: Thing) => void) => Play>> 
 	reef: fishing,
 	mountains: snow,
 	letters,
+	newyear: () => rockets(),
 };
 
 /** Each background has a game of its own, or none. */

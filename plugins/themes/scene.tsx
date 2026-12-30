@@ -3,6 +3,7 @@
 import { createPortal } from "@earendil-works/pi-roam/v1/web";
 import { useEffect, useRef } from "react";
 import type { BackgroundSettings } from "./backgrounds.ts";
+import { isSaving } from "./battery.ts";
 import { NO_CHOICE, spotFor, timeFor } from "./city/spot.ts";
 import type { Palette } from "./glass.ts";
 import { eased, type Moment, type Scene } from "./scenes/kit.ts";
@@ -21,17 +22,6 @@ const SAVING = 0.6;
 /** How often it looks whether someone is back at the window, in milliseconds. */
 const LOOK = 1000;
 const STILL = "(prefers-reduced-motion: reduce)";
-
-/** Not in every browser. */
-type Battery = EventTarget & { readonly charging: boolean };
-let battery: Battery | undefined;
-if (typeof navigator !== "undefined" && "getBattery" in navigator)
-	void (navigator.getBattery as () => Promise<Battery>)().then(
-		(found) => {
-			battery = found;
-		},
-		() => undefined,
-	);
 
 export type Shown = { readonly settings: BackgroundSettings; readonly palette: Palette };
 
@@ -174,7 +164,7 @@ export function SceneCanvas({
 				moved.current += last === undefined ? 0 : (now - last) / 1000;
 				last = now;
 				draw();
-				const pace = battery?.charging === false && !isPlayed ? rate * SAVING : rate;
+				const pace = isSaving() && !isPlayed ? rate * SAVING : rate;
 				timer = window.setTimeout(next, 1000 / (seen > 0 && seen < 1 ? FADE_RATE : pace) - 8);
 			});
 		};
