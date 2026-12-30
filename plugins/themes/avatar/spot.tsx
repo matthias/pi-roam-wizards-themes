@@ -1,5 +1,5 @@
 // The avatar of the person at the top of Pi Roam's sidebar, with their name while it is open. A click opens a small
-// menu: light and dark, the colors, the avatar itself and the person's settings.
+// menu: light and dark, the colors, the rest of the theme beside it, the avatar itself and the person's settings.
 
 import {
 	createPortal,
@@ -16,7 +16,7 @@ import { openModalRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { signOut } from "@earendil-works/pi-roam/v1/web/sign-in";
 import { useEffect, useState } from "react";
 import { SIDEBAR, SIDEBAR_CAME } from "../frame.ts";
-import { ColorDots, SchemeChoice, walk } from "../menu.tsx";
+import { ColorDots, SchemeChoice, ThemesOpening, useSteadyZoom, walk } from "../menu.tsx";
 import { messages } from "../messages.ts";
 import { AVATAR, SECTION } from "../preference.ts";
 import settings from "../settings.module.css";
@@ -94,16 +94,18 @@ function Person({ avatar, name }: { readonly avatar: Avatar; readonly name: stri
 function PersonMenu({ name, onLeave }: { readonly name: string; readonly onLeave: () => void }) {
 	const { t } = useMessages(messages);
 	const action = useAction();
+	const zoom = useSteadyZoom();
 	const isKept = useRegistry(HostKeepsSignIn) === true;
 	const go = (...piece: string[]) => {
 		onLeave();
 		openModalRoute(MeModalRoute, piece);
 	};
 	return (
-		<div className={settings.menu}>
+		<div className={settings.menu} style={{ zoom }}>
 			<div className={styles.who}>{name}</div>
 			<SchemeChoice />
 			<ColorDots />
+			<ThemesOpening onLeave={onLeave} zoom={zoom} />
 			<hr />
 			<button
 				className={settings.entry}

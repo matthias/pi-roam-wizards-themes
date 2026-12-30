@@ -50,6 +50,16 @@ it("is at the top of the sidebar with a menu, can be changed, and goes when it i
 	await once("Pi Roam's menu of what is new", `document.querySelector("[data-coding-new-menu]") !== null`);
 	await js(`document.querySelector("${SPOT} button").click()`);
 	await once("its menu", `document.querySelector("[data-wizards-person-menu] [data-wizards-pick=avatar]") !== null`);
+	await js(`document.querySelector("[data-wizards-person-menu] [data-wizards-pick=themes]").click()`);
+	await once(
+		"the theme beside it",
+		`document.querySelector("[data-wizards-flyout=themes] [data-wizards-pick=all]") !== null`,
+	);
+	await js(`document.querySelector("[data-wizards-flyout=themes] [data-wizards-pick=style]").click()`);
+	await once("the styles beside that", `document.querySelector("[data-wizards-flyout=style] input") !== null`);
+	await js(`document.querySelector('[data-wizards-flyout=style] input[value="pixel"]').click()`);
+	await once("the pixel style", `document.documentElement.getAttribute("data-wizards-shape") === "pixel"`);
+	assert.ok(await js(`document.querySelector("[data-wizards-person-menu]") !== null`), "all of it stays open");
 	await js(`document.querySelector("[data-wizards-person-menu] [data-wizards-pick=avatar]").click()`);
 	const EDITOR = "[data-wizards-avatar-section]";
 	await once("the editor", `document.querySelector("${EDITOR} [role=slider]") !== null`);

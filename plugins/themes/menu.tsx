@@ -173,7 +173,10 @@ export function BarMenu() {
 
 const collapse = () => document.querySelector<HTMLElement>(`${SIDEBAR} [data-coding-rail-collapse]`);
 
-type Piece = "own" | "style" | "background" | "font";
+type Piece = "own" | "style" | "background" | "font" | "themes";
+type Pieces = Readonly<
+	Record<"style" | "background" | "font", { readonly title: string; readonly content: ReactNode }>
+>;
 
 const focus = (row: HTMLElement | null) => row?.focus();
 
@@ -249,43 +252,25 @@ export function ColorDots({ own, onPress }: { readonly own?: OwnColors; readonly
 	);
 }
 
-function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
+/** A menu keeps the size it opened in, so nothing moves away under the pointer. */
+export function useSteadyZoom(): number {
+	const [size] = usePreference(FontSize);
+	const [opened] = useState(size);
+	return opened / size;
+}
+
+/** What takes room, and so opens beside the menu. */
+function usePieces(onLeave: () => void) {
 	const { t } = useMessages(messages);
 	const isDark = useAskedDark();
-	const [style] = usePreference(Style);
-	const [font] = usePreference(FontChoice);
 	const [background] = usePreference(Background);
-	const [size] = usePreference(FontSize);
-	const [own, setOwn, problem] = useSlowPreference(Own);
-	const nameOfFont = useFontName();
-	const nameOfBackground = useBackgroundName();
 	const [city] = usePreference(CityChoice);
 	const nameOfPlace = usePlaceName();
-	/** The menu keeps the size it opened in, so nothing moves away under the pointer. */
-	const [opened] = useState(size);
-	const zoom = opened / size;
-	const [isNarrow] = useState(() => window.matchMedia(NARROW).matches);
-	/** Shown in place of the menu where it is narrow. */
-	const [shown, setShown] = useState<Piece>();
-	const colors = useRef<HTMLDivElement>(null);
-	const ownColor = usePopup();
-	const [hasNames, setHasNames] = useState(
-		() => document.querySelector(SIDEBAR)?.hasAttribute("data-collapsed") === false,
-	);
 	const go = (...piece: string[]) => {
 		onLeave();
 		openModalRoute(MeModalRoute, [SECTION, ...piece]);
 	};
-	const pieces: Readonly<Record<Piece, { readonly title: string; readonly content: ReactNode }>> = {
-		own: {
-			title: t("own"),
-			content: (
-				<>
-					<ColorField label={t("mainColor")} onChange={(main) => setOwn({ ...own, main })} value={own.main} />
-					<ErrorLine text={problem} />
-				</>
-			),
-		},
+	const pieces: Pieces = {
 		style: {
 			title: t("style"),
 			content: (
@@ -311,16 +296,76 @@ function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
 		},
 		font: { title: t("font"), content: <FontList /> },
 	};
-	const opening = (piece: Piece, value: string) => (
-		<Opening
-			{...pieces[piece]}
-			onShow={isNarrow ? () => setShown(piece) : undefined}
-			piece={piece}
-			value={value}
-			zoom={zoom}
-		/>
+	return { pieces, go };
+}
+
+/** Style, background, font and size, and the way to all of it in the settings. */
+function ThemeRows({
+	onLeave,
+	onShow,
+	zoom,
+}: {
+	readonly onLeave: () => void;
+	/** Shows a piece another way than beside the menu. */
+	readonly onShow?: (piece: Piece) => void;
+	readonly zoom: number;
+}) {
+	const { t } = useMessages(messages);
+	const { pieces, go } = usePieces(onLeave);
+	const [style] = usePreference(Style);
+	const [font] = usePreference(FontChoice);
+	const [background] = usePreference(Background);
+	const nameOfFont = useFontName();
+	const nameOfBackground = useBackgroundName();
+	const opening = (piece: keyof Pieces, value: string) => (
+		<Opening {...pieces[piece]} onShow={onShow && (() => onShow(piece))} piece={piece} value={value} zoom={zoom} />
 	);
-	if (shown !== undefined)
+	return (
+		<>
+			{opening("style", t(style))}
+			{opening("background", nameOfBackground(background))}
+			{opening("font", nameOfFont(font))}
+			<SizeStepper />
+			<hr />
+			<button className={styles.entry} data-wizards-pick="all" onClick={() => go()} type="button">
+				{t("all")}
+			</button>
+		</>
+	);
+}
+
+/** The row of another menu that opens the choices about the theme beside it. */
+export function ThemesOpening({ onLeave, zoom }: { readonly onLeave: () => void; readonly zoom: number }) {
+	const { t } = useMessages(messages);
+	return (
+		<Opening content={<ThemeRows onLeave={onLeave} zoom={zoom} />} piece="themes" title={t("themes")} zoom={zoom} />
+	);
+}
+
+function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
+	const { t } = useMessages(messages);
+	const [own, setOwn, problem] = useSlowPreference(Own);
+	const { pieces } = usePieces(onLeave);
+	const zoom = useSteadyZoom();
+	const [isNarrow] = useState(() => window.matchMedia(NARROW).matches);
+	/** Shown in place of the menu where it is narrow. */
+	const [shown, setShown] = useState<Piece>();
+	const colors = useRef<HTMLDivElement>(null);
+	const ownColor = usePopup();
+	const [hasNames, setHasNames] = useState(
+		() => document.querySelector(SIDEBAR)?.hasAttribute("data-collapsed") === false,
+	);
+	const ownPiece = {
+		title: t("own"),
+		content: (
+			<>
+				<ColorField label={t("mainColor")} onChange={(main) => setOwn({ ...own, main })} value={own.main} />
+				<ErrorLine text={problem} />
+			</>
+		),
+	};
+	if (shown !== undefined && shown !== "themes") {
+		const { title, content } = shown === "own" ? ownPiece : pieces[shown];
 		return (
 			<div className={styles.menu} data-wizards-flyout={shown} style={{ zoom }}>
 				<button
@@ -331,11 +376,12 @@ function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
 					type="button"
 				>
 					<ArrowBackIcon />
-					{pieces[shown].title}
+					{title}
 				</button>
-				{pieces[shown].content}
+				{content}
 			</div>
 		);
+	}
 	return (
 		<div className={styles.menu} style={{ zoom }}>
 			{collapse() === null ? null : (
@@ -369,23 +415,16 @@ function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
 				/>
 			</div>
 			<Popover.Root modal={false} popup={ownColor}>
-				<Beside anchor={colors} piece="own" title={pieces.own.title} zoom={zoom}>
-					{pieces.own.content}
+				<Beside anchor={colors} piece="own" title={ownPiece.title} zoom={zoom}>
+					{ownPiece.content}
 				</Beside>
 			</Popover.Root>
-			{opening("style", t(style))}
-			{opening("background", nameOfBackground(background))}
-			{opening("font", nameOfFont(font))}
-			<SizeStepper />
-			<hr />
-			<button className={styles.entry} data-wizards-pick="all" onClick={() => go()} type="button">
-				{t("all")}
-			</button>
+			<ThemeRows onLeave={onLeave} onShow={isNarrow ? setShown : undefined} zoom={zoom} />
 		</div>
 	);
 }
 
-/** A row that says what is chosen, and opens the choice beside the menu; with `onShow` it is shown another way. */
+/** A row that opens a choice, and says what is chosen. It opens the choice beside the menu; with `onShow` it is shown another way. */
 function Opening({
 	piece,
 	title,
@@ -396,16 +435,16 @@ function Opening({
 }: {
 	readonly piece: Piece;
 	readonly title: string;
-	readonly value: string;
+	readonly value?: string;
 	readonly content: ReactNode;
 	readonly zoom: number;
-	readonly onShow: (() => void) | undefined;
+	readonly onShow?: (() => void) | undefined;
 }) {
 	const popup = usePopup();
 	const row = (
 		<>
 			{title}
-			<span className={styles.value}>{value}</span>
+			{value === undefined ? null : <span className={styles.value}>{value}</span>}
 			<ChevronRightIcon />
 		</>
 	);
@@ -438,6 +477,10 @@ function Opening({
 	);
 }
 
+/** A row of this menu itself, where left and right have nothing to do. */
+const isRow = (target: EventTarget, menu: Element) =>
+	target instanceof Element && menu.contains(target) && target.classList.contains(styles.entry ?? "");
+
 /** The popup of a row. It stays open while a person tries things. */
 function Beside({
 	piece,
@@ -469,7 +512,9 @@ function Beside({
 					className={styles.popup}
 					data-wizards-flyout={piece}
 					onKeyDown={(event) => {
-						const isList = event.currentTarget.querySelector(`.${styles.line}`) !== null;
+						const isList =
+							event.currentTarget.querySelector(`.${styles.line}`) !== null ||
+							(piece === "themes" && isRow(event.target, event.currentTarget));
 						if (event.key !== "ArrowLeft" || !isList) {
 							walk(event);
 							return;
