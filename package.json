@@ -1,6 +1,6 @@
 {
 	"name": "pi-roam-wizards-themes",
-	"version": "0.1.5",
+	"version": "0.1.6",
 	"description": "Colors, fonts and moving backgrounds for Pi and the wizards apps in it. Everyone picks their own in the settings, under Themes.",
 	"private": true,
 	"keywords": [
