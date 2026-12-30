@@ -7,6 +7,7 @@ import { paletteOf } from "../plugins/themes/glass.ts";
 import { arcade } from "../plugins/themes/play/arcade.ts";
 import { along, leapFrom } from "../plugins/themes/play/leap.ts";
 import { race } from "../plugins/themes/play/race.ts";
+import { rockets } from "../plugins/themes/play/rockets.ts";
 import type { Play } from "../plugins/themes/play/stage.ts";
 import { Own } from "../plugins/themes/preference.ts";
 import type { Pen } from "../plugins/themes/scenes/kit.ts";
@@ -109,4 +110,60 @@ it("leaps to the other side of the pull, where the line ends, and stays in the w
 	const near = leapFrom(from, { x: 620, y: 400 }, 1200, 750)!;
 	const far = leapFrom(from, { x: 680, y: 400 }, 1200, 750)!;
 	assert.ok(from.x - far.to.x > 3 * (from.x - near.to.x), "further with a longer pull");
+});
+
+it("sets off the lanterns with rockets, by mouse and by keys, and strikes midnight at the twelfth", () => {
+	const night = { ...stage, palette: paletteOf(SHIPPED.newyear, wholeLook("pi", Own.default, true)) };
+	/** Where the lanterns are, and how many strokes the clock shows. */
+	const look = (game: Play) => {
+		const places: { x: number; y: number }[] = [];
+		let strokes = 0;
+		const pen = new Proxy({} as Record<string, unknown>, {
+			get: (all, name: string) => {
+				if (name.startsWith("create")) return () => ({ addColorStop: () => undefined });
+				if (name === "translate") return (x: number, y: number) => places.push({ x, y });
+				if (name === "arc")
+					return (_x: number, _y: number, radius: number) => {
+						if (radius === 3) strokes++;
+					};
+				return all[name] ?? (() => undefined);
+			},
+			set: () => true,
+		}) as unknown as Pen;
+		game.draw(pen, night);
+		// After them come the bottle and the clock.
+		return { lanterns: places.slice(0, -2), strokes };
+	};
+	const go = (game: Play, seconds: number) => {
+		for (let n = 0; n < seconds * 60; n++) game.step(1 / 60, night);
+	};
+	const game = rockets(2027);
+	go(game, 0.1);
+	assert.ok(look(game).lanterns.length >= 6);
+	assert.equal(look(game).strokes, 0);
+	let most = 0;
+	for (let n = 0; n < 60 && most < 12; n++) {
+		const [one] = look(game).lanterns.filter(({ y }) => y > 60 && y < 640);
+		if (one) game.press!(one.x, one.y, { x: 0, y: 0, width: 0, height: 0 });
+		go(game, 1);
+		most = Math.max(most, look(game).strokes);
+	}
+	assert.equal(most, 12, "all twelve");
+	go(game, 14);
+	assert.ok(look(game).strokes < 12, "and a new round after it");
+
+	const keyed = rockets(2027);
+	go(keyed, 0.1);
+	const before = look(keyed).strokes;
+	let isLeft = false;
+	for (let n = 0; n < 40 && look(keyed).strokes === before; n++) {
+		if (n % 5 === 0) isLeft = !isLeft;
+		keyed.key!(isLeft ? "left" : "right", true);
+		keyed.key!("space", true);
+		go(keyed, 0.5);
+		keyed.key!("space", false);
+		go(keyed, 0.4);
+		keyed.key!(isLeft ? "left" : "right", false);
+	}
+	assert.ok(look(keyed).strokes > before, "one can hit them with the keys");
 });

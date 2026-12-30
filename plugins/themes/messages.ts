@@ -50,6 +50,7 @@ export const messages = themesPlugin.messages({
 		road: "Curvy road",
 		arcade: "Space arcade",
 		city: "City",
+		newyear: "New Year",
 		place: "Place",
 		here: "Where I am",
 		useHere: "Use my exact location",
@@ -76,7 +77,7 @@ export const messages = themesPlugin.messages({
 		none: "Nothing",
 		match: "To match",
 		matchWhat:
-			"Follows the background: snow for Snowy mountains, water for Under water. Others get the season of the year.",
+			"Follows the background: snow for Snowy mountains, water for Under water. Others get the season of the year. On 31 December and 1 January it is New Year on all of them.",
 		snow: "Snow",
 		flowers: "Flowers",
 		water: "Water",
@@ -147,6 +148,7 @@ export const messages = themesPlugin.messages({
 		road: "Kurvige Straße",
 		arcade: "Weltraum-Arcade",
 		city: "Stadt",
+		newyear: "Silvester",
 		place: "Ort",
 		here: "Mein Standort",
 		useHere: "Genauen Standort verwenden",
@@ -173,7 +175,7 @@ export const messages = themesPlugin.messages({
 		none: "Nichts",
 		match: "Passend",
 		matchWhat:
-			"Richtet sich nach dem Hintergrund: Schnee zu Verschneite Berge, Wasser zu Unter Wasser. Andere bekommen die Jahreszeit.",
+			"Richtet sich nach dem Hintergrund: Schnee zu Verschneite Berge, Wasser zu Unter Wasser. Andere bekommen die Jahreszeit. Am 31. Dezember und 1. Januar ist auf allen Silvester.",
 		snow: "Schnee",
 		flowers: "Blumen",
 		water: "Wasser",

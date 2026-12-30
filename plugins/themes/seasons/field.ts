@@ -6,11 +6,12 @@ import { FADE_CSS } from "../sheet.ts";
 import { flowers } from "./flowers.ts";
 import type { Field, Pointer, Show } from "./kit.ts";
 import { leaves } from "./leaves.ts";
-import type { Season } from "./match.ts";
+import type { Dress } from "./match.ts";
+import { newYear } from "./newyear.ts";
 import { snow } from "./snow.ts";
 import { water } from "./water.ts";
 
-const SHOWS: Readonly<Record<Season, (field: Field) => Show>> = { snow, flowers, water, leaves };
+const SHOWS: Readonly<Record<Dress, (field: Field) => Show>> = { snow, flowers, water, leaves, newyear: newYear };
 
 /** Pi Roam's name for the frame around the text and its buttons (its `transcript` plugin's `contract.web.ts`). */
 const FIELD = "[data-composer-field]";
@@ -36,7 +37,7 @@ type Dressed = {
 type Mouse = { readonly x: number; readonly y: number; readonly across: number; readonly down: number };
 
 /** Until what it gives back is called. */
-export function dressFields(season: Season): () => void {
+export function dressFields(season: Dress): () => void {
 	const dressed = new Map<HTMLElement, Dressed>();
 	// Pi Roam lays a strip in the page's color over the edge of the field, where the season is: the messages fade out
 	// themselves instead, as over a background.
@@ -121,7 +122,7 @@ export function dressFields(season: Season): () => void {
 	};
 }
 
-function dress(at: HTMLElement, season: Season): Dressed {
+function dress(at: HTMLElement, season: Dress): Dressed {
 	const canvas = document.createElement("canvas");
 	canvas.setAttribute("aria-hidden", "true");
 	canvas.dataset.wizardsSeason = season;

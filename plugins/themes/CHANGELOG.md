@@ -4,6 +4,8 @@
 
 ### New
 
+- New Year, a background: fireworks over a snowy village by a lake. There is something to find in it.
+- New Year on the message field: balloons with the year, champagne, sparklers and confetti that the mouse blows away. With "To match" it comes with the New Year background, and with every background on 31 December and 1 January.
 - Seasons on the message field: snow, flowers with a bee, water with fish, or autumn leaves. They move when the mouse comes near. Off until you pick one in the settings, under Themes, "On the message field". "To match" picks the one that fits your background.
 
 ## [0.1.5] - 2026-12-29

@@ -42,6 +42,7 @@ export const SHIPPED: Readonly<Record<SceneName, BackgroundSettings>> = {
 	road: of("road", 4, { strength: 100 }),
 	arcade: of("arcade", 5, { strength: 100 }),
 	city: of("city", 6, { strength: 100 }),
+	newyear: of("newyear", 9, { strength: 100 }),
 	drift: of("drift", 3, { strength: 80 }),
 	lines: of("lines", 11),
 	contours: of("contours", 6, { strength: 90 }),

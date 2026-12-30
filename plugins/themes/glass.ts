@@ -75,6 +75,11 @@ const PICTURES: Partial<Record<SceneName, { readonly light: Paints; readonly dar
 		light: ["#c4cdff", "#6d8bf5", "#f77fb8", "#ff9f45", "#4a4590"],
 		dark: ["#1a1450", "#2f7cc4", "#b8459a", "#e08f38", "#070616"],
 	},
+	// Two colors of the rockets, the sky; gold.
+	newyear: {
+		light: ["#f2678f", "#2aa9b5", "#a9b8f0", "#f7a03c", "#5c5f9a"],
+		dark: ["#e0487f", "#2fa8a0", "#232c78", "#f0ae4a", "#060818"],
+	},
 };
 
 /** It goes from day to night in light and in dark, so both have the colors of both, and the page is made for the whole of

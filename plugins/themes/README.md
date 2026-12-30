@@ -127,13 +127,13 @@ All of it is in the settings too, under **Themes**.
 </tr>
 </table>
 
-There are eight more, most of them quieter, and you can make your own. You choose how much of it shows through. They stand still if your system asks for less motion.
+There are nine more, most of them quieter, and you can make your own. You choose how much of it shows through. They stand still if your system asks for less motion.
 
 It needs no other plugin and works beside the [wizards apps](https://github.com/matthias/pi-roam-wizards-apps).
 
 ## Bored?
 
-Type `pi` over some of the backgrounds, quickly and outside of any text field. Escape ends it. Space arcade and Curvy road can be played with the mouse or with the arrow keys and space.
+Type `pi` over some of the backgrounds, quickly and outside of any text field. Escape ends it. Space arcade, Curvy road and New Year can be played with the mouse or with the arrow keys and space.
 
 <img width="420" src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/whale.webp" alt="The small whale is pulled back, leaps along a dotted line and opens the chat it lands on">
 

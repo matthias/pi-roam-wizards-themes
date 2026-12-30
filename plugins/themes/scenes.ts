@@ -18,6 +18,7 @@ import {
 	wrapped,
 } from "./scenes/kit.ts";
 import { mountains, plainMountains } from "./scenes/mountains.ts";
+import { newYear, plainNewYear } from "./scenes/newyear.ts";
 import { plainReef, reef } from "./scenes/reef.ts";
 import { road } from "./scenes/road.ts";
 import { plainSea, sea } from "./scenes/sea.ts";
@@ -235,6 +236,7 @@ export const SCENES = {
 	road: { rate: 16, played: 30, detail: 0.75, still: 24, draw: road },
 	arcade: { rate: 12, detail: 1, still: 24, draw: arcade },
 	city: { rate: 8, detail: 0.85, still: 24, draw: city, plain: plainCity },
+	newyear: { rate: 16, detail: 0.8, still: 24, draw: newYear, plain: plainNewYear },
 	drift: { rate: 10, detail: 0.1, still: 20, draw: drift },
 	lines: { rate: 10, detail: 1, still: 20, draw: lines },
 	contours: { rate: 10, detail: 1, still: 20, draw: contours },
