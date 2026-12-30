@@ -39,6 +39,15 @@ it("is at the top of the sidebar with a menu, can be changed, and goes when it i
 	await once("the avatar", `document.querySelector("${SPOT} canvas") !== null`);
 	assert.equal(await js(ACCOUNT), 0, "one way to the settings is enough");
 	const first = await picture();
+	const middle = (what: string) =>
+		js<number>(
+			`(() => { const { y, height } = document.querySelector("${what}").getBoundingClientRect(); return y + height / 2; })()`,
+		);
+	const row = await middle(`${SPOT} canvas`);
+	for (const button of ["[data-coding-new-more]", "[data-coding-rail-actions] [data-command-menu-button]"])
+		assert.ok(Math.abs((await middle(button)) - row) < 1, `${button} is in its row`);
+	await js(`document.querySelector("[data-coding-new-more]").click()`);
+	await once("Pi Roam's menu of what is new", `document.querySelector("[data-coding-new-menu]") !== null`);
 	await js(`document.querySelector("${SPOT} button").click()`);
 	await once("its menu", `document.querySelector("[data-wizards-person-menu] [data-wizards-pick=avatar]") !== null`);
 	await js(`document.querySelector("[data-wizards-person-menu] [data-wizards-pick=avatar]").click()`);

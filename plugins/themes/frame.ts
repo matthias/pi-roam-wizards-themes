@@ -22,6 +22,11 @@ const CHAT_ICON = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="htt
 /** The place of the avatar in the sidebar (`avatar/spot.tsx`). */
 export const PERSON = "[data-wizards-person]";
 
+/** The sidebar with the avatar, while it is not collapsed. */
+const OPEN = `${SIDEBAR}:not([data-collapsed]):has(> ${PERSON})`;
+/** Pi Roam's own icon for New. */
+const PLUS = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M444-444H240v-72h204v-204h72v204h204v72H516v204h-72v-204Z"/></svg>')}")`;
+
 /** Runs once wherever Pi Roam's sidebar comes onto the page: how the plugin's web side learns of it. */
 export const SIDEBAR_CAME = "wizards-sidebar-came";
 
@@ -36,6 +41,35 @@ ${SIDEBAR} { animation: ${SIDEBAR_CAME} 1ms; }
 /* The avatar opens what Pi Roam's name at the end of the title bar opens: one of them is enough. */
 :root:has(${SIDEBAR} > ${PERSON}) header[data-top-bar] [data-account] { display: none; }
 ${DENSE} > [data-coding-title-row]:has(+ ${PERSON}) { margin-block-end: 0; }
+/* Open, New and Search are icons at the end of the avatar's row. They stay Pi Roam's own, in their place in the page: only
+ * laid up there. New is the button of its menu, which has all that the row does and more. */
+${OPEN} { position: relative; }
+${OPEN} [data-coding-rail-scroll], ${OPEN} :has(> [data-coding-rail-scroll]) { position: static !important; }
+${OPEN} > ${PERSON} > button { inline-size: calc(100% - 4.5rem); }
+${OPEN} [data-coding-rail-actions] > :has(> [data-coding-new-more]) { display: contents; }
+${OPEN} [data-coding-rail-actions] > :has(> [data-coding-new-more]) > [data-coding-new] { display: none; }
+${OPEN} [data-coding-rail-actions] :is([data-coding-new-more], [data-command-menu-button]) {
+	position: absolute;
+	inset-block-start: calc(var(--title-row-block-size, 0px) + var(--semantic-dimension-space-gap-small) + 20px - 1rem);
+	inset-inline-end: var(--rail-inset);
+	inline-size: 2rem;
+	block-size: 2rem;
+	min-block-size: 0;
+	margin: 0;
+	padding: 0;
+	justify-content: center;
+	opacity: 1;
+}
+${OPEN} [data-coding-rail-actions] [data-coding-new-more] { inset-inline-end: calc(var(--rail-inset) + 2.25rem); }
+${OPEN} [data-coding-new-more] > svg { display: none; }
+${OPEN} [data-coding-new-more]::after {
+	content: "";
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+	background: currentColor;
+	mask: ${PLUS} center / contain no-repeat;
+}
+${OPEN} [data-command-menu-button] > span:last-child { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 /* Pi Roam's own sidebar: the avatar is as far from its edges as the rows are, and collapsed below the line of the tabs. */
 :root:not([${STYLE_ATTRIBUTE}="rounded"]) ${SIDEBAR} {
 	> ${PERSON} { padding-block-start: var(--semantic-dimension-space-gap-small); }

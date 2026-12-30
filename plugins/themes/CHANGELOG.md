@@ -4,7 +4,7 @@
 
 ### New
 
-- Your avatar at the top of the sidebar: a small pixel figure whose head follows the mouse. A click opens a menu with the color mode, the colors, your settings and signing out, so your name no longer stands at the top right. You make the figure in the settings, under Themes: hair, beard, glasses, clothes and more. There you can turn it off too.
+- Your avatar at the top of the sidebar: a small pixel figure whose head follows the mouse. A click opens a menu with the color mode, the colors, your settings and signing out, so your name no longer stands at the top right. You make the figure in the settings, under Themes: hair, beard, glasses, clothes and more. There you can turn it off too. While the sidebar is open, New and Search are icons beside your name, and New opens its menu.
 - New Year, a background from 25 December to 7 January: fireworks over a snowy village by a lake. There is something to find in it.
 - The message field goes with the background: snow in Snowy mountains, flowers in Sky, water in Open sea, Under water and Waves, leaves in Curvy road, and balloons, sparklers and champagne at New Year. It moves when the mouse comes near. You turn it off in the settings, under Themes, "Animate the message field".
 
