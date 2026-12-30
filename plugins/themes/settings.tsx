@@ -1,7 +1,7 @@
 // The section of a person's settings for the themes: every theme as a small picture of the page in it, the colors of
 // their own, Pi Roam's own light and dark, the style, the font and the background.
 
-import { ErrorLine, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { EditIcon, ErrorLine, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { Theme as Scheme } from "@earendil-works/pi-roam/v1/web/chrome";
 import { type PreferenceSectionProps, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { BackgroundSection } from "./background-settings.tsx";
@@ -17,6 +17,7 @@ import {
 	FontSize,
 	Look,
 	MAKE,
+	MessageField,
 	Own,
 	SCHEMES,
 	STYLES,
@@ -25,6 +26,7 @@ import {
 } from "./preference.ts";
 import { Preview } from "./preview.tsx";
 import { useAskedDark } from "./scheme.ts";
+import { FIELD_CHOICES } from "./seasons/match.ts";
 import styles from "./settings.module.css";
 import { lookOf } from "./sheet.ts";
 import { useSlowPreference } from "./slow-set.ts";
@@ -34,6 +36,7 @@ export function ThemesSection({ piece, onPiece }: PreferenceSectionProps) {
 	const [look] = usePreference(Look);
 	const [style] = usePreference(Style);
 	const [own, setOwn, problem] = useSlowPreference(Own);
+	const [field] = usePreference(MessageField);
 	const isDark = useAskedDark();
 	const nameOf = useFontName();
 	return (
@@ -109,6 +112,15 @@ export function ThemesSection({ piece, onPiece }: PreferenceSectionProps) {
 			/>
 			<div className={styles.apart}>
 				<BackgroundSection isAsked={piece[0] === MAKE} isDark={isDark} onAnswered={() => onPiece([], "replace")} />
+				<Choices
+					icon={<EditIcon />}
+					label={(value) => t(value)}
+					options={FIELD_CHOICES}
+					preference={MessageField}
+					title={t("messageField")}
+				>
+					{field === "match" ? <span className={styles.note}>{t("matchWhat")}</span> : null}
+				</Choices>
 			</div>
 		</div>
 	);

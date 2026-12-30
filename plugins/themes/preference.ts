@@ -22,6 +22,7 @@ import type { Through } from "./glass.ts";
 import type { OwnColors } from "./own.ts";
 import { themesPlugin } from "./plugin.ts";
 import { SCENE_NAMES } from "./scenes.ts";
+import { FIELD_CHOICES, type FieldChoice } from "./seasons/match.ts";
 import { THEMES, type ThemeName } from "./themes.ts";
 
 /** `pi`: Pi Roam's own colors; `own`: the person's (`Own`). */
@@ -117,6 +118,13 @@ export const ShowThrough = themesPlugin.preference<Through>("show-through", {
 	version: 1,
 	schema: oneOf("low", "medium", "high"),
 	default: "medium",
+});
+
+/** What is on the field a message is written in. */
+export const MessageField = themesPlugin.preference<FieldChoice>("message-field", {
+	version: 1,
+	schema: oneOf(...FIELD_CHOICES),
+	default: "none",
 });
 
 /** The section of the settings, and the place in it where a background is made: `?modal=pi.chrome.me/wizards-themes/make`. */

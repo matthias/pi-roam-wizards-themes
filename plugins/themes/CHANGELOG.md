@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### New
+
+- Seasons on the message field: snow, flowers with a bee, water with fish, or autumn leaves. They move when the mouse comes near. Off until you pick one in the settings, under Themes, "On the message field". "To match" picks the one that fits your background.
+
 ## [0.1.5] - 2026-12-29
 
 ### Fixed

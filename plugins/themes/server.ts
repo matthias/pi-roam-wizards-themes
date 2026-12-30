@@ -8,6 +8,7 @@ import {
 	FontChoice,
 	FontSize,
 	Look,
+	MessageField,
 	Own,
 	OwnBackgrounds,
 	ShowThrough,
@@ -25,6 +26,7 @@ export default defineFacet((_host, self) => {
 		CityChoice,
 		OwnBackgrounds,
 		ShowThrough,
+		MessageField,
 	]);
 	self.contribute(PageHeadScripts, { source: HEAD_SCRIPT, when: "always" });
 });

@@ -81,6 +81,12 @@ const glassTokens = ({ tokens, canvas, page, frame, field }: Glass, palette: Pal
  * composer; over a background there is no such color, so they fade out themselves. */
 const LIST = `${HERE} main div:has(> div > [data-transcript-to-end])`;
 
+export const FADE_CSS = `${LIST} > :first-child {
+	--fade: var(--semantic-dimension-space-padding-xxx-large);
+	mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+${LIST} > [aria-hidden="true"], ${HERE} [data-main-foot] > :has([data-coding-here], [data-subagents-bar])::before { background: none; }`;
+
 /** There the sidebar is a sheet of its own beside the page. In the other styles the page lies on one veil, which is the
  * shadow around it: so it is laid over the sidebar and what is around both once, and not under the page. */
 const ROUNDED = `${HERE}[${STYLE_ATTRIBUTE}="rounded"] ${DESKTOP}`;
@@ -110,11 +116,7 @@ ${HERE} .wizards-app .bg-ground { background: transparent; }
 ${HERE} .wizards-app .sticky:is(.bg-ground, .from-ground) { background: var(--wizards-glass-page); backdrop-filter: blur(24px); }
 ${HERE} .wizards-app .sticky.from-ground { mask-image: linear-gradient(transparent, #000 1.5rem); }
 ${HERE} .wizards-app .from-ground.pointer-events-none { background: none; }
-${LIST} > :first-child {
-	--fade: var(--semantic-dimension-space-padding-xxx-large);
-	mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
-}
-${LIST} > [aria-hidden="true"], ${HERE} [data-main-foot] > :has([data-coding-here], [data-subagents-bar])::before { background: none; }
+${FADE_CSS}
 ${HERE} [data-composer-field] { background: var(--wizards-field, var(--wizards-glass-field)); }`;
 
 /** Empty while all is as the plugin comes. */

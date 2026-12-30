@@ -18,6 +18,7 @@ import {
 	FontChoice,
 	FontSize,
 	Look,
+	MessageField,
 	OWN_GROUND,
 	Own,
 	OwnBackgrounds,
@@ -32,6 +33,8 @@ import {
 } from "./preference.ts";
 import { PageScene } from "./scene.tsx";
 import { useAskedDark } from "./scheme.ts";
+import { dressFields } from "./seasons/field.ts";
+import { seasonOf } from "./seasons/match.ts";
 import { ThemesSection } from "./settings.tsx";
 import { type Chosen, lookOf, PI_SIZE, type Scenery, sceneryOf, sheetOf } from "./sheet.ts";
 import { SidebarExtras } from "./sidebar.tsx";
@@ -69,6 +72,7 @@ function LookHold() {
 			loadFonts();
 	}, [style, font]);
 	const scenery = useMemo(() => chosen && sceneryOf(chosen), [chosen]);
+	useSeason(chosen, scenery, isDark);
 	const isPlayed = usePlay(scenery, isDark);
 	return (
 		<>
@@ -79,6 +83,15 @@ function LookHold() {
 			{chosen ? <BarMenu /> : null}
 		</>
 	);
+}
+
+/** What is on the message fields. Made anew when the colors around it change: it reads from the page how dark it is. */
+function useSeason(chosen: Chosen | undefined, scenery: Scenery | undefined, isDark: boolean): void {
+	const field = useKnown(MessageField);
+	const season = field && chosen ? seasonOf(field, scenery?.settings) : undefined;
+	const { look, own } = chosen ?? {};
+	// biome-ignore lint/correctness/useExhaustiveDependencies: the colors are not used here, but read from the page.
+	useEffect(() => (season ? dressFields(season) : undefined), [season, isDark, look, own]);
 }
 
 /** The play mode of the background, from the moment someone asks for it to the end. In the background's colors. */
