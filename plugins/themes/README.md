@@ -103,7 +103,7 @@ Right-click an empty part of the sidebar.
 
 <table>
 <tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/menu-style.webp" alt="The menu on the sidebar with color mode, colors, style, background, font and font size, and the styles opened beside it"><br>Color mode, colors, style, font and font size</td>
+<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/menu-style.webp" alt="The menu on the sidebar with color mode, colors, style, background and font, and the styles opened beside it"><br>Color mode, colors, style, background and font</td>
 <td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/menu-background.webp" alt="The same menu with small pictures of the backgrounds opened beside it"><br>The backgrounds</td>
 </tr>
 </table>

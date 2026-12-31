@@ -425,6 +425,11 @@
 	inline-size: 12rem;
 }
 
+/* Its rows say what is chosen, so it is as wide as the menu. */
+[data-wizards-flyout="themes"] > .beside {
+	inline-size: 15rem;
+}
+
 .beside:has(.small) {
 	inline-size: 17rem;
 }
@@ -496,18 +501,6 @@
 
 .small .picture {
 	border-radius: var(--semantic-dimension-radius-small);
-}
-
-.stepper {
-	display: grid;
-	grid-template-columns: auto 3rem auto;
-	align-items: center;
-	font-variant-numeric: tabular-nums;
-	text-align: center;
-}
-
-.menu .stepper button {
-	block-size: calc(var(--row) - 0.25rem);
 }
 
 .menu .field {
