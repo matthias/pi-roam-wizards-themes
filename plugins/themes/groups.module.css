@@ -1,0 +1,40 @@
+/* The headings over the groups of the sidebar (groups.tsx), in the type of Pi Roam's own labels there. */
+.heading {
+	margin: 0 0 calc(-1 * var(--semantic-dimension-space-gap-x-small));
+}
+
+.heading > button {
+	display: flex;
+	align-items: center;
+	gap: 0.125rem;
+	inline-size: 100%;
+	min-block-size: var(--semantic-dimension-size-medium);
+	padding: 0 var(--rail-row-end) 0 var(--rail-row-start);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	text-align: start;
+	cursor: pointer;
+}
+
+.heading > button:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.heading > button:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-halo);
+	outline-offset: -2px;
+}
+
+.heading svg {
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+
+.heading > button[aria-expanded="false"] svg {
+	transform: rotate(-90deg);
+}

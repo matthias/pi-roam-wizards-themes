@@ -137,6 +137,10 @@ With some of them the message field moves too: snow lies on it in the mountains,
 
 A small pixel figure at the top of the sidebar, with your name. Click it for the color mode, the colors and your settings. You choose its hair, glasses, clothes and more in the settings, under **Themes**, or turn it off there.
 
+## The sidebar
+
+Pinned, Projects and More are headings that fold with a click. One switch in the settings turns them off. The idea is from [UX-reframe](https://roam-reframed.smeidu.com/) by Markus Schmeiduch.
+
 ## Bored?
 
 Type `pi` over some of the backgrounds, quickly and outside of any text field. Escape ends it. Space arcade, Curvy road and New Year can be played with the mouse or with the arrow keys and space.

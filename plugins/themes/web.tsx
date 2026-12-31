@@ -3,11 +3,13 @@
 import { defineFacet, type JsonValue, type Preference, Translations } from "@earendil-works/pi-roam/v1";
 import { MyPreferences, readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
 import { DrawIcon, pageHold, useHeld } from "@earendil-works/pi-roam/v1/web";
+import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { loadFonts } from "./app-fonts.ts";
 import { AvatarSpot } from "./avatar/spot.tsx";
 import { offerFonts } from "./font-files.ts";
+import { GROUP_SECTIONS } from "./groups.tsx";
 import { dressPage } from "./head.ts";
 import { useHostHeader } from "./host-header.ts";
 import { BarMenu } from "./menu.tsx";
@@ -46,6 +48,7 @@ import { SidebarExtras } from "./sidebar.tsx";
 export default defineFacet((_host, self) => {
 	dressPage();
 	self.contribute(Translations, messages.translations);
+	self.contribute(CodingRailSections, GROUP_SECTIONS);
 	pageHold(self, LookHold);
 	preferenceSection(self, {
 		name: SECTION,

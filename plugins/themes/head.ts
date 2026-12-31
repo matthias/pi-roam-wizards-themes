@@ -4,6 +4,7 @@
 // may answer with a page it kept.
 
 import { FRAME_CSS } from "./frame.ts";
+import { GROUPS_CSS } from "./groups-css.ts";
 import {
 	ATTRIBUTE,
 	GROUND,
@@ -41,7 +42,7 @@ const css = `${themes
 			? `${here}${block(light)}@media (prefers-color-scheme: dark){${here}:not([data-color-scheme="light"])${block(dark)}}${here}[data-color-scheme="dark"]${block(dark)}`
 			: `${here}${block(light)}${here}[${GROUND}="deep"]${block(dark)}`;
 	})
-	.join("")}${SHAPE_CSS}\n${FRAME_CSS}`;
+	.join("")}${SHAPE_CSS}\n${FRAME_CSS}\n${GROUPS_CSS}`;
 
 const SHEETS = {
 	css,
