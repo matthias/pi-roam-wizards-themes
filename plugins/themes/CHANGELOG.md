@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- In Pi Roam's Mac app and in Radius, the bar around the page is dark as long as a theme on a dark ground is shown. It was light when the color mode was light.
+- With the Sidebar of UX-reframe installed, its buttons are all there: New and Search no longer lie over its settings, and in Rounded the collapsed sidebar opens again.
+
 ## [0.1.7] - 2026-12-31
 
 ### Changed

@@ -9,6 +9,7 @@ import { loadFonts } from "./app-fonts.ts";
 import { AvatarSpot } from "./avatar/spot.tsx";
 import { offerFonts } from "./font-files.ts";
 import { dressPage } from "./head.ts";
+import { useHostHeader } from "./host-header.ts";
 import { BarMenu } from "./menu.tsx";
 import { messages } from "./messages.ts";
 import { hasGame, mayPlay, play, whenAsked } from "./play/play.ts";
@@ -64,6 +65,7 @@ function LookHold() {
 	useShown(look, ATTRIBUTE, REMEMBERED);
 	useShown(style, STYLE_ATTRIBUTE, REMEMBERED_STYLE);
 	useOwnSheet(chosen);
+	useHostHeader(chosen !== undefined && lookOf(look ?? "pi", chosen.own).ground === "dark");
 	usePiSize(size !== undefined && size !== 100);
 	useLayoutEffect(() => {
 		offerFonts();

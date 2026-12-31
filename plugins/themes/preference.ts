@@ -165,4 +165,6 @@ export const OWN_GROUND = "data-wizards-own-tone";
 export const SCHEMES = ["system", "light", "dark"] as const;
 
 /** Where Pi Roam keeps the light, dark or system the person asked for (its `chrome` plugin's `remembered-theme.ts`). */
+/** On `<html>` while the bar around the page is kept dark (`host-header.ts`): whether it was night before. */
+export const HELD_NIGHT = "data-wizards-held-night";
 export const PI_SCHEME = "pi.chrome.remembered-theme";

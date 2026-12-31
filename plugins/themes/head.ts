@@ -7,6 +7,7 @@ import { FRAME_CSS } from "./frame.ts";
 import {
 	ATTRIBUTE,
 	GROUND,
+	HELD_NIGHT,
 	Look,
 	OWN_GROUND,
 	PI_SCHEME,
@@ -56,6 +57,7 @@ const SHEETS = {
 		style: STYLE_ATTRIBUTE,
 		ground: GROUND,
 		ownGround: OWN_GROUND,
+		heldNight: HELD_NIGHT,
 		keptScheme: PI_SCHEME,
 		keptLook: REMEMBERED,
 		keptStyle: REMEMBERED_STYLE,
@@ -94,7 +96,9 @@ function dress({ css, grounds, looks, styles, look, style, names }: typeof SHEET
 		const worn = root.getAttribute(names.look) ?? "";
 		const ground = worn === "own" ? (root.getAttribute(names.ownGround) ?? undefined) : grounds[worn];
 		if (ground === undefined && !root.hasAttribute(names.ground)) return;
-		const isDeep = (chosen ?? (night.matches ? "dark" : "light")) === "dark";
+		const held = root.getAttribute(names.heldNight);
+		const isNight = held === null ? night.matches : held === "yes";
+		const isDeep = (chosen ?? (isNight ? "dark" : "light")) === "dark";
 		if (ground === undefined) root.removeAttribute(names.ground);
 		else root.setAttribute(names.ground, isDeep ? "deep" : "");
 		const shown = ground === undefined ? chosen : isDeep ? "dark" : ground;
@@ -116,7 +120,7 @@ function dress({ css, grounds, looks, styles, look, style, names }: typeof SHEET
 	follow();
 	night.addEventListener("change", follow);
 	const watch = new MutationObserver(follow);
-	watch.observe(root, { attributeFilter: ["data-color-scheme", names.look, names.ownGround] });
+	watch.observe(root, { attributeFilter: ["data-color-scheme", names.look, names.ownGround, names.heldNight] });
 	const dressed = {
 		version,
 		own,
