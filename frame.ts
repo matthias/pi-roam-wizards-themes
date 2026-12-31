@@ -22,8 +22,12 @@ const CHAT_ICON = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="htt
 /** The place of the avatar in the sidebar (`avatar/spot.tsx`). */
 export const PERSON = "[data-wizards-person]";
 
+/** Marks the sidebar of UX-reframe, which has New, Search and all else in a place of its own. */
+const REFRAMED = ":has(.ia-start)";
 /** The sidebar with the avatar, while it is not collapsed. */
 const OPEN = `${SIDEBAR}:not([data-collapsed]):has(> ${PERSON})`;
+/** Pi Roam's own New and Search in it. */
+const ACTIONS = `${OPEN} [data-coding-rail-actions]:not(${REFRAMED})`;
 /** Pi Roam's own icon for New. */
 const PLUS = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M444-444H240v-72h204v-204h72v204h204v72H516v204h-72v-204Z"/></svg>')}")`;
 
@@ -46,9 +50,9 @@ ${DENSE} > [data-coding-title-row]:has(+ ${PERSON}) { margin-block-end: 0; }
 ${OPEN} { position: relative; }
 ${OPEN} [data-coding-rail-scroll], ${OPEN} :has(> [data-coding-rail-scroll]) { position: static !important; }
 ${OPEN} > ${PERSON} > button { inline-size: calc(100% - 4.5rem); }
-${OPEN} [data-coding-rail-actions] > :has(> [data-coding-new-more]) { display: contents; }
-${OPEN} [data-coding-rail-actions] > :has(> [data-coding-new-more]) > [data-coding-new] { display: none; }
-${OPEN} [data-coding-rail-actions] :is([data-coding-new-more], [data-command-menu-button]) {
+${ACTIONS} > :has(> [data-coding-new-more]) { display: contents; }
+${ACTIONS} > :has(> [data-coding-new-more]) > [data-coding-new] { display: none; }
+${ACTIONS} :is([data-coding-new-more], [data-command-menu-button]) {
 	position: absolute;
 	inset-block-start: calc(var(--title-row-block-size, 0px) + var(--semantic-dimension-space-gap-small) + 20px - 1rem);
 	inset-inline-end: var(--rail-inset);
@@ -60,16 +64,16 @@ ${OPEN} [data-coding-rail-actions] :is([data-coding-new-more], [data-command-men
 	justify-content: center;
 	opacity: 1;
 }
-${OPEN} [data-coding-rail-actions] [data-coding-new-more] { inset-inline-end: calc(var(--rail-inset) + 2.25rem); }
-${OPEN} [data-coding-new-more] > svg { display: none; }
-${OPEN} [data-coding-new-more]::after {
+${ACTIONS} [data-coding-new-more] { inset-inline-end: calc(var(--rail-inset) + 2.25rem); }
+${ACTIONS} [data-coding-new-more] > svg { display: none; }
+${ACTIONS} [data-coding-new-more]::after {
 	content: "";
 	inline-size: var(--semantic-dimension-size-icon);
 	block-size: var(--semantic-dimension-size-icon);
 	background: currentColor;
 	mask: ${PLUS} center / contain no-repeat;
 }
-${OPEN} [data-command-menu-button] > span:last-child { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+${ACTIONS} [data-command-menu-button] > span:last-child { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 /* Pi Roam's own sidebar: the avatar is as far from its edges as the rows are, and collapsed below the line of the tabs. */
 :root:not([${STYLE_ATTRIBUTE}="rounded"]) ${SIDEBAR} {
 	> ${PERSON} { padding-block-start: var(--semantic-dimension-space-gap-small); }
@@ -117,7 +121,8 @@ ${BAR} {
 ${BAR} ${LINE}:has([data-active]) { background: var(--wizards-page, var(--semantic-color-background-canvas)); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
 ${DENSE} { inline-size: calc(2 * (var(--rail-inset) + var(--rail-row-start)) + var(--semantic-dimension-size-icon)); }
 ${DENSE} > div:has(> * [data-coding-rail]) { content-visibility: visible; }
-${DENSE} > [data-coding-compact-top] { display: none; }
+${DENSE} > [data-coding-compact-top]:not(${REFRAMED}) { display: none; }
+${DENSE}:has(> [data-coding-compact-top] .ia-start) [data-coding-rail-actions] { display: none; }
 ${DENSE} [data-coding-rail] [style*="--rail-depth"] { --rail-depth: 0 !important; }
 ${DENSE} [data-coding-item]:not(${CHAT}, ${WITH_ICON}),
 ${DENSE} [data-coding-places] li:not([data-coding-item]) > button:not(${ARCHIVE}),

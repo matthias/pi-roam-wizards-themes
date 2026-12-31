@@ -88,6 +88,10 @@ export const messages = themesPlugin.messages({
 		messageField: "Animate the message field",
 		messageFieldWhat:
 			"Fits the background: snow, flowers, water, leaves or New Year. Backgrounds without a match stay plain.",
+		groups: "Groups in the sidebar that fold",
+		group_pinned: "Pinned",
+		group_projects: "Projects",
+		group_more: "More",
 		make: "Make your own",
 		edit: "Edit",
 		kind: "Kind",
@@ -191,6 +195,10 @@ export const messages = themesPlugin.messages({
 		messageField: "Nachrichtenfeld animieren",
 		messageFieldWhat:
 			"Passend zum Hintergrund: Schnee, Blumen, Wasser, Laub oder Silvester. Hintergründe, zu denen nichts passt, bleiben ohne.",
+		groups: "Einklappbare Gruppen in der Seitenleiste",
+		group_pinned: "Angeheftet",
+		group_projects: "Projekte",
+		group_more: "Mehr",
 		make: "Eigenen erstellen",
 		edit: "Bearbeiten",
 		kind: "Art",
