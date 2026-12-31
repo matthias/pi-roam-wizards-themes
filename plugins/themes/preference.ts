@@ -137,6 +137,13 @@ export const AvatarShown = themesPlugin.preference<boolean>("avatar-shown", {
 	default: true,
 });
 
+/** Whether the sidebar has a heading over the pinned chats, the projects and the rest, each of which folds. */
+export const SidebarGroups = themesPlugin.preference<boolean>("sidebar-groups", {
+	version: 1,
+	schema: bool(),
+	default: true,
+});
+
 /** The section of the settings, and the place in it where a background is made: `?modal=pi.chrome.me/wizards-themes/make`. */
 export const SECTION = "wizards-themes";
 export const MAKE = "make";
@@ -163,6 +170,9 @@ export const OWN_GROUND = "data-wizards-own-tone";
 
 /** Pi Roam's own preference for light and dark, in the order it is offered. */
 export const SCHEMES = ["system", "light", "dark"] as const;
+
+/** On `<html>` while the bar around the page is kept dark (`host-header.ts`): whether it was night before. */
+export const HELD_NIGHT = "data-wizards-held-night";
 
 /** Where Pi Roam keeps the light, dark or system the person asked for (its `chrome` plugin's `remembered-theme.ts`). */
 export const PI_SCHEME = "pi.chrome.remembered-theme";

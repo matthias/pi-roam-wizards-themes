@@ -14,6 +14,7 @@ import {
 	Own,
 	OwnBackgrounds,
 	ShowThrough,
+	SidebarGroups,
 	Style,
 } from "./preference.ts";
 
@@ -31,6 +32,7 @@ export default defineFacet((_host, self) => {
 		MessageField,
 		MyAvatar,
 		AvatarShown,
+		SidebarGroups,
 	]);
 	self.contribute(PageHeadScripts, { source: HEAD_SCRIPT, when: "always" });
 });

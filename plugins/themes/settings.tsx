@@ -1,7 +1,7 @@
 // The section of a person's settings for the themes: every theme as a small picture of the page in it, the colors of
 // their own, Pi Roam's own light and dark, the style, the font and the background.
 
-import { EditIcon, ErrorLine, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { EditIcon, ErrorLine, LayersIcon, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { Theme as Scheme } from "@earendil-works/pi-roam/v1/web/chrome";
 import { type PreferenceSectionProps, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { AvatarSection } from "./avatar/editor.tsx";
@@ -22,6 +22,7 @@ import {
 	MessageField,
 	Own,
 	SCHEMES,
+	SidebarGroups,
 	STYLES,
 	Style,
 	type StyleChoice,
@@ -116,6 +117,7 @@ export function ThemesSection({ piece, onPiece }: PreferenceSectionProps) {
 					<span className={styles.note}>{t("messageFieldWhat")}</span>
 				</OnOff>
 			</div>
+			<OnOff icon={<LayersIcon />} preference={SidebarGroups} title={t("groups")} />
 			<AvatarSection isAsked={piece[0] === AVATAR} />
 		</div>
 	);
