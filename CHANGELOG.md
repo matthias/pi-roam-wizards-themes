@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.7] - 2026-12-31
+
+### Changed
+
+- The font size is no longer in the menus. You set it in the settings, under Themes.
+
 ## [0.1.6] - 2026-12-30
 
 ### New
