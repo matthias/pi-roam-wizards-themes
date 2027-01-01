@@ -1,59 +1,67 @@
-// The section of a person's settings for the themes: every theme as a small picture of the page in it, the colors of
-// their own, Pi Roam's own light and dark, the style, the font and the background.
+// The section of a person's settings for the themes: the styles and the colors as small pictures of the page, light
+// and dark, what other plugins here add, and the font.
 
-import { EditIcon, ErrorLine, LayersIcon, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { ErrorLine, useMessages, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import { Theme as Scheme } from "@earendil-works/pi-roam/v1/web/chrome";
 import { type PreferenceSectionProps, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
-import { AvatarSection } from "./avatar/editor.tsx";
-import { BackgroundSection } from "./background-settings.tsx";
-import { Choices, OnOff } from "./choices.tsx";
-import { ColorField } from "./color-field.tsx";
 import { facesOf, useFontName } from "./font-choice.tsx";
-import { FONT_NAMES, FONTS, type FontName, SIZES } from "./fonts.ts";
-import { ALargeSmall, Contrast } from "./icons.tsx";
+import { AS_TALL, FONT_NAMES, type FontName, SIZES } from "./fonts.ts";
+import { Choices } from "./kit/choices.tsx";
+import { ColorField } from "./kit/color-field.tsx";
+import { CHOICES, Look, lookOf, Own, STYLES, Style, type StyleChoice } from "./kit/look.ts";
+import { ThemeParts } from "./kit/places.ts";
+import { Preview, Swatch } from "./kit/preview.tsx";
+import { Fold } from "./kit/rows.tsx";
+import { useAskedDark } from "./kit/scheme.ts";
+import styles from "./kit/settings.module.css";
+import { useSlowPreference } from "./kit/slow-set.ts";
+import { useColorWords } from "./menu.tsx";
 import { messages } from "./messages.ts";
-import {
-	AVATAR,
-	CHOICES,
-	FontChoice,
-	FontSize,
-	Look,
-	MAKE,
-	MessageField,
-	Own,
-	SCHEMES,
-	SidebarGroups,
-	STYLES,
-	Style,
-	type StyleChoice,
-} from "./preference.ts";
-import { Preview } from "./preview.tsx";
-import { useAskedDark } from "./scheme.ts";
-import styles from "./settings.module.css";
-import { lookOf } from "./sheet.ts";
-import { useSlowPreference } from "./slow-set.ts";
+import { FontChoice, FontSize, SCHEMES } from "./preference.ts";
 
-export function ThemesSection({ piece, onPiece }: PreferenceSectionProps) {
+export function ThemesSection(props: PreferenceSectionProps) {
 	const { t } = useMessages(messages);
 	const [look] = usePreference(Look);
 	const [style] = usePreference(Style);
 	const [own, setOwn, problem] = useSlowPreference(Own);
 	const isDark = useAskedDark();
-	const nameOf = useFontName();
+	const words = useColorWords();
 	return (
 		<div className={styles.section}>
 			<Choices
 				label={(value) => t(value)}
-				options={CHOICES}
+				layout="three"
+				options={STYLES}
 				picture={(value) => (
-					<Preview className={styles.picture} isDark={isDark} look={value} own={own} style={style} />
+					<Preview
+						className={styles.picture}
+						isDark={isDark}
+						letters={facesOf("style", value).heading}
+						look={look}
+						own={own}
+						style={value}
+					/>
 				)}
+				preference={Style}
+				title={t("style")}
+			/>
+			<Choices label={(value) => t(value)} options={SCHEMES} preference={Scheme} title={t("scheme")} />
+			<Choices
+				label={(value) => t(value)}
+				layout="five"
+				options={CHOICES}
+				picture={(value) => <Swatch isDark={isDark} look={value} name={t(value)} own={own} />}
 				preference={Look}
 				title={t("colors")}
 			>
 				{look === "own" ? (
 					<div className={styles.fields}>
-						<ColorField label={t("mainColor")} onChange={(main) => setOwn({ ...own, main })} value={own.main} />
+						<ColorField
+							label={t("mainColor")}
+							onChange={(main) => setOwn({ ...own, main })}
+							value={own.main}
+							words={words}
+						/>
 						<ColorField
 							fallback={{
 								color: lookOf("own", { ...own, ground: "" }).sheets[isDark ? 1 : 0][
@@ -64,6 +72,7 @@ export function ThemesSection({ piece, onPiece }: PreferenceSectionProps) {
 							label={t("groundColor")}
 							onChange={(ground) => setOwn({ ...own, ground })}
 							value={own.ground}
+							words={words}
 						/>
 						<ColorField
 							fallback={{
@@ -75,75 +84,56 @@ export function ThemesSection({ piece, onPiece }: PreferenceSectionProps) {
 							label={t("textColor")}
 							onChange={(text) => setOwn({ ...own, text })}
 							value={own.text}
+							words={words}
 						/>
 						<ErrorLine text={problem} />
 					</div>
 				) : null}
 			</Choices>
-			<Choices
-				icon={<Contrast aria-hidden="true" size={20} strokeWidth={1.75} />}
-				label={(value) => t(value)}
-				options={SCHEMES}
-				preference={Scheme}
-				title={t("scheme")}
-			/>
-			<Choices
-				icon={<ShapesIcon />}
-				label={(value) => t(value)}
-				options={STYLES}
-				preference={Style}
-				title={t("style")}
-			/>
-			<div className={styles.apart}>
-				<Choices
-					label={nameOf}
-					layout="wide"
-					options={FONT_NAMES}
-					picture={(value) => <Sample font={value} name={nameOf(value)} style={style} />}
-					preference={FontChoice}
-					title={t("font")}
-				/>
-			</div>
-			<Choices
-				icon={<ALargeSmall aria-hidden="true" size={20} strokeWidth={1.75} />}
-				label={(value) => `${value} %`}
-				options={SIZES}
-				preference={FontSize}
-				title={t("fontSize")}
-			/>
-			<div className={styles.apart}>
-				<BackgroundSection isAsked={piece[0] === MAKE} isDark={isDark} onAnswered={() => onPiece([], "replace")} />
-				<OnOff icon={<EditIcon />} preference={MessageField} title={t("messageField")}>
-					<span className={styles.note}>{t("messageFieldWhat")}</span>
-				</OnOff>
-			</div>
-			<OnOff icon={<LayersIcon />} preference={SidebarGroups} title={t("groups")} />
-			<AvatarSection isAsked={piece[0] === AVATAR} />
+			{useRegistry(ThemeParts)?.map(({ part, component: Part }) => (
+				<Part key={part} {...props} />
+			))}
+			<FontField style={style} />
 		</div>
 	);
 }
 
-/** The font's name written in it, and what kind it is. */
-function Sample({
-	font,
-	name,
-	style,
-}: {
-	readonly font: FontName;
-	readonly name: string;
-	readonly style: StyleChoice;
-}) {
+/** The font in use, which opens all of them and the size. */
+function FontField({ style }: { readonly style: StyleChoice }) {
+	const { t } = useMessages(messages);
+	const [font] = usePreference(FontChoice);
+	const [size] = usePreference(FontSize);
+	const nameOf = useFontName();
+	return (
+		<Fold
+			piece="font"
+			picture={<Sample font={font} style={style} />}
+			title={t("font")}
+			value={size === 100 ? nameOf(font) : `${nameOf(font)}, ${size} %`}
+		>
+			<Choices
+				label={nameOf}
+				layout="four"
+				options={FONT_NAMES}
+				picture={(value) => <Sample font={value} style={style} />}
+				preference={FontChoice}
+				title={t("font")}
+			/>
+			<Choices label={(value) => `${value} %`} options={SIZES} preference={FontSize} title={t("fontSize")} />
+		</Fold>
+	);
+}
+
+/** A headline and text in the font. */
+function Sample({ font, style }: { readonly font: FontName; readonly style: StyleChoice }) {
 	const { t } = useMessages(messages);
 	const { text, heading } = facesOf(font, style);
-	const category = font === "style" ? undefined : FONTS[font].category;
 	return (
-		<span className={styles.sample}>
-			<span className={styles.sampleName} style={{ fontFamily: heading }}>
-				{name}
+		<span aria-hidden="true" className={styles.sample} style={{ fontFamily: text, fontSizeAdjust: AS_TALL }}>
+			<span className={styles.sampleHead} style={{ fontFamily: heading }}>
+				{t("headline")}
 			</span>
-			<span className={styles.sampleText} style={{ fontFamily: text }}>
-				Aa Bb 123 {category === undefined || category === "system" ? "" : t(category)}
-			</span>
+			<span>{t("normalText")}</span>
 		</span>
 	);
 }

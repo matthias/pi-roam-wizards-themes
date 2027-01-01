@@ -1,16 +1,17 @@
-// The avatar in the settings: the figure, and every trait to choose. Each choice is saved at once.
+// The avatar on the person's profile in the settings: a row that unfolds to the figure and every trait to choose. Each
+// choice is saved at once.
 
 import { Button } from "@earendil-works/elanor-react";
-import { ErrorLine, PersonIcon, RefreshIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { ErrorLine, KeyboardArrowDownIcon, RefreshIcon, useMessages, ValueRow } from "@earendil-works/pi-roam/v1/web";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
-import { OnOff, Options } from "../choices.tsx";
-import { messages } from "../messages.ts";
-import { AvatarShown, MyAvatar } from "../preference.ts";
-import settings from "../settings.module.css";
-import { useSlowPreference } from "../slow-set.ts";
 import styles from "./avatar.module.css";
 import { Figure } from "./figure-view.tsx";
+import { Options } from "../kit/choices.tsx";
+import settings from "../kit/settings.module.css";
+import { useSlowPreference } from "../kit/slow-set.ts";
+import { messages } from "./messages.ts";
 import { GARMENT, HAIR, SKIN } from "./palette.ts";
+import { MyAvatar } from "./preference.ts";
 import type { View } from "./stack.ts";
 import { StillFigure } from "./still.tsx";
 import { type Avatar, TRAITS } from "./traits.ts";
@@ -38,15 +39,55 @@ function anyone(): Avatar {
 	};
 }
 
-/** `isAsked`: the menu of the avatar sent the person here. */
-export function AvatarSection({ isAsked }: { readonly isAsked: boolean }) {
+/** Whether the next look at the profile finds the avatar unfolded: the avatar's own menu sends people there to change it. */
+let isAskedFor = false;
+export function askForAvatar(): void {
+	isAskedFor = true;
+}
+
+/** The row on the profile, folded until someone wants to change the avatar. */
+export function AvatarRow() {
+	const { t } = useMessages(messages);
+	const [avatar] = useSlowPreference(MyAvatar);
+	const [isOpen, setOpen] = useState(() => isAskedFor);
+	const editor = useRef<HTMLLIElement>(null);
+	const id = useId();
+	useEffect(() => {
+		if (isAskedFor) editor.current?.scrollIntoView({ block: "nearest" });
+		isAskedFor = false;
+	}, []);
+	return (
+		<>
+			<ValueRow
+				control={
+					<button
+						aria-controls={id}
+						aria-expanded={isOpen}
+						aria-label={t("avatarChange")}
+						className={styles.fold}
+						data-wizards-avatar-fold=""
+						onClick={() => setOpen(!isOpen)}
+						type="button"
+					>
+						<Figure avatar={avatar} className={styles.tile} size={1} view="head" />
+						<KeyboardArrowDownIcon />
+					</button>
+				}
+				label={t("avatar")}
+			/>
+			{isOpen ? (
+				<li className={styles.unfolded} id={id} ref={editor}>
+					<AvatarEditor />
+				</li>
+			) : null}
+		</>
+	);
+}
+
+function AvatarEditor() {
 	const { t } = useMessages(messages);
 	const [avatar, set, problem] = useSlowPreference(MyAvatar);
 	const [group, setGroup] = useState<(typeof GROUPS)[number]>("head");
-	const section = useRef<HTMLDivElement>(null);
-	useEffect(() => {
-		if (isAsked) section.current?.scrollIntoView({ block: "start" });
-	}, [isAsked]);
 	/** A trait that is something worn: its look, and its color once there is something to see. */
 	const worn = (trait: "top" | "bottom" | "shoes" | "hat" | "accessory", view: View) => {
 		const { style, color } = avatar[trait];
@@ -74,8 +115,7 @@ export function AvatarSection({ isAsked }: { readonly isAsked: boolean }) {
 		);
 	};
 	return (
-		<div className={`${settings.apart} ${styles.section}`} data-wizards-avatar-section="" ref={section}>
-			<OnOff icon={<PersonIcon />} preference={AvatarShown} title={t("avatarPlace")} />
+		<div className={settings.section} data-wizards-avatar-section="">
 			<div className={styles.maker}>
 				<div className={styles.stage}>
 					<Figure avatar={avatar} className={styles.body} follows size={2} turns={t("avatarTurn")} view="body" />

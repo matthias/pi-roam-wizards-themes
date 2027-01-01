@@ -1,6 +1,6 @@
 # Themes
 
-Colors, styles and fonts for all of [Pi Roam](https://pi.dev/roam) and the wizards apps in it, and moving backgrounds if you like. Everyone picks their own in the settings, under Themes, or with a right click on the sidebar.
+Colors, styles and fonts for all of [Pi Roam](https://pi.dev/roam) and the wizards apps in it, moving backgrounds, and order in the sidebar. Everyone picks their own in the settings, under Themes and Sidebar, or with a right click on the sidebar.
 
 <img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/top.webp" alt="A chat in Pi in the colors Petrol and the style Rounded: a plan for an online shop as a table, and a question about shipping">
 
@@ -99,18 +99,13 @@ All of them have a dark mode, and can follow your system.
 
 ## The menu
 
-Right-click an empty part of the sidebar.
+Right-click an empty part of the sidebar. **Theme settings** has the theme; the rest is about the sidebar itself.
 
-<table>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/menu-style.webp" alt="The menu on the sidebar with color mode, colors, style, background and font, and the styles opened beside it"><br>Color mode, colors, style, background and font</td>
-<td width="50%"><img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/menu-background.webp" alt="The same menu with small pictures of the backgrounds opened beside it"><br>The backgrounds</td>
-</tr>
-</table>
+<img width="750" src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/menu-theme.webp" alt="The menu on the sidebar, with the choices of the theme opened beside it and the styles beside those">
 
 All of it is in the settings too, under **Themes**.
 
-<img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/settings.webp" alt="The settings under Themes: ten sets of colors, color mode and style">
+<img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/settings-themes.webp" alt="The settings under Themes: style, light or dark, ten sets of colors, background and font">
 
 ## Backgrounds
 
@@ -133,13 +128,20 @@ It needs no other plugin and works beside the [wizards apps](https://github.com/
 
 With some of them the message field moves too: snow lies on it in the mountains, flowers grow on it under the sky. One switch in the settings turns that off.
 
-## Your avatar
-
-A small pixel figure at the top of the sidebar, with your name. Click it for the color mode, the colors and your settings. You choose its hair, glasses, clothes and more in the settings, under **Themes**, or turn it off there.
-
 ## The sidebar
 
-Pinned, Projects and More are headings that fold with a click. One switch in the settings turns them off. The idea is from [UX-reframe](https://roam-reframed.smeidu.com/) by Markus Schmeiduch.
+<img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/sidebar.webp" alt="The sidebar with a pinned project, a group named Customers and the menu of the projects">
+
+- You, New and Search are in one row at the top. Click your name for the colors, your language and your settings.
+- Pinned, Projects and More are headings that fold with a click. The idea is from [UX-reframe](https://roam-reframed.smeidu.com/) by Markus Schmeiduch; beside its sidebar ours step back.
+- Groups of your own, each with a menu and a + on its heading. Put a project or a chat in one from its own menu, with "Move to group…".
+- Pin projects, files and boards, not only chats. Sort projects by what was last updated, or see all chats in one list.
+
+Your row at the top and the headings can be turned off in the settings, under **Sidebar**.
+
+## Your avatar
+
+A small pixel figure beside your name. You choose its hair, glasses, clothes and more on your **Profile** page in the settings.
 
 ## Bored?
 

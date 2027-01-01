@@ -21,25 +21,24 @@ const DEPARTURE_MONO = `"Departure Mono", ${SYSTEM_MONO}`;
 export type Font = {
 	/** Its own name, in every language; none: a word of ours. */
 	readonly title?: string;
-	readonly category: "sans" | "mono" | "pixel" | "system";
 	readonly text: string;
 	readonly heading: string;
 	readonly code: string;
 };
 
-const one = (title: string, category: "sans" | "mono" | "pixel", code: string): Font => {
-	const text = `"${title}", ${category === "sans" ? SYSTEM : SYSTEM_MONO}`;
-	return { title, category, text, heading: text, code };
+const one = (title: string, kind: "sans" | "mono", code: string): Font => {
+	const text = `"${title}", ${kind === "sans" ? SYSTEM : SYSTEM_MONO}`;
+	return { title, text, heading: text, code };
 };
 
 export const FONTS: Readonly<Record<Exclude<FontName, "style">, Font>> = {
-	system: { category: "system", text: SYSTEM, heading: SYSTEM, code: SYSTEM_MONO },
+	system: { text: SYSTEM, heading: SYSTEM, code: SYSTEM_MONO },
 	geist: { ...one("Geist", "sans", GEIST_MONO), heading: `"Space Grotesk", ${SYSTEM}` },
 	barlow: one("Barlow", "sans", GEIST_MONO),
 	"noto-sans-display": one("Noto Sans Display", "sans", GEIST_MONO),
 	"geist-mono": one("Geist Mono", "mono", GEIST_MONO),
 	"fira-mono": one("Fira Mono", "mono", `"Fira Mono", ${SYSTEM_MONO}`),
-	"departure-mono": one("Departure Mono", "pixel", DEPARTURE_MONO),
+	"departure-mono": one("Departure Mono", "mono", DEPARTURE_MONO),
 };
 
 /** What the pixel style writes in. */

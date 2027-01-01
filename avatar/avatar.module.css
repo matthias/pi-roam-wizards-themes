@@ -1,68 +1,50 @@
 /*
- * The avatar: on top of the sidebar (spot.tsx) and in the settings (editor.tsx). A tile is as wide as a cube of the
+ * The avatar: on top of the sidebar (web.tsx) and on the profile (editor.tsx). A tile is as wide as a cube of the
  * figure is small, so its size is in pixels, never in rem: between two pixels its cubes would blur.
  */
-.spot {
-	flex: none;
-	padding: 0 var(--rail-inset) var(--semantic-dimension-space-padding-small);
-}
-
-.person {
-	display: flex;
-	align-items: center;
-	gap: var(--semantic-dimension-space-gap-medium);
-	inline-size: 100%;
-	/* The middle of the tile is over the middle of the icons below. */
-	padding: 0 0 0 max(0px, calc(var(--rail-row-start) + var(--semantic-dimension-size-icon) / 2 - 20px));
-	overflow: hidden;
-	border: 0;
-	border-radius: 9px;
-	background: none;
-	color: var(--semantic-color-text-primary);
-	font: var(--semantic-typography-ui-primary);
-	text-align: start;
-	cursor: pointer;
-}
-
 .tile {
 	flex: none;
 	border-radius: 9px;
 	background: var(--wizards-tile, color-mix(in oklab, var(--semantic-color-text-primary) 9%, transparent));
 }
 
-.name {
-	min-inline-size: 0;
-	overflow: hidden;
-	font-weight: var(--semantic-font-weight-ui-selected);
-	text-overflow: ellipsis;
-	white-space: nowrap;
+/* The row on the profile, and below it the editor. */
+.fold {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	margin-block: 0.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 9px;
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
 }
 
-.person:focus-visible {
+.fold > svg {
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+}
+
+.fold[aria-expanded="true"] > svg {
+	transform: rotate(180deg);
+}
+
+.fold:focus-visible {
 	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
-	outline-offset: -2px;
 }
 
-@media (hover: hover) {
-	.person:hover .tile {
-		--wizards-tile: color-mix(in oklab, var(--semantic-color-text-primary) 15%, transparent);
-	}
+.unfolded {
+	list-style: none;
 }
 
-.person[data-popup-open] .tile {
-	--wizards-tile: color-mix(in oklab, var(--semantic-color-text-primary) 15%, transparent);
+.unfolded > * {
+	padding-block-start: 0;
 }
 
-.who {
-	padding: 0.375rem 0.5rem;
-	overflow: hidden;
-	font-weight: var(--semantic-font-weight-ui-selected);
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.section {
-	scroll-margin-block-start: var(--semantic-dimension-space-padding-large);
+.unfolded > * > :first-child {
+	border-block-start: 0;
 }
 
 .maker {

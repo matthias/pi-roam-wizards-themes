@@ -1,38 +1,9 @@
-import { defineFacet } from "@earendil-works/pi-roam/v1";
-import { PageHeadScripts } from "@earendil-works/pi-roam/v1/server";
-import { Preferences } from "@earendil-works/pi-roam/v1/server/preferences";
-import { HEAD_SCRIPT } from "./head.ts";
-import {
-	AvatarShown,
-	Background,
-	CityChoice,
-	FontChoice,
-	FontSize,
-	Look,
-	MessageField,
-	MyAvatar,
-	Own,
-	OwnBackgrounds,
-	ShowThrough,
-	SidebarGroups,
-	Style,
-} from "./preference.ts";
+// The server side of all parts, written by scripts/joined.ts in the source.
 
-export default defineFacet((_host, self) => {
-	self.contribute(Preferences, [
-		Look,
-		Own,
-		Style,
-		FontChoice,
-		FontSize,
-		Background,
-		CityChoice,
-		OwnBackgrounds,
-		ShowThrough,
-		MessageField,
-		MyAvatar,
-		AvatarShown,
-		SidebarGroups,
-	]);
-	self.contribute(PageHeadScripts, { source: HEAD_SCRIPT, when: "always" });
-});
+import { together } from "./kit/together.ts";
+import themes from "./themes-server.ts";
+import sidebar from "./sidebar/server.ts";
+import avatar from "./avatar/server.ts";
+import backgrounds from "./backgrounds/server.ts";
+
+export default together([themes, sidebar, avatar, backgrounds]);

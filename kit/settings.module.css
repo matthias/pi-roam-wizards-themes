@@ -1,0 +1,753 @@
+/*
+ * The themes in a person's settings (settings.tsx): a gallery of cards, then a row per further choice, set apart by
+ * lines. Its text starts where the section's heading does. All of it answers to the width of the section itself.
+ */
+.section {
+	--line: calc(2.25rem + 6px);
+
+	container-type: inline-size;
+	padding: var(--semantic-dimension-space-padding-medium) var(--semantic-dimension-space-padding-small);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+}
+
+/* The line of a row: as high as a bar, so all titles stand as far below the top of their row. */
+.title {
+	display: flex;
+	min-block-size: var(--line);
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.gallery {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block-end: var(--semantic-dimension-space-padding-x-large);
+}
+
+.cards {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.row {
+	display: grid;
+	grid-template-columns: 7.5rem minmax(0, 1fr);
+	align-items: start;
+	gap: var(--semantic-dimension-space-gap-small) var(--semantic-dimension-space-gap-medium);
+	padding-block: var(--semantic-dimension-space-padding-small);
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.row > :nth-child(n + 3) {
+	grid-column: 1 / -1;
+}
+
+/* Twice, so it stays beside its title where the page is narrow. */
+.onOff.onOff {
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+}
+
+.bar {
+	display: grid;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: column;
+	padding: 3px;
+	border-radius: var(--semantic-dimension-radius-large);
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+/* The radio button lies over all of its card or part, unseen: it takes the press, the keys and the focus. */
+.input {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	inline-size: 100%;
+	block-size: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.card,
+.part {
+	position: relative;
+	color: var(--semantic-color-text-secondary);
+	text-align: center;
+}
+
+.card {
+	display: grid;
+	align-content: start;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.part {
+	display: grid;
+	place-items: center;
+	min-block-size: 2.25rem;
+	padding-inline: var(--semantic-dimension-space-padding-x-small);
+	border-radius: calc(var(--semantic-dimension-radius-large) - 3px);
+}
+
+.picture {
+	aspect-ratio: 180 / 112;
+}
+
+.picture,
+.sample {
+	display: block;
+	inline-size: 100%;
+	border-radius: var(--semantic-dimension-radius-large);
+	outline: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.name {
+	position: relative;
+	justify-self: center;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.three {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.five {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.four {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.six {
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+/* So far apart that the ring around one with the focus is clear of the next. */
+:is(.three, .four, .five, .six) {
+	gap: 0.625rem;
+	padding-block: var(--semantic-dimension-space-padding-x-small);
+}
+
+:is(.three, .four, .five, .six) .name {
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* As high as the cards with a name below them would be. Its edge is the sidebar. */
+.colors {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	box-sizing: border-box;
+	block-size: 4.125rem;
+	aspect-ratio: auto;
+	padding: 0.5rem;
+	overflow: hidden;
+	border: 0 solid;
+	border-inline-start-width: 0.875rem;
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+	font-size: 0.8125rem;
+	line-height: 1rem;
+	text-align: start;
+}
+
+.accent {
+	flex: none;
+	inline-size: 0.75rem;
+	block-size: 0.75rem;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-fill-primary);
+}
+
+/* A row that says what is chosen, with an arrow as Pi Roam's rows have it. All of the row opens it. */
+.foldRow {
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.fold {
+	display: flex;
+	align-items: start;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-medium);
+	inline-size: 100%;
+	padding-block: var(--semantic-dimension-space-padding-small);
+	padding-inline: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.now {
+	display: flex;
+	align-items: start;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.chosen {
+	display: flex;
+	align-items: center;
+	min-block-size: var(--line);
+}
+
+.now > svg:last-child {
+	flex: none;
+	inline-size: 1.25rem;
+	block-size: var(--line);
+	transition: rotate var(--semantic-transition-movement-disclosure);
+}
+
+.fold[aria-expanded="true"] .now > svg:last-child {
+	rotate: 180deg;
+}
+
+/* What a row opens. It grows and shrinks at Pi Roam's own pace, which is none where a person wants less motion. Wider
+ * than its content by the ring of a card with the focus. */
+.panel {
+	block-size: var(--collapsible-panel-height);
+	margin-inline: -0.5rem;
+	padding-inline: 0.5rem;
+	overflow: clip;
+	transition: block-size var(--semantic-transition-movement-disclosure);
+}
+
+.panel:is([data-starting-style], [data-ending-style]) {
+	block-size: 0;
+}
+
+.fold:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+
+.unfolded {
+	padding-block-end: var(--semantic-dimension-space-padding-medium);
+}
+
+.unfolded .gallery {
+	padding: 0;
+}
+
+.unfolded > .gallery + .row {
+	margin-block-start: var(--semantic-dimension-space-padding-small);
+	padding-block-end: 0;
+}
+
+/* As high as the cards of the colors. */
+.now .thumb {
+	inline-size: auto;
+	block-size: 4.125rem;
+}
+
+.now > :is(.thumb, .sample) {
+	flex: none;
+	margin-block: var(--semantic-dimension-space-padding-x-small);
+}
+
+/* A headline and text in a font, as large as in an answer. */
+.sample {
+	display: grid;
+	align-content: center;
+	box-sizing: border-box;
+	block-size: 4.125rem;
+	padding-inline: var(--semantic-dimension-space-padding-medium);
+	background: var(--semantic-color-background-surface);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-prose-primary);
+	text-align: start;
+}
+
+.sampleHead {
+	font: var(--semantic-typography-heading-app-5);
+}
+
+.sample > * {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.now .sample {
+	inline-size: auto;
+}
+
+/* Where a link leads to on a page: clear of its edge. */
+.goal {
+	scroll-margin-block-start: var(--semantic-dimension-space-padding-medium);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block-start: var(--semantic-dimension-space-padding-small);
+}
+
+.last {
+	margin-inline-start: auto;
+}
+
+.note {
+	color: var(--semantic-color-text-secondary);
+}
+
+.fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	gap: 0 var(--semantic-dimension-space-gap-medium);
+	padding-block-start: var(--semantic-dimension-space-padding-small);
+}
+
+.field {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	align-content: start;
+	min-inline-size: 0;
+}
+
+.fieldTitle {
+	color: var(--semantic-color-text-secondary);
+}
+
+.color {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.swatch {
+	inline-size: 2.75rem;
+	block-size: 100%;
+	min-block-size: 2.25rem;
+	padding: 0;
+	overflow: hidden;
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: none;
+	cursor: pointer;
+}
+
+.swatch::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.swatch::-webkit-color-swatch {
+	border: 0;
+	border-radius: 0;
+}
+
+.swatch::-moz-color-swatch {
+	border: 0;
+	border-radius: 0;
+}
+
+.clear {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	margin-block: auto;
+}
+
+.problem {
+	color: var(--semantic-color-text-negative);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.maker {
+	display: grid;
+	padding: var(--semantic-dimension-space-padding-medium);
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	border-radius: calc(var(--semantic-dimension-radius-large) + var(--semantic-dimension-space-padding-medium));
+}
+
+.stage {
+	display: block;
+	inline-size: 100%;
+	aspect-ratio: 7 / 2;
+	margin-block-end: var(--semantic-dimension-space-padding-small);
+	border-radius: var(--semantic-dimension-radius-large);
+}
+
+/* The cities found, below their field. */
+.found {
+	--row: var(--semantic-dimension-size-large);
+
+	display: grid;
+}
+
+.found:empty {
+	display: none;
+}
+
+.found [aria-selected="true"] {
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+.row:has(> .actions) > .actions {
+	padding: 0;
+}
+
+.maker .row:has(.slider),
+.maker .stage + .row {
+	border-block-start: 0;
+}
+
+.maker .row {
+	padding-block: var(--semantic-dimension-space-padding-small);
+}
+
+.maker .part {
+	min-block-size: 2rem;
+	font-size: 0.8125rem;
+}
+
+.maker .bar {
+	grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+	grid-auto-flow: row;
+}
+
+/* Drawn here, as the browser's own thumb is round in every style. `--at`: how far it is. */
+.slider {
+	appearance: none;
+	inline-size: 100%;
+	block-size: 1.5rem;
+	margin: 0;
+	background:
+		linear-gradient(
+			to right,
+			var(--semantic-color-background-fill-selected) var(--at),
+			var(--semantic-color-border-primary) var(--at)
+		)
+		center / 100% 0.25rem no-repeat;
+	cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+	appearance: none;
+	inline-size: 1rem;
+	block-size: 1rem;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-fill-selected);
+}
+
+.slider::-moz-range-thumb {
+	inline-size: 1rem;
+	block-size: 1rem;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-background-fill-selected);
+}
+
+.slider:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+}
+
+.card:has(:checked),
+.part:has(:checked) {
+	color: var(--semantic-color-text-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.card:has(:checked) :is(.picture, .sample, .dot) {
+	outline: var(--semantic-dimension-border-width-medium) solid var(--semantic-color-background-fill-selected);
+	outline-offset: 2px;
+}
+
+.part:has(:checked) {
+	background: light-dark(
+		var(--semantic-color-background-canvas),
+		color-mix(in oklab, var(--semantic-color-text-primary) 18%, var(--semantic-color-background-surface))
+	);
+	box-shadow:
+		0 0 0 1px rgb(0 0 0 / 0.05),
+		0 1px 3px rgb(0 0 0 / 0.14);
+}
+
+.card:has(:focus-visible) :is(.picture, .sample, .dot),
+.part:has(:focus-visible) {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 7px var(--semantic-color-focus-halo);
+}
+
+@media (hover: hover) {
+	.card:hover,
+	.part:hover {
+		color: var(--semantic-color-text-primary);
+	}
+
+	.card:not(:has(:checked), :has(:focus-visible)):hover :is(.picture, .sample, .dot) {
+		outline-color: var(--semantic-color-border-primary);
+	}
+}
+
+@media (pointer: coarse) {
+	.part {
+		min-block-size: 2.75rem;
+	}
+}
+
+@media (forced-colors: active) {
+	.picture {
+		forced-color-adjust: none;
+	}
+
+	.part:has(:checked) {
+		outline: 2px solid Highlight;
+	}
+}
+
+@container (width < 34rem) {
+	.cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.cards.three {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.cards.four {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.cards.five {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	.colors {
+		padding: 0.375rem;
+		border-inline-start-width: 0.25rem;
+		font-size: 0.6875rem;
+		line-height: 0.875rem;
+	}
+
+	.cards.six {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/*
+ * The menu on the sidebar (menu.tsx): rows as high as those of Pi Roam's menus, with what is chosen at their end. The
+ * choices that take room are in a popup beside it.
+ */
+.popup {
+	padding: 0;
+	background: var(--semantic-color-background-surface);
+	overscroll-behavior: contain;
+}
+
+.menu {
+	--row: var(--semantic-dimension-size-medium);
+
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	box-sizing: border-box;
+	inline-size: 15rem;
+	max-inline-size: 100%;
+	padding: var(--semantic-dimension-space-padding-xx-small);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.beside {
+	inline-size: 12rem;
+}
+
+/* Its rows say what is chosen, so it is as wide as the menu. */
+[data-wizards-flyout="themes"] > .beside {
+	inline-size: 15rem;
+}
+
+.beside:has(.small) {
+	inline-size: 17rem;
+}
+
+:is(.menu, .rows) hr {
+	inline-size: 100%;
+	margin-block: var(--semantic-dimension-space-padding-xx-small);
+	border: 0;
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+/* The rows one plugin puts into the menu of another. */
+.rows {
+	display: contents;
+}
+
+:is(.menu, .rows) .row {
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0;
+	min-block-size: var(--row);
+	margin: 0;
+	padding: 0 0.125rem 0 0.5rem;
+	border: 0;
+}
+
+:is(.menu, .rows) .gallery {
+	gap: 0;
+	min-inline-size: 0;
+	padding: 0;
+}
+
+:is(.menu, .rows) .title {
+	font-weight: inherit;
+}
+
+.unseen {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+:is(.menu, .rows) .bar {
+	padding: 2px;
+}
+
+:is(.menu, .rows) .part {
+	inline-size: 2rem;
+	min-block-size: calc(var(--row) - 0.5rem);
+	padding: 0;
+}
+
+.dots {
+	grid-template-columns: repeat(10, minmax(0, 1fr));
+	gap: 0.3125rem;
+	align-items: center;
+	min-block-size: var(--row);
+	padding-inline: 0.5rem;
+}
+
+.dot {
+	display: block;
+	aspect-ratio: 1;
+	border-radius: var(--semantic-dimension-radius-full);
+	outline: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-primary);
+}
+
+.small {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.5rem;
+	padding: 0.5rem;
+}
+
+.small .picture {
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+:is(.menu, .rows) .field {
+	padding: 0.375rem;
+}
+
+/* Its room is kept, so the popup stays as large. */
+:is(.menu, .rows) .field .problem {
+	min-block-size: 3.75rem;
+}
+
+.entry,
+.line {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	inline-size: 100%;
+	min-block-size: var(--row);
+	padding: 0 0.5rem;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+:is(.entry, .line) > svg {
+	flex: none;
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+
+.value {
+	flex: 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.entry > .value {
+	color: var(--semantic-color-text-secondary);
+	text-align: end;
+}
+
+.back {
+	justify-content: flex-start;
+}
+
+.entry:disabled {
+	color: var(--semantic-color-text-tertiary, var(--semantic-color-text-secondary));
+	cursor: default;
+}
+
+.entry:focus-visible,
+.line:has(:focus-visible) {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+}
+
+.entry[data-popup-open] {
+	background: var(--semantic-color-background-fill-secondary-hover);
+}
+
+@media (hover: hover) {
+	:is(.entry:enabled, .line):hover {
+		background: var(--semantic-color-background-fill-secondary-hover);
+	}
+}
+
+@media (pointer: coarse) {
+	.menu {
+		--row: 2.75rem;
+
+		inline-size: 18rem;
+	}
+
+	.dots {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		justify-items: center;
+		padding-block: 0.375rem;
+	}
+
+	.dot {
+		inline-size: 2rem;
+	}
+
+	:is(.menu, .rows) .part {
+		inline-size: 2.75rem;
+	}
+}
+
+.found .value {
+	margin-inline-start: auto;
+	color: var(--semantic-color-text-secondary);
+}
