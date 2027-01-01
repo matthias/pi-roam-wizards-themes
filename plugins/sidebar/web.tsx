@@ -8,7 +8,8 @@ import { SidebarExtras } from "./extras.tsx";
 import { GROUP_SECTIONS } from "./groups.tsx";
 import { useKnown } from "./kit/known.ts";
 import { Style } from "./kit/look.ts";
-import { inOrder, PersonFace, PersonRows } from "./kit/places.ts";
+import { BarRows, inOrder, PersonFace, PersonRows } from "./kit/places.ts";
+import { SidebarMenu } from "./menu.tsx";
 import { messages } from "./messages.ts";
 import { dressPage } from "./page-css.ts";
 import { PersonSpot } from "./person.tsx";
@@ -17,6 +18,7 @@ import { SidebarSection } from "./settings.tsx";
 
 export default defineFacet((host, self) => {
 	dressPage();
+	host.serve(BarRows, { compose: inOrder });
 	host.serve(PersonRows, { compose: inOrder });
 	host.serve(PersonFace, { compose: (entries) => entries[0]?.value });
 	self.contribute(Translations, messages.translations);
@@ -37,6 +39,7 @@ function SidebarHold() {
 		<>
 			{style === "rounded" ? <SidebarExtras /> : null}
 			{isShown ? <PersonSpot /> : null}
+			{isShown === undefined ? null : <SidebarMenu />}
 		</>
 	);
 }

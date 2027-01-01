@@ -31,7 +31,7 @@ export const Own = themesNames.preference<OwnColors>("own-colors", {
  * `pixel`: square corners, thick lines, headings in a pixel font and the rest in a fixed-width one. */
 export type StyleChoice = "pi" | "rounded" | "pixel";
 
-export const STYLES: readonly StyleChoice[] = ["rounded", "pi", "pixel"];
+export const STYLES: readonly StyleChoice[] = ["pi", "rounded", "pixel"];
 
 export const Style = themesNames.preference<StyleChoice>("style", {
 	version: 1,

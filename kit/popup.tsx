@@ -2,7 +2,8 @@
 // plugins, which share no classes, so what the menu has to know of a row is marked with data attributes.
 
 import { ArrowBackIcon, ChevronRightIcon, Popover, usePopup } from "@earendil-works/pi-roam/v1/web";
-import type { KeyboardEvent as KeyPress, ReactNode, RefObject } from "react";
+import { type KeyboardEvent as KeyPress, type ReactNode, type RefObject, useCallback, useMemo } from "react";
+import { SIDEBAR } from "./places.ts";
 import styles from "./settings.module.css";
 
 /** Cards in a row of the backgrounds. */
@@ -31,6 +32,22 @@ export function walk(event: KeyPress<HTMLElement>): void {
 	stops.at((stops.indexOf(target) + by) % stops.length)?.focus();
 }
 
+/** Stays open when a row of it presses one of Pi Roam's own buttons in the sidebar. */
+export function useStayingPopup(): ReturnType<typeof usePopup> {
+	const popup = usePopup();
+	const { onOpenChange } = popup;
+	const change = useCallback<typeof onOpenChange>(
+		(next, details) => {
+			const event = details?.event;
+			const isOurs =
+				event?.isTrusted === false && event.target instanceof Element && event.target.closest(SIDEBAR) !== null;
+			if (next || !isOurs) onOpenChange(next, details);
+		},
+		[onOpenChange],
+	);
+	return useMemo(() => ({ ...popup, onOpenChange: change }), [popup, change]);
+}
+
 /** A row that opens a choice, and says what is chosen. It opens the choice beside the menu; with `onShow` it is shown another way. */
 export function Opening({
 	piece,
@@ -45,7 +62,7 @@ export function Opening({
 	readonly content: ReactNode;
 	readonly onShow?: (() => void) | undefined;
 }) {
-	const popup = usePopup();
+	const popup = useStayingPopup();
 	const row = (
 		<>
 			{title}

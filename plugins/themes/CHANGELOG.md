@@ -8,7 +8,8 @@
 
 ### Changed
 
-- The settings fit on one page. The style comes first, with a picture of each. Backgrounds and fonts show what you chose and open with a click, the font size too.
+- The settings fit on one page. The style comes first, with a picture of each. Backgrounds and fonts show what you chose and open with a click, the font size too. Pi's own style is the first.
+- With Sidebar installed, a right click on the sidebar opens the menu of that plugin, with Themes as one row. Without it the menu is about the theme alone; "Show names" is in Sidebar.
 
 ## [0.1.8] - 2026-12-31
 

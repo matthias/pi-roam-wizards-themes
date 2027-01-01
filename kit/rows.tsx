@@ -1,7 +1,8 @@
 // A row of the settings that says what is chosen, as Pi Roam's own do, and opens all there is to choose from.
 
+import { Collapsible } from "@earendil-works/elanor-react";
 import { KeyboardArrowDownIcon } from "@earendil-works/pi-roam/v1/web";
-import { type ReactNode, useId, useState } from "react";
+import type { ReactNode } from "react";
 import styles from "./settings.module.css";
 
 export function Fold({
@@ -21,30 +22,19 @@ export function Fold({
 	readonly isOpenFirst?: boolean;
 	readonly children: ReactNode;
 }) {
-	const [isOpen, setOpen] = useState(isOpenFirst);
-	const id = useId();
 	return (
-		<div className={styles.foldRow}>
-			<button
-				aria-controls={isOpen ? id : undefined}
-				aria-expanded={isOpen}
-				className={styles.fold}
-				data-wizards-open={piece}
-				onClick={() => setOpen(!isOpen)}
-				type="button"
-			>
-				{title}
+		<Collapsible.Root className={styles.foldRow} defaultOpen={isOpenFirst}>
+			<Collapsible.Trigger className={styles.fold} data-wizards-open={piece}>
+				<span className={styles.title}>{title}</span>
 				<span className={styles.now}>
+					<span className={styles.chosen}>{value}</span>
 					{picture}
-					<span>{value}</span>
 					<KeyboardArrowDownIcon />
 				</span>
-			</button>
-			{isOpen ? (
-				<div className={styles.unfolded} id={id}>
-					{children}
-				</div>
-			) : null}
-		</div>
+			</Collapsible.Trigger>
+			<Collapsible.Panel className={styles.panel}>
+				<div className={styles.unfolded}>{children}</div>
+			</Collapsible.Panel>
+		</Collapsible.Root>
 	);
 }

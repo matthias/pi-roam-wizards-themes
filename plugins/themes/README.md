@@ -99,7 +99,7 @@ All of them have a dark mode, and can follow your system.
 
 ## The menu
 
-Right-click an empty part of the sidebar.
+Right-click an empty part of the sidebar. With the plugin Sidebar installed, choose **Themes** there.
 
 <table>
 <tr>

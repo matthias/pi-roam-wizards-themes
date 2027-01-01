@@ -74,7 +74,9 @@ it("shows every background as a finished picture, small and behind the page", as
 		button: "right",
 		clickCount: 1,
 	});
-	await once("the menu", `document.querySelector("[data-wizards-pick=background]") !== null`);
+	await once("the menu", `document.querySelector("[data-wizards-pick=themes]") !== null`);
+	await press("data-wizards-pick=themes");
+	await once("the themes", `document.querySelector("[data-wizards-pick=background]") !== null`);
 	await press("data-wizards-pick=background");
 	await pictured("the menu", "body");
 });

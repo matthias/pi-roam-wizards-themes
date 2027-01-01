@@ -5,16 +5,21 @@ import { plugin } from "@earendil-works/pi-roam/v1";
 import type { PreferenceSectionProps } from "@earendil-works/pi-roam/v1/web/preferences";
 import type { ComponentType } from "react";
 
-/** A row in the menu of Themes that opens a choice. */
-export type ThemeRow = {
+/** A row of a menu that opens a choice. */
+export type MenuRow = {
 	readonly piece: string;
-	/** Style has 10, the font 30. */
 	readonly order: number;
 	/** The row. `onShow`: there is no room beside the menu, so the menu shows `instead` in its place. */
 	readonly component: ComponentType<{ readonly onLeave: () => void; readonly onShow?: (() => void) | undefined }>;
 	readonly instead: ComponentType<{ readonly onLeave: () => void; readonly onBack: () => void }>;
 };
-export const ThemeRows = plugin("wizards.themes").registry<readonly ThemeRow[], readonly ThemeRow[]>("menu-rows", {
+/** In the choices of Themes. Style has 10, the font 30. */
+export const ThemeRows = plugin("wizards.themes").registry<readonly MenuRow[], readonly MenuRow[]>("menu-rows", {
+	version: 1,
+});
+
+/** In the menu on an empty part of the sidebar, below what is about the sidebar itself. */
+export const BarRows = plugin("wizards.sidebar").registry<readonly MenuRow[], readonly MenuRow[]>("bar-rows", {
 	version: 1,
 });
 

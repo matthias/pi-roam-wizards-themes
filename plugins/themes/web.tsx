@@ -10,8 +10,17 @@ import { dressPage } from "./head.ts";
 import { useHostHeader } from "./host-header.ts";
 import { remember, useKnown } from "./kit/known.ts";
 import { ATTRIBUTE, Look, lookOf, Own, STYLE_ATTRIBUTE, Style } from "./kit/look.ts";
-import { inOrder, PersonRows, ThemeParts, ThemeRows } from "./kit/places.ts";
-import { BarMenu, FontInstead, FontRow, PersonThemes, StyleInstead, StyleRow } from "./menu.tsx";
+import { BarRows, inOrder, PersonRows, ThemeParts, ThemeRows } from "./kit/places.ts";
+import {
+	FontInstead,
+	FontRow,
+	PersonThemes,
+	StyleInstead,
+	StyleRow,
+	ThemeBarMenu,
+	ThemesInstead,
+	ThemesRow,
+} from "./menu.tsx";
 import { messages } from "./messages.ts";
 import { themesPlugin } from "./plugin.ts";
 import {
@@ -35,6 +44,7 @@ export default defineFacet((host, self) => {
 		{ piece: "style", order: 10, component: StyleRow, instead: StyleInstead },
 		{ piece: "font", order: 30, component: FontRow, instead: FontInstead },
 	]);
+	self.contribute(BarRows, [{ piece: "themes", order: 10, component: ThemesRow, instead: ThemesInstead }]);
 	self.contribute(PersonRows, [{ part: themesPlugin.id("themes"), slot: "top", order: 10, component: PersonThemes }]);
 	pageHold(self, LookHold);
 	preferenceSection(self, {
@@ -63,7 +73,7 @@ function LookHold() {
 		)
 			loadFonts();
 	}, [style, font]);
-	return chosen ? <BarMenu /> : null;
+	return chosen ? <ThemeBarMenu /> : null;
 }
 
 /** All of it at once; `undefined` until it is read. */

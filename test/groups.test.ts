@@ -47,3 +47,38 @@ it("folds the projects, also at the next visit, but not among the icons of a col
 	);
 	await once("no headings, nothing folded", `${heading("projects")} === 0 && ${PLACES} > 0`);
 });
+
+it("has a menu of its own with what the sidebar shows", async () => {
+	const { page } = world!;
+	const js = <T>(code: string) => page.browser.evaluate<T>(code);
+	const once = async (what: string, code: string) => {
+		for (const end = Date.now() + 15_000; !(await js(code)); await new Promise((done) => setTimeout(done, 80)))
+			if (Date.now() > end) throw new Error(`never: ${what}`);
+	};
+	const side = `document.querySelector("aside[data-coding-sidebar]")`;
+	const row = (piece: string) => `document.querySelector('[data-wizards-bar-menu] [data-wizards-pick="${piece}"]')`;
+	const shown = (group: string) =>
+		`document.querySelector('[data-wizards-group="${group}"]')?.checkVisibility() === true`;
+	await page.open(world!.path());
+	await once(
+		"the menu",
+		`(${row("groups")} ?? (${side}?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 20, clientY: 500 })), null)) !== null`,
+	);
+	assert.equal(await js(`document.querySelectorAll("[data-wizards-bar-menu]").length`), 1, "not one of Themes too");
+	assert.equal(await js(`${row("groups")}.ariaChecked`), "false");
+	await js(`${row("groups")}.click()`);
+	await once("the headings", shown("projects"));
+	await js(`${row("person")}.click()`);
+	await once("no person", `document.querySelector("[data-wizards-person]") === null`);
+	await js(`${row("things")}.click()`);
+	const things = (value: string) => `document.querySelector('[data-wizards-flyout=things] input[value="${value}"]')`;
+	await once("the things", `${things("content")}?.checked === true`);
+	// Pi Roam's button goes through them one by one, so this is two presses.
+	await js(`${things("none")}.click()`);
+	await once("no things", `${side}.querySelector("[data-coding-things-switch=none]") !== null`);
+	await js(`${row("names")}.click()`);
+	await once("a narrow sidebar", `${side}.hasAttribute("data-collapsed")`);
+	assert.equal(await js(`${row("names")}.ariaChecked`), "false");
+	await js(`${row("sidebar")}.click()`);
+	await once("the settings", `location.search.includes("modal=pi.chrome.me/wizards-sidebar")`);
+});

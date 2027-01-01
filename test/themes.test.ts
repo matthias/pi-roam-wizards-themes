@@ -159,6 +159,8 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	const width = `${side}.getBoundingClientRect().width`;
 	const top = `document.querySelector('[data-coding-app="desktop"] > main').getBoundingClientRect().top`;
 	const menu = `document.querySelector("[data-wizards-bar-menu]")`;
+	/** Opens the menu, then Themes in it. */
+	const deeper = `(document.querySelector('[data-wizards-bar-menu] [data-wizards-pick="themes"]') ?? { click: () => ${side}.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 20, clientY: 500 })) }).click()`;
 	/** Asks for the menu and picks from it until `done` holds: a pick before the preferences are read is refused. */
 	const pick = (what: string, done: string) =>
 		once(
@@ -167,7 +169,7 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 			if (${done}) return true;
 			const item = document.querySelector('[data-wizards-pick="${what}"]');
 			if (item) item.click();
-			else ${side}.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 20, clientY: 500 }));
+			else ${deeper};
 			return false;
 		})()`,
 		);
@@ -183,7 +185,7 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 			const row = document.querySelector('[data-wizards-pick="${preference}"]');
 			if (input) input.click();
 			else if (row) row.click();
-			else ${side}.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 20, clientY: 500 }));
+			else ${deeper};
 			return false;
 		})()`,
 		);
@@ -195,15 +197,16 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	assert.equal(await js(top), 0, "Pi's own frame, as picked before");
 	await choose("style", "rounded", `${top} === 8`);
 	assert.equal(await js(`${menu} !== null`), true, "the menu stays open");
-	const beside = `document.querySelector("[data-wizards-flyout]")`;
+	const beside = `document.querySelector(":is([data-wizards-flyout=style], [data-wizards-flyout=background])")`;
+	const themes = `document.querySelector("[data-wizards-flyout=themes]")`;
 	assert.equal(
-		await js(`[...${menu}.querySelectorAll("*")].filter((one) =>
-			one.getBoundingClientRect().right > ${menu}.getBoundingClientRect().right).length`),
+		await js(`[${menu}, ${themes}].flatMap((menu) => [...menu.querySelectorAll("*")].filter((one) =>
+			one.getBoundingClientRect().right > menu.getBoundingClientRect().right)).length`),
 		0,
 		"nothing goes over the menu's edge",
 	);
 	await leave();
-	await once("only the choice of styles closed", `${beside} === null && ${menu} !== null`);
+	await once("only the choice of styles closed", `${beside} === null && ${themes} !== null`);
 	const key = (name: string) =>
 		js<string>(`(() => {
 			document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "${name}", bubbles: true, cancelable: true }));
@@ -216,7 +219,9 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	await key("ArrowRight");
 	await once("the styles again", `${beside}?.contains(document.activeElement)`);
 	await key("ArrowLeft");
-	await once("back in the menu", `${beside} === null && document.activeElement.dataset.wizardsPick === "style"`);
+	await once("back among the themes", `${beside} === null && document.activeElement.dataset.wizardsPick === "style"`);
+	await key("ArrowLeft");
+	await once("back in the menu", `${themes} === null && document.activeElement.dataset.wizardsPick === "themes"`);
 	await leave();
 	await once("the menu closed", `${menu} === null`);
 	assert.ok((await js<number>(width)) > 200);
@@ -282,7 +287,7 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	await once("the menu gone and the address as before", `${menu} === null && !location.search.includes("/make")`);
 	await js("history.back()");
 	await once("the settings closed", `!location.search.includes("modal=")`);
-	await pick("names", `${menu} !== null`);
+	await pick("themes", `${themes} !== null`);
 	await go("all");
 	await once(
 		"the settings",
