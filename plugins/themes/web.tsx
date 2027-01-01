@@ -2,11 +2,12 @@
 
 import { defineFacet, type JsonValue, type Preference, Translations } from "@earendil-works/pi-roam/v1";
 import { MyPreferences, readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
-import { DockToRightIcon, DrawIcon, ImageIcon, pageHold, useHeld } from "@earendil-works/pi-roam/v1/web";
+import { DockToRightIcon, DrawIcon, ImageIcon, PersonIcon, pageHold, useHeld } from "@earendil-works/pi-roam/v1/web";
 import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { loadFonts } from "./app-fonts.ts";
+import { AvatarSection } from "./avatar/editor.tsx";
 import { AvatarSpot } from "./avatar/spot.tsx";
 import { BackgroundsSection } from "./background-settings.tsx";
 import { offerFonts } from "./font-files.ts";
@@ -18,6 +19,7 @@ import { messages } from "./messages.ts";
 import { hasGame, mayPlay, play, whenAsked } from "./play/play.ts";
 import {
 	ATTRIBUTE,
+	AVATAR_SECTION,
 	AvatarShown,
 	BACKGROUNDS_SECTION,
 	Background,
@@ -65,6 +67,12 @@ export default defineFacet((_host, self) => {
 		title: messages.message("sidebar"),
 		icon: DockToRightIcon,
 		component: SidebarSection,
+	});
+	preferenceSection(self, {
+		name: AVATAR_SECTION,
+		title: messages.message("avatar"),
+		icon: PersonIcon,
+		component: AvatarSection,
 	});
 	preferenceSection(self, {
 		name: BACKGROUNDS_SECTION,

@@ -4,7 +4,7 @@
 
 ### Changed
 
-- The settings are three pages now: Themes for colors, style and font, Sidebar for the avatar and the groups, and Backgrounds, with the message field. All you have chosen stays.
+- The settings are four pages now: Themes for colors, style and font, Sidebar for the groups, Avatar, and Backgrounds, with the message field. All you have chosen stays.
 
 ## [0.1.8] - 2026-12-31
 

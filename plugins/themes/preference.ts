@@ -147,12 +147,11 @@ export const SidebarGroups = themesPlugin.preference<boolean>("sidebar-groups", 
 /** The sections of the settings, as in `?modal=pi.chrome.me/wizards-themes`. */
 export const SECTION = "wizards-themes";
 export const SIDEBAR_SECTION = "wizards-sidebar";
+export const AVATAR_SECTION = "wizards-avatar";
 export const BACKGROUNDS_SECTION = "wizards-backgrounds";
 
 /** The place where a background is made: `?modal=pi.chrome.me/wizards-backgrounds/make`. */
 export const MAKE = "make";
-/** The place where the avatar is changed. */
-export const AVATAR = "avatar";
 
 export const REMEMBERED_STYLE = themesPlugin.id("remembered-style");
 

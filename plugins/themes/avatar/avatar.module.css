@@ -61,10 +61,6 @@
 	white-space: nowrap;
 }
 
-.section {
-	scroll-margin-block-start: var(--semantic-dimension-space-padding-large);
-}
-
 .maker {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);

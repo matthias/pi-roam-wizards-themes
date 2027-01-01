@@ -2,7 +2,7 @@
 
 import { Button } from "@earendil-works/elanor-react";
 import { ErrorLine, PersonIcon, RefreshIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { OnOff, Options } from "../choices.tsx";
 import { messages } from "../messages.ts";
 import { AvatarShown, MyAvatar } from "../preference.ts";
@@ -38,15 +38,10 @@ function anyone(): Avatar {
 	};
 }
 
-/** `isAsked`: the menu of the avatar sent the person here. */
-export function AvatarSection({ isAsked }: { readonly isAsked: boolean }) {
+export function AvatarSection() {
 	const { t } = useMessages(messages);
 	const [avatar, set, problem] = useSlowPreference(MyAvatar);
 	const [group, setGroup] = useState<(typeof GROUPS)[number]>("head");
-	const section = useRef<HTMLDivElement>(null);
-	useEffect(() => {
-		if (isAsked) section.current?.scrollIntoView({ block: "start" });
-	}, [isAsked]);
 	/** A trait that is something worn: its look, and its color once there is something to see. */
 	const worn = (trait: "top" | "bottom" | "shoes" | "hat" | "accessory", view: View) => {
 		const { style, color } = avatar[trait];
@@ -74,7 +69,7 @@ export function AvatarSection({ isAsked }: { readonly isAsked: boolean }) {
 		);
 	};
 	return (
-		<div className={`${settings.apart} ${styles.section}`} data-wizards-avatar-section="" ref={section}>
+		<div className={settings.section} data-wizards-avatar-section="">
 			<OnOff icon={<PersonIcon />} preference={AvatarShown} title={t("avatarPlace")} />
 			<div className={styles.maker}>
 				<div className={styles.stage}>

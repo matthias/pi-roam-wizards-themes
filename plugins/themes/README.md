@@ -55,7 +55,7 @@ The chat's agent needs the role **Work** on **This device**. Without it, Pi refu
 
 ### Then
 
-Open the settings and choose **Themes**, **Sidebar** or **Backgrounds**, or right-click an empty part of the sidebar. Everyone picks their own.
+Open the settings and choose **Themes**, **Sidebar**, **Avatar** or **Backgrounds**, or right-click an empty part of the sidebar. Everyone picks their own.
 
 **Check for updates** on the Plugins page finds new versions.
 
@@ -108,7 +108,7 @@ Right-click an empty part of the sidebar.
 </tr>
 </table>
 
-All of it is in the settings too, under **Themes**, **Sidebar** and **Backgrounds**.
+All of it is in the settings too, under **Themes**, **Sidebar**, **Avatar** and **Backgrounds**.
 
 <img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/settings.webp" alt="The settings under Themes: ten sets of colors, color mode and style">
 
@@ -135,7 +135,7 @@ With some of them the message field moves too: snow lies on it in the mountains,
 
 ## Your avatar
 
-A small pixel figure at the top of the sidebar, with your name. Click it for the color mode, the colors and your settings. You choose its hair, glasses, clothes and more in the settings, under **Sidebar**, or turn it off there.
+A small pixel figure at the top of the sidebar, with your name. Click it for the color mode, the colors and your settings. You choose its hair, glasses, clothes and more in the settings, under **Avatar**, or turn it off there.
 
 ## The sidebar
 
