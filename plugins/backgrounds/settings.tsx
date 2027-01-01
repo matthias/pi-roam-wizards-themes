@@ -10,7 +10,6 @@ import {
 	RefreshIcon,
 	useAction,
 	useMessages,
-	VisibilityIcon,
 } from "@earendil-works/pi-roam/v1/web";
 import { type PreferenceSectionProps, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { type CSSProperties, type ReactNode, useEffect, useEffectEvent, useId, useMemo, useRef, useState } from "react";
@@ -32,6 +31,7 @@ import { Choices, OnOff, Options } from "./kit/choices.tsx";
 import { ColorField, type ColorWords } from "./kit/color-field.tsx";
 import { Look, Own, STYLE_ATTRIBUTE, type StyleChoice, wholeLook } from "./kit/look.ts";
 import { Preview } from "./kit/preview.tsx";
+import { Fold, Group } from "./kit/rows.tsx";
 import { useAskedDark } from "./kit/scheme.ts";
 import styles from "./kit/settings.module.css";
 import { useSlowPreference } from "./kit/slow-set.ts";
@@ -48,6 +48,7 @@ import {
 	ShowThrough,
 } from "./preference.ts";
 import { SceneCanvas } from "./scene.tsx";
+import { DRESS_OF } from "./seasons/match.ts";
 
 /** The style the page shows; without the plugin Themes it has none. */
 const styleOfPage = () => (document.documentElement.getAttribute(STYLE_ATTRIBUTE) ?? "pi") as StyleChoice;
@@ -78,7 +79,7 @@ export function BackgroundChoice({
 	children,
 }: {
 	readonly isDark: boolean;
-	readonly layout?: "small";
+	readonly layout: "six" | "small";
 	readonly children: ReactNode;
 }) {
 	const { t } = useMessages(messages);
@@ -120,13 +121,17 @@ export function BackgroundChoice({
 export function BackgroundsSection(props: PreferenceSectionProps) {
 	return (
 		<div className={styles.section}>
-			<BackgroundsPart {...props} />
+			<BackgroundsPart {...props} isOpenFirst />
 		</div>
 	);
 }
 
 /** The same on the page of Themes. */
-export function BackgroundsPart({ piece, onPiece }: PreferenceSectionProps) {
+export function BackgroundsPart({
+	piece,
+	onPiece,
+	isOpenFirst = false,
+}: PreferenceSectionProps & { readonly isOpenFirst?: boolean }) {
 	const { t } = useMessages(messages);
 	const isDark = useAskedDark();
 	const place = useRef<HTMLDivElement>(null);
@@ -139,10 +144,14 @@ export function BackgroundsPart({ piece, onPiece }: PreferenceSectionProps) {
 	}, [piece]);
 	return (
 		<div className={styles.goal} ref={place}>
-			<BackgroundMaking isAsked={piece[0] === MAKE} isDark={isDark} onAnswered={() => onPiece([], "replace")} />
-			<OnOff icon={<EditIcon />} preference={MessageField} title={t("messageField")}>
-				<span className={styles.note}>{t("messageFieldWhat")}</span>
-			</OnOff>
+			<Group title={t("background")}>
+				<BackgroundMaking
+					isAsked={piece[0] === MAKE}
+					isDark={isDark}
+					isOpenFirst={isOpenFirst || piece.length > 0}
+					onAnswered={() => onPiece([], "replace")}
+				/>
+			</Group>
 		</div>
 	);
 }
@@ -151,10 +160,12 @@ export function BackgroundsPart({ piece, onPiece }: PreferenceSectionProps) {
 function BackgroundMaking({
 	isDark,
 	isAsked,
+	isOpenFirst,
 	onAnswered,
 }: {
 	readonly isDark: boolean;
 	readonly isAsked: boolean;
+	readonly isOpenFirst: boolean;
 	readonly onAnswered: () => void;
 }) {
 	const { t } = useMessages(messages);
@@ -167,6 +178,7 @@ function BackgroundMaking({
 	/** What is being made or changed. */
 	const [draft, setDraft] = useState<OwnBackground>();
 	const tokens = useMemo(() => wholeLook(look, colors, isDark), [look, colors, isDark]);
+	const nameOf = useBackgroundName();
 	const settings = backgroundOf(chosen, own, city);
 	const mine = own.find(({ id }) => id === chosen);
 	const make = () => {
@@ -207,57 +219,71 @@ function BackgroundMaking({
 	};
 	return (
 		<>
-			<BackgroundChoice isDark={isDark}>
-				{draft === undefined ? (
-					<div className={styles.actions}>
-						<Button
-							data-background-make=""
-							disabled={own.length >= MOST_BACKGROUNDS}
-							hierarchy="secondary"
-							iconStart={<AddIcon />}
-							onClick={make}
-						>
-							{t("make")}
-						</Button>
-						{mine ? (
+			<Fold
+				isOpenFirst={isOpenFirst}
+				picture={
+					settings && (
+						<Picture
+							across={SMALL}
+							className={`${styles.picture} ${styles.thumb}`}
+							settings={settings}
+							tokens={tokens}
+						/>
+					)
+				}
+				piece="background"
+				title={t("picture")}
+				value={nameOf(chosen)}
+			>
+				<BackgroundChoice isDark={isDark} layout="six">
+					{draft === undefined ? (
+						<div className={styles.actions}>
 							<Button
-								data-background-edit=""
+								data-background-make=""
+								disabled={own.length >= MOST_BACKGROUNDS}
 								hierarchy="secondary"
-								iconStart={<EditIcon />}
-								onClick={() => setDraft(mine)}
+								iconStart={<AddIcon />}
+								onClick={make}
 							>
-								{t("edit")}
+								{t("make")}
 							</Button>
-						) : null}
-						{own.length >= MOST_BACKGROUNDS ? (
-							<span className={styles.note}>{t("full", MOST_BACKGROUNDS)}</span>
-						) : null}
-					</div>
-				) : (
-					<Maker
-						draft={draft}
-						isNew={own.every(({ id }) => id !== draft.id)}
-						onChange={setDraft}
-						onClose={() => setDraft(undefined)}
-						onRemove={remove}
-						onSave={save}
-						tokens={tokens}
-					/>
-				)}
-			</BackgroundChoice>
+							{mine ? (
+								<Button
+									data-background-edit=""
+									hierarchy="secondary"
+									iconStart={<EditIcon />}
+									onClick={() => setDraft(mine)}
+								>
+									{t("edit")}
+								</Button>
+							) : null}
+							{own.length >= MOST_BACKGROUNDS ? (
+								<span className={styles.note}>{t("full", MOST_BACKGROUNDS)}</span>
+							) : null}
+						</div>
+					) : (
+						<Maker
+							draft={draft}
+							isNew={own.every(({ id }) => id !== draft.id)}
+							onChange={setDraft}
+							onClose={() => setDraft(undefined)}
+							onRemove={remove}
+							onSave={save}
+							tokens={tokens}
+						/>
+					)}
+				</BackgroundChoice>
+			</Fold>
 			{draft === undefined && chosen === "city" ? (
 				<>
 					<CityFields onChange={setCity} settings={city} />
 					<ErrorLine text={problem} />
 				</>
 			) : null}
-			<Choices
-				icon={<VisibilityIcon />}
-				label={(value) => t(value)}
-				options={THROUGH}
-				preference={ShowThrough}
-				title={t("through")}
-			/>
+			{settings ? (
+				<Choices label={(value) => t(value)} options={THROUGH} preference={ShowThrough} title={t("through")} />
+			) : null}
+			{settings && DRESS_OF[settings.scene] ? <OnOff preference={MessageField} title={t("messageField")} /> : null}
 		</>
 	);
 }

@@ -289,10 +289,7 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 		`document.querySelector('[role="dialog"] [data-wizards-open="font"]') !== null && ${menu} === null`,
 	);
 	const inSettings = (mark: string) => `document.querySelector('[role="dialog"] ${mark}')`;
-	await once(
-		"the backgrounds on the same page",
-		`${inSettings('[data-preference-choice="wizards.themes.background"]')} !== null`,
-	);
+	await once("the backgrounds on the same page", `${inSettings('[data-wizards-open="background"]')} !== null`);
 	assert.equal(await js(`${inSettings('[data-me-section="wizards-backgrounds"]')}.offsetWidth`), 0, "and not twice");
 });
 

@@ -9,6 +9,45 @@ const CANVAS = color("background-canvas");
 const INK = color("text-primary");
 const LINE = color("border-secondary");
 
+/** The colors of `look`, for a picture to draw with. */
+function useTokens(look: Choice, own: OwnColors, isDark: boolean): CSSProperties {
+	return useMemo(() => {
+		const sheet = lookOf(look, own).sheets[isDark ? 1 : 0];
+		return Object.fromEntries(Object.entries(sheet).map(([name, value]) => [`--${name}`, value])) as CSSProperties;
+	}, [look, own, isDark]);
+}
+
+/** Only the colors: the sidebar, the page, its text, and what stands out. */
+export function Swatch({
+	look,
+	own,
+	isDark,
+	className,
+}: {
+	readonly look: Choice;
+	readonly own: OwnColors;
+	readonly isDark: boolean;
+	readonly className: string | undefined;
+}) {
+	return (
+		<svg
+			aria-hidden="true"
+			className={className}
+			focusable="false"
+			style={useTokens(look, own, isDark)}
+			viewBox="0 0 90 40"
+		>
+			<rect fill={CANVAS} height="40" width="90" />
+			<rect fill={RAIL[look === "pi" ? "pi" : "theme"]} height="40" width="24" />
+			<g fill={INK}>
+				<rect height="3" opacity="0.8" rx="1.5" width="24" x="33" y="13" />
+				<rect height="3" opacity="0.35" rx="1.5" width="30" x="33" y="23" />
+			</g>
+			<circle cx="76" cy="20" fill={color("background-fill-primary")} r="5" />
+		</svg>
+	);
+}
+
 /** `look` in the light or the dark of it, its page set into the frame or not (`style`). */
 export function Preview({
 	look,
@@ -26,10 +65,7 @@ export function Preview({
 	/** The font of a heading written out, in place of a line for it. */
 	readonly letters?: string | undefined;
 }) {
-	const tokens = useMemo(() => {
-		const sheet = lookOf(look, own).sheets[isDark ? 1 : 0];
-		return Object.fromEntries(Object.entries(sheet).map(([name, value]) => [`--${name}`, value])) as CSSProperties;
-	}, [look, own, isDark]);
+	const tokens = useTokens(look, own, isDark);
 	const isRounded = style === "rounded";
 	const corner = isRounded ? 5 : style === "pixel" ? 0 : 2;
 	const line = look === "contrast" ? color("border-primary") : LINE;

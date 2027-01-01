@@ -8,6 +8,7 @@ export const messages = backgroundsPlugin.messages({
 		badColor: "Not a color. Use #c2410c, rgb(), hsl() or oklch(), without transparency.",
 		clearColor: "Clear",
 		background: "Background",
+		picture: "Picture",
 		backgrounds: "Backgrounds",
 		off: "None",
 		sky: "Sky",
@@ -41,8 +42,6 @@ export const messages = backgroundsPlugin.messages({
 		medium: "Medium",
 		high: "A lot",
 		messageField: "Animate the message field",
-		messageFieldWhat:
-			"Fits the background: snow, flowers, water, leaves or New Year. Backgrounds without a match stay plain.",
 		make: "Make your own",
 		edit: "Edit",
 		kind: "Kind",
@@ -67,6 +66,7 @@ export const messages = backgroundsPlugin.messages({
 		badColor: "Keine Farbe. Möglich sind #c2410c, rgb(), hsl() und oklch(), ohne Transparenz.",
 		clearColor: "Leeren",
 		background: "Hintergrund",
+		picture: "Bild",
 		backgrounds: "Hintergründe",
 		off: "Keiner",
 		sky: "Himmel",
@@ -100,8 +100,6 @@ export const messages = backgroundsPlugin.messages({
 		medium: "Mittel",
 		high: "Stark",
 		messageField: "Nachrichtenfeld animieren",
-		messageFieldWhat:
-			"Passend zum Hintergrund: Schnee, Blumen, Wasser, Laub oder Silvester. Hintergründe, zu denen nichts passt, bleiben ohne.",
 		make: "Eigenen erstellen",
 		edit: "Bearbeiten",
 		kind: "Art",

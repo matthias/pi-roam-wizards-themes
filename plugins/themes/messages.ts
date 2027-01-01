@@ -4,6 +4,8 @@ import { themesPlugin } from "./plugin.ts";
 
 export const messages = themesPlugin.messages({
 	en: {
+		look: "Look",
+		text: "Text",
 		colors: "Colors",
 		themes: "Themes",
 		style: "Style",
@@ -39,6 +41,8 @@ export const messages = themesPlugin.messages({
 		all: "All theme settings",
 	},
 	de: {
+		look: "Aussehen",
+		text: "Text",
 		colors: "Farben",
 		themes: "Themes",
 		style: "Stil",

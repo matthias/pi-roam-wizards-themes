@@ -9,18 +9,21 @@
 	font: var(--semantic-typography-ui-primary);
 }
 
+.group {
+	padding-block-end: var(--semantic-dimension-space-padding-medium);
+}
+
+.heading {
+	margin: 0;
+	padding-block: var(--semantic-dimension-space-padding-x-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
 .title {
 	display: flex;
 	align-items: center;
 	gap: var(--semantic-dimension-space-gap-small);
-	font-weight: var(--semantic-font-weight-ui-selected);
-}
-
-.title svg {
-	flex: none;
-	inline-size: var(--semantic-dimension-size-icon);
-	block-size: var(--semantic-dimension-size-icon);
-	color: var(--semantic-color-text-secondary);
 }
 
 .gallery {
@@ -40,7 +43,7 @@
 	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 	align-items: center;
 	gap: var(--semantic-dimension-space-gap-small) var(--semantic-dimension-space-gap-medium);
-	padding-block: var(--semantic-dimension-space-padding-large);
+	padding-block: var(--semantic-dimension-space-padding-small);
 	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
 }
 
@@ -83,6 +86,7 @@
 
 .card {
 	display: grid;
+	align-content: start;
 	gap: var(--semantic-dimension-space-gap-x-small);
 }
 
@@ -126,41 +130,87 @@
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.tiles {
-	gap: var(--semantic-dimension-space-gap-small);
+.five {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
-/* What is chosen, in a field that opens the tiles below it. */
-.chosen {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) auto;
+.six {
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+:is(.three, .five, .six) {
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block: var(--semantic-dimension-space-padding-x-small);
+}
+
+:is(.three, .five, .six) .name {
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.five .picture {
+	aspect-ratio: 90 / 40;
+}
+
+/* A row that says what is chosen, with an arrow as Pi Roam's rows have it. All of the row opens it. */
+.foldRow {
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.fold {
+	display: flex;
 	align-items: center;
+	justify-content: space-between;
 	gap: var(--semantic-dimension-space-gap-medium);
 	inline-size: 100%;
-	padding: var(--semantic-dimension-space-padding-x-small) var(--semantic-dimension-space-padding-medium);
+	min-block-size: 3.25rem;
+	padding: 0;
 	border: 0;
-	border-radius: var(--semantic-dimension-radius-large);
-	background: var(--semantic-color-background-surface);
-	color: var(--semantic-color-text-primary);
+	background: none;
+	color: inherit;
 	font: inherit;
 	text-align: start;
-	outline: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
 	cursor: pointer;
 }
 
-.chosen > svg {
-	inline-size: 1.25rem;
-	block-size: 1.25rem;
+.now {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
 	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
 }
 
-.chosen[aria-expanded="true"] > svg {
+.now > svg:last-child {
+	flex: none;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+}
+
+.fold[aria-expanded="true"] .now > svg:last-child {
 	rotate: 180deg;
 }
 
-.chosen:focus-visible {
+.fold:focus-visible {
 	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
 	outline-offset: 2px;
+}
+
+.unfolded {
+	padding-block-end: var(--semantic-dimension-space-padding-medium);
+}
+
+.unfolded .gallery {
+	padding: 0;
+}
+
+.now .thumb {
+	inline-size: 3.5rem;
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.tiles {
+	gap: var(--semantic-dimension-space-gap-small);
 }
 
 .letters {
@@ -185,26 +235,12 @@
 	white-space: nowrap;
 }
 
-.chosen .sampleName {
-	font-size: inherit;
-}
-
-.row > .gallery {
-	padding-block: var(--semantic-dimension-space-padding-small) 0;
-}
-
 .mark svg {
 	position: absolute;
 	inset-block-start: var(--semantic-dimension-space-padding-small);
 	inset-inline-end: var(--semantic-dimension-space-padding-small);
 	inline-size: 1.25rem;
 	block-size: 1.25rem;
-}
-
-/* A gallery below rows: a line between them. */
-.apart > .gallery {
-	padding-block-start: var(--semantic-dimension-space-padding-large);
-	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
 }
 
 /* Where a link leads to on a page: clear of its edge. */
@@ -286,9 +322,7 @@
 	margin-block: auto;
 }
 
-/* Its room is kept, so nothing moves when it has something to say. */
 .problem {
-	min-block-size: 2.5rem;
 	color: var(--semantic-color-text-negative);
 	font: var(--semantic-typography-ui-secondary);
 }
@@ -303,7 +337,7 @@
 .stage {
 	display: block;
 	inline-size: 100%;
-	aspect-ratio: 5 / 2;
+	aspect-ratio: 7 / 2;
 	margin-block-end: var(--semantic-dimension-space-padding-small);
 	border-radius: var(--semantic-dimension-radius-large);
 }
@@ -334,6 +368,11 @@
 
 .maker .row {
 	padding-block: var(--semantic-dimension-space-padding-small);
+}
+
+.maker .part {
+	min-block-size: 2rem;
+	font-size: 0.8125rem;
 }
 
 .maker .bar {
@@ -417,12 +456,6 @@
 	}
 }
 
-@media (hover: hover) {
-	.chosen:not(:focus-visible):hover {
-		outline-color: var(--semantic-color-border-primary);
-	}
-}
-
 @media (pointer: coarse) {
 	.part {
 		min-block-size: 2.75rem;
@@ -446,7 +479,14 @@
 
 	.cards.three {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--semantic-dimension-space-gap-small);
+	}
+
+	.cards.five {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	.cards.six {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
 	.row {

@@ -8,7 +8,7 @@
 
 ### Changed
 
-- In the settings, the style comes first, with a picture of each. The fonts take one row, which opens all of them.
+- The settings fit on one page, in three groups: look, background, text. The style comes first, with a picture of each. Backgrounds and fonts show what you chose and open with a click.
 
 ## [0.1.8] - 2026-12-31
 

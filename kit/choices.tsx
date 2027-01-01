@@ -8,16 +8,18 @@ import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { type ReactNode, useId } from "react";
 import styles from "./settings.module.css";
 
+type Columns = "three" | "five" | "six";
+const COLUMNS: readonly unknown[] = ["three", "five", "six"] satisfies Columns[];
+
 type Look<Value> = {
 	readonly title: string;
-	readonly icon?: ReactNode;
 	readonly options: readonly Value[];
 	readonly label: (value: Value) => ReactNode;
 	/** With one the options are cards. */
 	readonly picture?: (value: Value) => ReactNode;
-	/** `three`: cards three in a row. `tiles`: small ones without the title, whose pictures say their names themselves. In a
+	/** `three`, `five`: so many cards beside the title. `six`: below it, without it. `tiles`: small ones without the title, whose pictures say their names themselves. In a
 	 * menu, without the title: `dots` and `small`, as many cards in a row as fit; `list`, a row for each. `icons`: the parts of a bar as icons, by `mark`. */
-	readonly layout?: "three" | "tiles" | "dots" | "small" | "list" | "icons";
+	readonly layout?: Columns | "tiles" | "dots" | "small" | "list" | "icons";
 	readonly mark?: (value: Value) => ReactNode;
 	/** A press on the one that is chosen, or a click on another. */
 	readonly onPress?: (value: Value) => void;
@@ -45,7 +47,6 @@ export function Choices<Value extends string | number>({
 
 export function Options<Value extends string | number>({
 	title,
-	icon,
 	options,
 	label,
 	picture,
@@ -65,20 +66,20 @@ export function Options<Value extends string | number>({
 }) {
 	const id = useId();
 	const isList = layout === "list";
-	const isBare = isList || layout === "tiles" || layout === "dots" || layout === "small";
+	const isBare = isList || layout === "six" || layout === "tiles" || layout === "dots" || layout === "small";
 	/** Names that are not written beside their option. */
-	const isUnnamed = layout !== undefined && layout !== "three" && !isList;
+	const isUnnamed = layout !== undefined && !COLUMNS.includes(layout) && !isList;
+	const isBeside = layout === "three" || layout === "five";
 	const cards = layout ? `${styles.cards} ${styles[layout]}` : styles.cards;
 	return (
 		<div
 			aria-labelledby={id}
-			className={picture || isList ? styles.gallery : styles.row}
+			className={(picture || isList) && !isBeside ? styles.gallery : styles.row}
 			data-preference-choice={name}
 			data-wizards-layout={layout}
 			role="radiogroup"
 		>
 			<div className={isBare ? styles.unseen : styles.title} id={id}>
-				{icon}
 				{title}
 			</div>
 			<div className={isList ? styles.list : picture ? cards : styles.bar}>
@@ -105,7 +106,7 @@ export function Options<Value extends string | number>({
 						{isUnnamed && layout !== "tiles" ? null : (
 							<span className={isList ? styles.value : isUnnamed ? styles.mark : styles.name}>
 								{isUnnamed ? null : label(value)}
-								{picture && value === chosen ? <CheckIcon /> : null}
+								{layout === "tiles" && value === chosen ? <CheckIcon /> : null}
 							</span>
 						)}
 						{isList && value === chosen ? <CheckIcon /> : null}
@@ -121,12 +122,10 @@ export function Options<Value extends string | number>({
 export function OnOff({
 	preference,
 	title,
-	icon,
 	children,
 }: {
 	readonly preference: Preference<boolean>;
 	readonly title: string;
-	readonly icon?: ReactNode;
 	/** Below it. */
 	readonly children?: ReactNode;
 }) {
@@ -136,7 +135,6 @@ export function OnOff({
 	return (
 		<div className={`${styles.row} ${styles.onOff}`} data-preference-choice={preference.name}>
 			<div className={styles.title} id={id}>
-				{icon}
 				{title}
 			</div>
 			<Switch.Root

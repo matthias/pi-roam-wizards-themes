@@ -75,7 +75,9 @@ it("is on every message field with a background it fits, lets clicks through, an
 		})()`);
 	const seasons = `[...document.querySelectorAll("canvas[data-wizards-season]")].map((one) => one.parentElement.id + one.dataset.wizardsSeason).join()`;
 	await add("a");
-	await turn(true);
+	const choice = `document.querySelector('[data-preference-choice="wizards.themes.message-field"]')`;
+	await pick("off");
+	await once("no switch without a background", `${choice} === null`);
 	assert.equal(await js(seasons), "", "nothing without a background");
 	for (const background of offeredScenes()) {
 		const season = DRESS_OF[background];
@@ -91,7 +93,7 @@ it("is on every message field with a background it fits, lets clicks through, an
 		);
 	}
 	await pick("arcade");
-	await once("nothing fits space", `${seasons} === ""`);
+	await once("nothing fits space, and no switch", `${seasons} === "" && ${choice} === null`);
 	await pick("mountains");
 	await add("b");
 	await once("a field that comes later", `${seasons} === "asnow,bsnow"`);
