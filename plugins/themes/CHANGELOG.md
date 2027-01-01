@@ -2,15 +2,24 @@
 
 ## [Unreleased]
 
-### Breaking
+### New
 
-- Themes has colors, styles and fonts only. Backgrounds, Sidebar (your menu at the top and the groups) and Avatar are plugins of their own: install the ones you want. What you had chosen stays.
+- Groups of your own in the sidebar, for projects and chats. A project goes into one from its own menu, or with the + on the group.
+- Each group has a menu, on its heading and on a right click: how it is sorted, its name, its place. Projects can be sorted by what was last updated, or give way to one list of all chats.
+- A + on a group adds a chat, a project or another group.
+- Projects, files and boards can be pinned too, not only chats.
+- A right click on an empty part of the sidebar opens a menu about the sidebar: collapse it, show your profile at the top, the groups, which things are listed. The theme is a row in it.
+- Your language is in the menu on your avatar.
 
 ### Changed
 
 - The settings fit on one page. The style comes first, with a picture of each. Backgrounds and fonts show what you chose and open with a click, the font size too. Pi's own style is the first.
-- With Sidebar installed, a right click on the sidebar opens the menu of that plugin, with Themes as one row. Without it the menu is about the theme alone; "Show names" is now "Collapse sidebar" in the menu of Sidebar.
+- What is in the sidebar has a page of its own in the settings, Sidebar. Your avatar is on your Profile page, folded until you open it. What you had chosen stays.
 - Light and dark are called Theme, and the row with all the rest Theme settings.
+
+### Fixed
+
+- Pinned chats are icons too in a collapsed sidebar.
 
 ## [0.1.8] - 2026-12-31
 

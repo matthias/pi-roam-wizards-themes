@@ -13,6 +13,7 @@ import {
 	thingsStore,
 	type Viewport,
 } from "@earendil-works/pi-roam/v1/testing";
+import { joinPlugins } from "../scripts/joined.ts";
 import { PageKind } from "./page/contract.ts";
 
 const HERE = fileURLToPath(new URL("./", import.meta.url));
@@ -28,6 +29,14 @@ export function alone(plugin: PluginName, name = `installed-${process.pid}`): st
 	return to;
 }
 
+/** All of them as one plugin, as a release has them. */
+export function joined(name = `installed-${process.pid}`): string {
+	const to = `${HERE}../.data/${name}/joined`;
+	rmSync(to, { recursive: true, force: true });
+	joinPlugins(to);
+	return to;
+}
+
 export type World = {
 	readonly page: OpenedPage;
 	/** The path of a page. */
@@ -39,7 +48,11 @@ export async function openWorld(viewport: Viewport, installed: readonly PluginNa
 	let path = "";
 	const page = await openPage(
 		{
-			plugins: [...installed.map((plugin) => alone(plugin)), `${HERE}page`, TEST_PLACES],
+			plugins: [
+				...(installed.length === PLUGINS.length ? [joined()] : installed.map((plugin) => alone(plugin))),
+				`${HERE}page`,
+				TEST_PLACES,
+			],
 			viewport,
 			colorScheme: "light",
 			as: async (server, ctx) => {
