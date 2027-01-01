@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "wizards.backgrounds",
+	"version": "0.1.8",
+	"title": "Backgrounds",
+	"description": "Moving backgrounds for Pi, some with a small game, and a message field that goes with them.",
+	"icon": "image"
+}

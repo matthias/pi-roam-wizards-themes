@@ -4,18 +4,19 @@
 import { ErrorLine, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { Theme as Scheme } from "@earendil-works/pi-roam/v1/web/chrome";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
-import { Choices } from "./choices.tsx";
-import { ColorField } from "./color-field.tsx";
 import { facesOf, useFontName } from "./font-choice.tsx";
 import { FONT_NAMES, FONTS, type FontName, SIZES } from "./fonts.ts";
 import { ALargeSmall, Contrast } from "./icons.tsx";
+import { Choices } from "./kit/choices.tsx";
+import { ColorField } from "./kit/color-field.tsx";
+import { CHOICES, Look, lookOf, Own, STYLES, Style, type StyleChoice } from "./kit/look.ts";
+import { Preview } from "./kit/preview.tsx";
+import { useAskedDark } from "./kit/scheme.ts";
+import styles from "./kit/settings.module.css";
+import { useSlowPreference } from "./kit/slow-set.ts";
+import { useColorWords } from "./menu.tsx";
 import { messages } from "./messages.ts";
-import { CHOICES, FontChoice, FontSize, Look, Own, SCHEMES, STYLES, Style, type StyleChoice } from "./preference.ts";
-import { Preview } from "./preview.tsx";
-import { useAskedDark } from "./scheme.ts";
-import styles from "./settings.module.css";
-import { lookOf } from "./sheet.ts";
-import { useSlowPreference } from "./slow-set.ts";
+import { FontChoice, FontSize, SCHEMES } from "./preference.ts";
 
 export function ThemesSection() {
 	const { t } = useMessages(messages);
@@ -23,6 +24,7 @@ export function ThemesSection() {
 	const [style] = usePreference(Style);
 	const [own, setOwn, problem] = useSlowPreference(Own);
 	const isDark = useAskedDark();
+	const words = useColorWords();
 	const nameOf = useFontName();
 	return (
 		<div className={styles.section}>
@@ -37,7 +39,12 @@ export function ThemesSection() {
 			>
 				{look === "own" ? (
 					<div className={styles.fields}>
-						<ColorField label={t("mainColor")} onChange={(main) => setOwn({ ...own, main })} value={own.main} />
+						<ColorField
+							label={t("mainColor")}
+							onChange={(main) => setOwn({ ...own, main })}
+							value={own.main}
+							words={words}
+						/>
 						<ColorField
 							fallback={{
 								color: lookOf("own", { ...own, ground: "" }).sheets[isDark ? 1 : 0][
@@ -48,6 +55,7 @@ export function ThemesSection() {
 							label={t("groundColor")}
 							onChange={(ground) => setOwn({ ...own, ground })}
 							value={own.ground}
+							words={words}
 						/>
 						<ColorField
 							fallback={{
@@ -59,6 +67,7 @@ export function ThemesSection() {
 							label={t("textColor")}
 							onChange={(text) => setOwn({ ...own, text })}
 							value={own.text}
+							words={words}
 						/>
 						<ErrorLine text={problem} />
 					</div>

@@ -2,17 +2,16 @@
 
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { SHIPPED } from "../plugins/themes/backgrounds.ts";
-import { paletteOf } from "../plugins/themes/glass.ts";
-import { arcade } from "../plugins/themes/play/arcade.ts";
-import { along, leapFrom } from "../plugins/themes/play/leap.ts";
-import { race } from "../plugins/themes/play/race.ts";
-import { rockets } from "../plugins/themes/play/rockets.ts";
-import type { Play } from "../plugins/themes/play/stage.ts";
-import { Own } from "../plugins/themes/preference.ts";
-import type { Pen } from "../plugins/themes/scenes/kit.ts";
-import { course } from "../plugins/themes/scenes/road.ts";
-import { wholeLook } from "../plugins/themes/sheet.ts";
+import { Own, wholeLook } from "../kit/look.ts";
+import { SHIPPED } from "../plugins/backgrounds/backgrounds.ts";
+import { paletteOf } from "../plugins/backgrounds/glass.ts";
+import { arcade } from "../plugins/backgrounds/play/arcade.ts";
+import { along, leapFrom } from "../plugins/backgrounds/play/leap.ts";
+import { race } from "../plugins/backgrounds/play/race.ts";
+import { rockets } from "../plugins/backgrounds/play/rockets.ts";
+import type { Play } from "../plugins/backgrounds/play/stage.ts";
+import type { Pen } from "../plugins/backgrounds/scenes/kit.ts";
+import { course } from "../plugins/backgrounds/scenes/road.ts";
 
 const palette = paletteOf(SHIPPED.arcade, wholeLook("pi", Own.default, false));
 const stage = { width: 1200, height: 750, palette };

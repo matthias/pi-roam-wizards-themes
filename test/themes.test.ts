@@ -4,10 +4,10 @@ import assert from "node:assert/strict";
 import { after, it } from "node:test";
 import { readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
 import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
-import { offeredScenes } from "../plugins/themes/backgrounds.ts";
-import { Look } from "../plugins/themes/preference.ts";
-import { THEMES, type Theme } from "../plugins/themes/themes.ts";
-import { contrast, deepOf, PI_TOKENS, tokensOf } from "../plugins/themes/tokens.ts";
+import { Look } from "../kit/look.ts";
+import { THEMES, type Theme } from "../kit/themes.ts";
+import { contrast, deepOf, PI_TOKENS, tokensOf } from "../kit/tokens.ts";
+import { offeredScenes } from "../plugins/backgrounds/backgrounds.ts";
 import { openWorld, type World } from "./world.ts";
 
 let world: World | undefined;

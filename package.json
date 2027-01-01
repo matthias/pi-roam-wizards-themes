@@ -30,7 +30,7 @@
 	"scripts": {
 		"format": "biome check --write .",
 		"release": "node scripts/release.ts",
-		"check": "cmp LICENSE plugins/themes/LICENSE && tsc -p . && biome check --error-on-warnings . && pi-roam plugin check . && node scripts/release.ts check",
+		"check": "for f in plugins/*/LICENSE; do cmp LICENSE $f || exit 1; done && tsc -p . && biome check --error-on-warnings . && pi-roam plugin check . && node scripts/release.ts check",
 		"test": "scripts/t.sh test/*.test.ts"
 	},
 	"chord": {

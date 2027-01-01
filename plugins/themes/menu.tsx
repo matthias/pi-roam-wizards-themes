@@ -1,57 +1,31 @@
 // A menu of its own for Pi Roam's sidebar, on a right click or a long press beside the rows: what a person most often
 // changes about the page, each at once and with the menu still open. What takes room opens beside it. All of it is in the settings (`settings.tsx`).
 
-import {
-	AddIcon,
-	ArrowBackIcon,
-	CheckIcon,
-	ChevronRightIcon,
-	ErrorLine,
-	Popover,
-	useMessages,
-	usePopup,
-} from "@earendil-works/pi-roam/v1/web";
+import { CheckIcon, ErrorLine, Popover, useMessages, usePopup, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import { MeModalRoute, Theme as Scheme } from "@earendil-works/pi-roam/v1/web/chrome";
 import { openModalRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
-import {
-	type CSSProperties,
-	type KeyboardEvent as KeyPress,
-	type ReactNode,
-	type RefObject,
-	useEffect,
-	useRef,
-	useState,
-} from "react";
-import { BackgroundChoice, useBackgroundName } from "./background-settings.tsx";
-import { Choices } from "./choices.tsx";
-import { usePlaceName } from "./city/city-fields.tsx";
-import { ColorField } from "./color-field.tsx";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { FontList, useFontName } from "./font-choice.tsx";
-import { SIDEBAR } from "./frame.ts";
 import { Monitor, Moon, Sun } from "./icons.tsx";
+import { Choices } from "./kit/choices.tsx";
+import { ColorField, type ColorWords } from "./kit/color-field.tsx";
+import { CHOICES, type Choice, Look, Own, STYLES, Style } from "./kit/look.ts";
+import { type OwnColors, ownTheme } from "./kit/own.ts";
+import { SIDEBAR, ThemeRows } from "./kit/places.ts";
+import { Beside, Instead, Opening, walk } from "./kit/popup.tsx";
+import { useAskedDark } from "./kit/scheme.ts";
+import styles from "./kit/settings.module.css";
+import { useSlowPreference } from "./kit/slow-set.ts";
+import { THEMES, type Theme } from "./kit/themes.ts";
+import { PI_TOKENS } from "./kit/tokens.ts";
 import { messages } from "./messages.ts";
-import { type OwnColors, ownTheme } from "./own.ts";
-import {
-	BACKGROUNDS_SECTION,
-	Background,
-	CHOICES,
-	type Choice,
-	CityChoice,
-	FontChoice,
-	Look,
-	MAKE,
-	Own,
-	SCHEMES,
-	SECTION,
-	STYLES,
-	Style,
-} from "./preference.ts";
-import { useAskedDark } from "./scheme.ts";
-import styles from "./settings.module.css";
-import { useSlowPreference } from "./slow-set.ts";
-import { THEMES, type Theme } from "./themes.ts";
-import { PI_TOKENS } from "./tokens.ts";
+import { FontChoice, SCHEMES, SECTION } from "./preference.ts";
+
+export const useColorWords = (): ColorWords => {
+	const { t } = useMessages(messages);
+	return { pickColor: (name) => t("pickColor", name), badColor: t("badColor"), clearColor: t("clearColor") };
+};
 
 const SCHEME_ICONS = { system: Monitor, light: Sun, dark: Moon } as const;
 /** How long a finger rests for the menu, and how far it may stray. */
@@ -173,44 +147,11 @@ export function BarMenu() {
 
 const collapse = () => document.querySelector<HTMLElement>(`${SIDEBAR} [data-coding-rail-collapse]`);
 
-type Piece = "own" | "style" | "background" | "font" | "themes";
-type Pieces = Readonly<
-	Record<"style" | "background" | "font", { readonly title: string; readonly content: ReactNode }>
->;
-
-const focus = (row: HTMLElement | null) => row?.focus();
-
 /** Too narrow for a second popup beside the menu. */
 const NARROW = "(width < 40rem)";
 
-/** Cards in a row of the backgrounds. */
-const ACROSS = 4;
-
-/** Up and down go from row to row, as in Pi Roam's own menus; in a row left and right change the choice, as ever. */
-export function walk(event: KeyPress<HTMLElement>): void {
-	const { currentTarget: menu, target, key } = event;
-	// What a popup beside the menu was asked arrives here too.
-	if (!(target instanceof HTMLElement && menu.contains(target))) return;
-	const isRadio = target instanceof HTMLInputElement && target.type === "radio";
-	if (key === "Enter" && isRadio) target.click();
-	const by = key === "ArrowDown" ? 1 : key === "ArrowUp" ? -1 : 0;
-	if (by === 0 || (target instanceof HTMLInputElement && target.type === "color")) return;
-	const group = isRadio ? target.closest("[role=radiogroup]") : null;
-	if (group?.querySelector(`.${styles.line}`)) return;
-	event.preventDefault();
-	const cards = [...(group?.querySelectorAll<HTMLInputElement>(`.${styles.small} input`) ?? [])];
-	const next = cards[cards.indexOf(target as HTMLInputElement) + by * ACROSS];
-	if (next !== undefined) {
-		next.focus();
-		next.click();
-		return;
-	}
-	const stops = [...menu.querySelectorAll<HTMLElement>("button, input:not([type=radio]), input:checked")];
-	stops.at((stops.indexOf(target) + by) % stops.length)?.focus();
-}
-
 /** Light, dark or as the system. */
-export function SchemeChoice() {
+function SchemeChoice() {
 	const { t } = useMessages(messages);
 	return (
 		<Choices
@@ -228,7 +169,7 @@ export function SchemeChoice() {
 }
 
 /** Every theme as a dot. `own`: a person's own colors while they change. */
-export function ColorDots({ own, onPress }: { readonly own?: OwnColors; readonly onPress?: (value: Choice) => void }) {
+function ColorDots({ own, onPress }: { readonly own?: OwnColors; readonly onPress?: (value: Choice) => void }) {
 	const { t } = useMessages(messages);
 	const isDark = useAskedDark();
 	const [saved] = usePreference(Own);
@@ -245,101 +186,89 @@ export function ColorDots({ own, onPress }: { readonly own?: OwnColors; readonly
 	);
 }
 
-/** What takes room, and so opens beside the menu. */
-function usePieces(onLeave: () => void) {
+export function StyleRow({ onShow }: { readonly onShow?: (() => void) | undefined }) {
 	const { t } = useMessages(messages);
-	const isDark = useAskedDark();
-	const [background] = usePreference(Background);
-	const [city] = usePreference(CityChoice);
-	const nameOfPlace = usePlaceName();
-	const go = (...piece: string[]) => {
-		onLeave();
-		openModalRoute(MeModalRoute, piece);
-	};
-	const pieces: Pieces = {
-		style: {
-			title: t("style"),
-			content: (
-				<Choices label={(value) => t(value)} layout="list" options={STYLES} preference={Style} title={t("style")} />
-			),
-		},
-		background: {
-			title: t("background"),
-			content: (
-				<BackgroundChoice isDark={isDark} layout="small">
-					{background === "city" ? (
-						<button
-							className={styles.entry}
-							data-wizards-pick="place"
-							onClick={() => go(BACKGROUNDS_SECTION)}
-							type="button"
-						>
-							{t("place")}
-							<span className={styles.value}>{nameOfPlace(city)}</span>
-						</button>
-					) : null}
-					<button
-						className={styles.entry}
-						data-wizards-pick="make"
-						onClick={() => go(BACKGROUNDS_SECTION, MAKE)}
-						type="button"
-					>
-						{t("make")}
-						<AddIcon />
-					</button>
-				</BackgroundChoice>
-			),
-		},
-		font: { title: t("font"), content: <FontList /> },
-	};
-	return { pieces, go };
+	const [style] = usePreference(Style);
+	return <Opening content={<StyleList />} onShow={onShow} piece="style" title={t("style")} value={t(style)} />;
+}
+
+export function StyleInstead({ onBack }: { readonly onBack: () => void }) {
+	const { t } = useMessages(messages);
+	return (
+		<Instead onBack={onBack} piece="style" title={t("style")}>
+			<StyleList />
+		</Instead>
+	);
+}
+
+function StyleList() {
+	const { t } = useMessages(messages);
+	return <Choices label={(value) => t(value)} layout="list" options={STYLES} preference={Style} title={t("style")} />;
+}
+
+export function FontRow({ onShow }: { readonly onShow?: (() => void) | undefined }) {
+	const { t } = useMessages(messages);
+	const [font] = usePreference(FontChoice);
+	const nameOf = useFontName();
+	return <Opening content={<FontList />} onShow={onShow} piece="font" title={t("font")} value={nameOf(font)} />;
+}
+
+export function FontInstead({ onBack }: { readonly onBack: () => void }) {
+	const { t } = useMessages(messages);
+	return (
+		<Instead onBack={onBack} piece="font" title={t("font")}>
+			<FontList />
+		</Instead>
+	);
 }
 
 /** Style, background and font, and the way to all of it in the settings. */
-function ThemeRows({
+function Rows({
 	onLeave,
 	onShow,
 }: {
 	readonly onLeave: () => void;
 	/** Shows a piece another way than beside the menu. */
-	readonly onShow?: (piece: Piece) => void;
+	readonly onShow?: ((piece: string) => void) | undefined;
 }) {
 	const { t } = useMessages(messages);
-	const { pieces, go } = usePieces(onLeave);
-	const [style] = usePreference(Style);
-	const [font] = usePreference(FontChoice);
-	const [background] = usePreference(Background);
-	const nameOfFont = useFontName();
-	const nameOfBackground = useBackgroundName();
-	const opening = (piece: keyof Pieces, value: string) => (
-		<Opening {...pieces[piece]} onShow={onShow && (() => onShow(piece))} piece={piece} value={value} />
-	);
+	const go = () => {
+		onLeave();
+		openModalRoute(MeModalRoute, [SECTION]);
+	};
 	return (
 		<>
-			{opening("style", t(style))}
-			{opening("background", nameOfBackground(background))}
-			{opening("font", nameOfFont(font))}
+			{useRegistry(ThemeRows)?.map(({ piece, component: Row }) => (
+				<Row key={piece} onLeave={onLeave} onShow={onShow && (() => onShow(piece))} />
+			))}
 			<hr />
-			<button className={styles.entry} data-wizards-pick="all" onClick={() => go(SECTION)} type="button">
+			<button className={styles.entry} data-wizards-pick="all" onClick={go} type="button">
 				{t("all")}
 			</button>
 		</>
 	);
 }
 
-/** The row of another menu that opens the choices about the theme beside it. */
-export function ThemesOpening({ onLeave }: { readonly onLeave: () => void }) {
+/** In the menu of the person at the top of the sidebar: light and dark, the colors, and the rest of the theme beside it. */
+export function PersonThemes({ onLeave }: { readonly onLeave: () => void }) {
 	const { t } = useMessages(messages);
-	return <Opening content={<ThemeRows onLeave={onLeave} />} piece="themes" title={t("themes")} />;
+	return (
+		<div className={styles.rows}>
+			<SchemeChoice />
+			<ColorDots />
+			<Opening content={<Rows onLeave={onLeave} />} piece="themes" title={t("themes")} />
+		</div>
+	);
 }
 
 function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
 	const { t } = useMessages(messages);
 	const [own, setOwn, problem] = useSlowPreference(Own);
-	const { pieces } = usePieces(onLeave);
+	const rows = useRegistry(ThemeRows);
+	const words = useColorWords();
 	const [isNarrow] = useState(() => window.matchMedia(NARROW).matches);
 	/** Shown in place of the menu where it is narrow. */
-	const [shown, setShown] = useState<Piece>();
+	const [shown, setShown] = useState<string>();
 	const colors = useRef<HTMLDivElement>(null);
 	const ownColor = usePopup();
 	const [hasNames, setHasNames] = useState(
@@ -349,29 +278,25 @@ function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
 		title: t("own"),
 		content: (
 			<>
-				<ColorField label={t("mainColor")} onChange={(main) => setOwn({ ...own, main })} value={own.main} />
+				<ColorField
+					label={t("mainColor")}
+					onChange={(main) => setOwn({ ...own, main })}
+					value={own.main}
+					words={words}
+				/>
 				<ErrorLine text={problem} />
 			</>
 		),
 	};
-	if (shown !== undefined && shown !== "themes") {
-		const { title, content } = shown === "own" ? ownPiece : pieces[shown];
+	const onBack = () => setShown(undefined);
+	if (shown === "own")
 		return (
-			<div className={styles.menu} data-wizards-flyout={shown}>
-				<button
-					className={`${styles.entry} ${styles.back}`}
-					data-wizards-pick="back"
-					onClick={() => setShown(undefined)}
-					ref={focus}
-					type="button"
-				>
-					<ArrowBackIcon />
-					{title}
-				</button>
-				{content}
-			</div>
+			<Instead onBack={onBack} piece="own" title={ownPiece.title}>
+				{ownPiece.content}
+			</Instead>
 		);
-	}
+	const Shown = rows?.find(({ piece }) => piece === shown)?.instead;
+	if (Shown) return <Shown onBack={onBack} onLeave={onLeave} />;
 	return (
 		<div className={styles.menu}>
 			{collapse() === null ? null : (
@@ -409,111 +334,8 @@ function ThemeMenu({ onLeave }: { readonly onLeave: () => void }) {
 					{ownPiece.content}
 				</Beside>
 			</Popover.Root>
-			<ThemeRows onLeave={onLeave} onShow={isNarrow ? setShown : undefined} />
+			<Rows onLeave={onLeave} onShow={isNarrow ? setShown : undefined} />
 		</div>
-	);
-}
-
-/** A row that opens a choice, and says what is chosen. It opens the choice beside the menu; with `onShow` it is shown another way. */
-function Opening({
-	piece,
-	title,
-	value,
-	content,
-	onShow,
-}: {
-	readonly piece: Piece;
-	readonly title: string;
-	readonly value?: string;
-	readonly content: ReactNode;
-	readonly onShow?: (() => void) | undefined;
-}) {
-	const popup = usePopup();
-	const row = (
-		<>
-			{title}
-			{value === undefined ? null : <span className={styles.value}>{value}</span>}
-			<ChevronRightIcon />
-		</>
-	);
-	if (onShow)
-		return (
-			<button className={styles.entry} data-wizards-pick={piece} onClick={onShow} type="button">
-				{row}
-			</button>
-		);
-	return (
-		<Popover.Root modal={false} popup={popup}>
-			<Popover.Trigger
-				render={
-					<button
-						className={styles.entry}
-						data-wizards-pick={piece}
-						onKeyDown={({ key }) => {
-							if (key === "ArrowRight") popup.onOpenChange(true);
-						}}
-						type="button"
-					/>
-				}
-			>
-				{row}
-			</Popover.Trigger>
-			<Beside onClose={() => popup.onOpenChange(false)} piece={piece} title={title}>
-				{content}
-			</Beside>
-		</Popover.Root>
-	);
-}
-
-/** A row of this menu itself, where left and right have nothing to do. */
-const isRow = (target: EventTarget, menu: Element) =>
-	target instanceof Element && menu.contains(target) && target.classList.contains(styles.entry ?? "");
-
-/** The popup of a row. It stays open while a person tries things. */
-function Beside({
-	piece,
-	title,
-	anchor,
-	onClose,
-	children,
-}: {
-	readonly piece: Piece;
-	readonly title: string;
-	readonly anchor?: RefObject<HTMLElement | null>;
-	readonly onClose?: () => void;
-	readonly children: ReactNode;
-}) {
-	return (
-		<Popover.Portal>
-			<Popover.Positioner
-				align="start"
-				anchor={anchor}
-				collisionAvoidance={{ side: "flip", align: "shift", fallbackAxisSide: "none" }}
-				collisionPadding={8}
-				side="right"
-				sideOffset={8}
-			>
-				<Popover.Popup
-					aria-label={title}
-					className={styles.popup}
-					data-wizards-flyout={piece}
-					onKeyDown={(event) => {
-						const isList =
-							event.currentTarget.querySelector(`.${styles.line}`) !== null ||
-							(piece === "themes" && isRow(event.target, event.currentTarget));
-						if (event.key !== "ArrowLeft" || !isList) {
-							walk(event);
-							return;
-						}
-						// Back to the menu, where left has nothing else to do.
-						event.preventDefault();
-						onClose?.();
-					}}
-				>
-					<div className={`${styles.menu} ${styles.beside}`}>{children}</div>
-				</Popover.Popup>
-			</Popover.Positioner>
-		</Popover.Portal>
 	);
 }
 

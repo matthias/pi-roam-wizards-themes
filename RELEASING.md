@@ -20,7 +20,7 @@ At most one release a day, unless the last one is broken. A broken release is fo
 
 ## Version
 
-One version for `package.json` and `plugin.json`. The other repositories have their own.
+One version for `package.json` and every `plugin.json`. The other repositories have their own.
 
 - **0.2.0** (minor): something new, or something breaking.
 - **0.1.1** (patch): changes and fixes.
@@ -61,6 +61,7 @@ Start from GitHub's `main`.
 
 `git:github.com/matthias/pi-roam-wizards-themes` names no branch, so Pi follows GitHub's default branch. That is `plugin`: the plugin alone, at the top and without a `package.json`, as Pi runs npm for any source that has one and the Mac app has none. Only a release writes to it, through `scripts/plugin-branch.sh`.
 
+- One repository is one plugin for a Pi without npm. So a release publishes Themes alone; Sidebar, Avatar and Backgrounds each need a repository of their own for that, which they don't have yet.
 - `plugin` stays the default branch. With `main` as the default, everybody's next update would ask for npm.
 - The README's pictures are on the branch `media`, so they aren't installed with the plugin.
 - Pull requests go to `main`; GitHub suggests `plugin`, so pick it: `gh pr create --base main`.

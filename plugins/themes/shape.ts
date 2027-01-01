@@ -1,7 +1,7 @@
 // The shape of the page: Pi Roam's own typefaces and corners, those of the wizards apps on all of Pi Roam, or pixels.
 
 import { appFonts, asTall, HEADINGS, PIXEL, pageFonts } from "./fonts.ts";
-import { ATTRIBUTE, STYLE_ATTRIBUTE } from "./preference.ts";
+import { ATTRIBUTE, STYLE_ATTRIBUTE } from "./kit/look.ts";
 
 const SHAPED = `:root[${STYLE_ATTRIBUTE}="rounded"]`;
 const PIXELS = `:root[${STYLE_ATTRIBUTE}="pixel"]`;

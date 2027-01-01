@@ -1,6 +1,6 @@
 # Themes for Pi Roam
 
-Colors, styles and fonts for all of Pi, and moving backgrounds if you like. Everyone picks their own in the settings, under Themes, or with a right click on the sidebar.
+Colors, styles and fonts for all of Pi. Everyone picks their own in the settings, under Themes, or with a right click on the sidebar.
 
 <img src="https://raw.githubusercontent.com/matthias/pi-roam-wizards-themes/media/top.webp" alt="A chat in Pi in the colors Petrol and the style Rounded: a plan for an online shop as a table, and a question about shipping">
 
@@ -57,7 +57,7 @@ The chat's agent needs the role **Work** on **This device**. Without it, Pi refu
 
 ### Then
 
-Open the settings and choose **Themes**, **Sidebar** or **Backgrounds**, or right-click an empty part of the sidebar. Everyone picks their own.
+Open the settings and choose **Themes**, or right-click an empty part of the sidebar. Everyone picks their own.
 
 **Check for updates** on the Plugins page finds new versions.
 
@@ -77,7 +77,15 @@ npm run check
 npm test
 ```
 
-To try it, add the folder `plugins/themes` as a plugin in a Pi of your own.
+| Folder | |
+| --- | --- |
+| `plugins/themes` | colors, styles, fonts |
+| `plugins/backgrounds` | moving backgrounds, their games, the message field |
+| `plugins/sidebar` | your menu, New and Search in one row, groups that fold |
+| `plugins/avatar` | your figure |
+| `kit` | what they share; each release of a plugin holds a copy |
+
+To try one, run `node scripts/alone.ts themes <folder>` and add that folder as a plugin in a Pi of your own.
 
 How changes get into the changelog, and how a release is made: [RELEASING.md](RELEASING.md).
 

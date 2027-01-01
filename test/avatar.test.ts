@@ -3,9 +3,9 @@
 import assert from "node:assert/strict";
 import { after, it } from "node:test";
 import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
-import { buildFigure } from "../plugins/themes/avatar/figure.ts";
-import { renderStack, type View } from "../plugins/themes/avatar/stack.ts";
-import { type Avatar, FIRST, TRAITS } from "../plugins/themes/avatar/traits.ts";
+import { buildFigure } from "../plugins/avatar/figure.ts";
+import { renderStack, type View } from "../plugins/avatar/stack.ts";
+import { type Avatar, FIRST, TRAITS } from "../plugins/avatar/traits.ts";
 import { openWorld, type World } from "./world.ts";
 
 let world: World | undefined;
@@ -77,6 +77,10 @@ it("is at the top of the sidebar with a menu, can be changed, and goes when it i
 	await once("it unfolded", `document.querySelector("[data-wizards-avatar-any]") !== null`);
 	await js(`document.querySelector("[data-wizards-avatar-any]").click()`);
 	await once("someone else", `document.querySelector("${SPOT} canvas").toDataURL() !== ${JSON.stringify(changed)}`);
-	await js(`document.querySelector('[data-preference-choice="wizards.themes.avatar-shown"] [role=switch]').click()`);
+	await page.open(`${world.path()}?modal=pi.chrome.me/wizards-sidebar`);
+	await once(
+		"turned off",
+		`(() => { const turn = document.querySelector('[data-preference-choice="wizards.themes.avatar-shown"] [role=switch]'); if (turn?.getAttribute("aria-checked") === "true") turn.click(); return turn?.getAttribute("aria-checked") === "false"; })()`,
+	);
 	await once("hidden", `document.querySelector("[data-wizards-person]") === null && ${ACCOUNT} > 0`);
 });

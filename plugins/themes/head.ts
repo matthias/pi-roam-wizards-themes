@@ -4,24 +4,11 @@
 // may answer with a page it kept.
 
 import { FRAME_CSS } from "./frame.ts";
-import { GROUPS_CSS } from "./groups-css.ts";
-import {
-	ATTRIBUTE,
-	GROUND,
-	HELD_NIGHT,
-	Look,
-	OWN_GROUND,
-	PI_SCHEME,
-	REMEMBERED,
-	REMEMBERED_SHEET,
-	REMEMBERED_STYLE,
-	STYLE_ATTRIBUTE,
-	STYLES,
-	Style,
-} from "./preference.ts";
+import { ATTRIBUTE, GROUND, HELD_NIGHT, Look, STYLE_ATTRIBUTE, STYLES, Style } from "./kit/look.ts";
+import { THEMES, type Theme } from "./kit/themes.ts";
+import { isDark, sheetsOf, type Tokens } from "./kit/tokens.ts";
+import { OWN_GROUND, PI_SCHEME, REMEMBERED, REMEMBERED_SHEET, REMEMBERED_STYLE } from "./preference.ts";
 import { SHAPE_CSS } from "./shape.ts";
-import { THEMES, type Theme } from "./themes.ts";
-import { isDark, sheetsOf, type Tokens } from "./tokens.ts";
 
 const themes = Object.entries(THEMES).map(([name, theme]: [string, Theme]) => {
 	const sheets = sheetsOf(theme);
@@ -42,7 +29,7 @@ const css = `${themes
 			? `${here}${block(light)}@media (prefers-color-scheme: dark){${here}:not([data-color-scheme="light"])${block(dark)}}${here}[data-color-scheme="dark"]${block(dark)}`
 			: `${here}${block(light)}${here}[${GROUND}="deep"]${block(dark)}`;
 	})
-	.join("")}${SHAPE_CSS}\n${FRAME_CSS}\n${GROUPS_CSS}`;
+	.join("")}${SHAPE_CSS}\n${FRAME_CSS}`;
 
 const SHEETS = {
 	css,

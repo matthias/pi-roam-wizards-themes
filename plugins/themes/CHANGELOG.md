@@ -2,9 +2,9 @@
 
 ## [Unreleased]
 
-### Changed
+### Breaking
 
-- The settings are three pages now: Themes for colors, style and font, Sidebar for the groups, and Backgrounds, with the message field. The avatar is on your Profile page. All you have chosen stays.
+- Themes has colors, styles and fonts only. Backgrounds, Sidebar (your menu at the top and the groups) and Avatar are plugins of their own: install the ones you want. What you had chosen stays.
 
 ## [0.1.8] - 2026-12-31
 

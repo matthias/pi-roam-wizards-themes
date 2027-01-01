@@ -3,10 +3,10 @@
 import assert from "node:assert/strict";
 import { after, it } from "node:test";
 import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
-import { isNewYearTime, OWN_SCENES, offeredScenes, SHIPPED } from "../plugins/themes/backgrounds.ts";
-import { MessageField } from "../plugins/themes/preference.ts";
-import { DRESS_OF } from "../plugins/themes/seasons/match.ts";
-import { yearOf } from "../plugins/themes/seasons/newyear.ts";
+import { isNewYearTime, OWN_SCENES, offeredScenes, SHIPPED } from "../plugins/backgrounds/backgrounds.ts";
+import { MessageField } from "../plugins/backgrounds/preference.ts";
+import { DRESS_OF } from "../plugins/backgrounds/seasons/match.ts";
+import { yearOf } from "../plugins/backgrounds/seasons/newyear.ts";
 import { openWorld, type World } from "./world.ts";
 
 let world: World | undefined;

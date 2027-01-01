@@ -2,8 +2,9 @@
 
 - A change a person notices gets a line in the plugin's `CHANGELOG.md`, in the same commit. How: [RELEASING.md](RELEASING.md).
 - Before a commit: `npm run check`, and the tests of what you changed.
-- The plugin imports nothing from outside `plugins/themes` but what Pi Roam gives it. It is installed without npm.
-- Its name and those of its settings (`wizards.themes.…`) stay, or people lose what they chose.
+- A plugin imports nothing from outside its folder but what Pi Roam gives it. `kit` in it is a link to what the plugins share; `scripts/alone.ts` puts a copy in its place, as people get it. They are installed without npm.
+- The plugins don't need each other. Where they meet on the page: `kit/places.ts`. What is in the sidebar belongs to `plugins/sidebar`.
+- The names of the plugins and of their settings stay, also those that are called `wizards.themes.…` in another plugin, or people lose what they chose.
 - Commit titles: `type(scope): what changed`, with `feat`, `fix`, `docs`, `refactor`, `test` or `chore`. No line that names an AI assistant.
 - Commit with a GitHub noreply address. `git config core.hooksPath scripts/hooks` refuses to push any other.
 - Work in a worktree and a branch of your own. `main` changes through pull requests.

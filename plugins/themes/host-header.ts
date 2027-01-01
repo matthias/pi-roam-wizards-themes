@@ -6,8 +6,8 @@ import { LinkBase, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import { HostNeedsSeparateBar, Theme as Scheme } from "@earendil-works/pi-roam/v1/web/chrome";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useEffect, useRef } from "react";
-import { HELD_NIGHT } from "./preference.ts";
-import { isNight } from "./scheme.ts";
+import { HELD_NIGHT } from "./kit/look.ts";
+import { isNight } from "./kit/scheme.ts";
 
 type Channel = { postMessage(message: unknown): void };
 type Host = {

@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "wizards.avatar",
+	"version": "0.1.8",
+	"title": "Avatar",
+	"description": "A small figure of your own. You make it on your Profile page, and the plugin Sidebar shows it at the top.",
+	"icon": "person"
+}

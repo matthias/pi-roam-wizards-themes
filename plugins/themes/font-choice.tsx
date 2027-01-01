@@ -2,10 +2,11 @@
 
 import { useMessages } from "@earendil-works/pi-roam/v1/web";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
-import { Choices } from "./choices.tsx";
 import { AS_TALL, FONT_NAMES, FONTS, type FontName, PIXEL } from "./fonts.ts";
+import { Choices } from "./kit/choices.tsx";
+import { Style, type StyleChoice } from "./kit/look.ts";
 import { messages } from "./messages.ts";
-import { FontChoice, Style, type StyleChoice } from "./preference.ts";
+import { FontChoice } from "./preference.ts";
 
 /** The fonts each style brings. */
 const OF_STYLE: Readonly<Record<StyleChoice, { readonly text: string; readonly heading: string }>> = {

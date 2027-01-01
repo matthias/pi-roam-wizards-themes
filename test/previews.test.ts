@@ -2,7 +2,7 @@
 
 import { after, it } from "node:test";
 import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
-import { offeredScenes } from "../plugins/themes/backgrounds.ts";
+import { offeredScenes } from "../plugins/backgrounds/backgrounds.ts";
 import { openWorld, type World } from "./world.ts";
 
 let world: World | undefined;
