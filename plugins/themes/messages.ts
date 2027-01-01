@@ -7,7 +7,7 @@ export const messages = themesPlugin.messages({
 	en: {
 		...NAMES.en,
 		avatar: "Avatar",
-		avatarPlace: "Avatar in the sidebar",
+		avatarPlace: "Show the avatar",
 		avatarChange: "Change avatar",
 		avatarTurn: "Turn the figure",
 		avatarAny: "Surprise me",
@@ -54,6 +54,8 @@ export const messages = themesPlugin.messages({
 		fontSize: "Font size",
 		all: "All theme settings",
 		background: "Background",
+		backgrounds: "Backgrounds",
+		sidebar: "Sidebar",
 		off: "None",
 		sky: "Sky",
 		mountains: "Snowy mountains",
@@ -88,7 +90,7 @@ export const messages = themesPlugin.messages({
 		messageField: "Animate the message field",
 		messageFieldWhat:
 			"Fits the background: snow, flowers, water, leaves or New Year. Backgrounds without a match stay plain.",
-		groups: "Groups in the sidebar that fold",
+		groups: "Groups that fold",
 		group_pinned: "Pinned",
 		group_projects: "Projects",
 		group_more: "More",
@@ -114,7 +116,7 @@ export const messages = themesPlugin.messages({
 	de: {
 		...NAMES.de,
 		avatar: "Avatar",
-		avatarPlace: "Avatar in der Seitenleiste",
+		avatarPlace: "Avatar anzeigen",
 		avatarChange: "Avatar ändern",
 		avatarTurn: "Figur drehen",
 		avatarAny: "Überrasch mich",
@@ -161,6 +163,8 @@ export const messages = themesPlugin.messages({
 		fontSize: "Schriftgröße",
 		all: "Alle Theme-Einstellungen",
 		background: "Hintergrund",
+		backgrounds: "Hintergründe",
+		sidebar: "Seitenleiste",
 		off: "Keiner",
 		sky: "Himmel",
 		mountains: "Verschneite Berge",
@@ -195,7 +199,7 @@ export const messages = themesPlugin.messages({
 		messageField: "Nachrichtenfeld animieren",
 		messageFieldWhat:
 			"Passend zum Hintergrund: Schnee, Blumen, Wasser, Laub oder Silvester. Hintergründe, zu denen nichts passt, bleiben ohne.",
-		groups: "Einklappbare Gruppen in der Seitenleiste",
+		groups: "Einklappbare Gruppen",
 		group_pinned: "Angeheftet",
 		group_projects: "Projekte",
 		group_more: "Mehr",

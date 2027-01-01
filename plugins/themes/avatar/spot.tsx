@@ -18,7 +18,7 @@ import { useEffect, useState } from "react";
 import { SIDEBAR, SIDEBAR_CAME } from "../frame.ts";
 import { ColorDots, SchemeChoice, ThemesOpening, walk } from "../menu.tsx";
 import { messages } from "../messages.ts";
-import { AVATAR, SECTION } from "../preference.ts";
+import { AVATAR, SIDEBAR_SECTION } from "../preference.ts";
 import settings from "../settings.module.css";
 import styles from "./avatar.module.css";
 import { Figure } from "./figure-view.tsx";
@@ -109,7 +109,7 @@ function PersonMenu({ name, onLeave }: { readonly name: string; readonly onLeave
 			<button
 				className={settings.entry}
 				data-wizards-pick="avatar"
-				onClick={() => go(SECTION, AVATAR)}
+				onClick={() => go(SIDEBAR_SECTION, AVATAR)}
 				type="button"
 			>
 				{t("avatarChange")}

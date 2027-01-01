@@ -42,7 +42,7 @@ it("shows every background as a finished picture, small and behind the page", as
 	const pictured = (where: string, root: string) =>
 		once(`pictures in ${where}, still plain:`, `${plain(root)} === ""`, plain(root));
 	const press = (mark: string) => once(mark, `(document.querySelector("[${mark}]")?.click(), true)`);
-	const settings = `${world.path()}?modal=pi.chrome.me/wizards-themes`;
+	const settings = `${world.path()}?modal=pi.chrome.me/wizards-backgrounds`;
 	const cards = '[data-preference-choice="wizards.themes.background"]';
 
 	await page.open(settings);

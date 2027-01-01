@@ -2,12 +2,13 @@
 
 import { defineFacet, type JsonValue, type Preference, Translations } from "@earendil-works/pi-roam/v1";
 import { MyPreferences, readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
-import { DrawIcon, pageHold, useHeld } from "@earendil-works/pi-roam/v1/web";
+import { DockToRightIcon, DrawIcon, ImageIcon, pageHold, useHeld } from "@earendil-works/pi-roam/v1/web";
 import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { loadFonts } from "./app-fonts.ts";
 import { AvatarSpot } from "./avatar/spot.tsx";
+import { BackgroundsSection } from "./background-settings.tsx";
 import { offerFonts } from "./font-files.ts";
 import { GROUP_SECTIONS } from "./groups.tsx";
 import { dressPage } from "./head.ts";
@@ -18,6 +19,7 @@ import { hasGame, mayPlay, play, whenAsked } from "./play/play.ts";
 import {
 	ATTRIBUTE,
 	AvatarShown,
+	BACKGROUNDS_SECTION,
 	Background,
 	CityChoice,
 	FontChoice,
@@ -34,6 +36,7 @@ import {
 	readableBackgrounds,
 	SECTION,
 	ShowThrough,
+	SIDEBAR_SECTION,
 	STYLE_ATTRIBUTE,
 	Style,
 } from "./preference.ts";
@@ -44,6 +47,7 @@ import { DRESS_OF } from "./seasons/match.ts";
 import { ThemesSection } from "./settings.tsx";
 import { type Chosen, lookOf, PI_SIZE, type Scenery, sceneryOf, sheetOf } from "./sheet.ts";
 import { SidebarExtras } from "./sidebar.tsx";
+import { SidebarSection } from "./sidebar-settings.tsx";
 
 export default defineFacet((_host, self) => {
 	dressPage();
@@ -55,6 +59,18 @@ export default defineFacet((_host, self) => {
 		title: messages.message("themes"),
 		icon: DrawIcon,
 		component: ThemesSection,
+	});
+	preferenceSection(self, {
+		name: SIDEBAR_SECTION,
+		title: messages.message("sidebar"),
+		icon: DockToRightIcon,
+		component: SidebarSection,
+	});
+	preferenceSection(self, {
+		name: BACKGROUNDS_SECTION,
+		title: messages.message("backgrounds"),
+		icon: ImageIcon,
+		component: BackgroundsSection,
 	});
 });
 

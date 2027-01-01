@@ -286,7 +286,7 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	await go("all");
 	await once(
 		"the settings",
-		`document.querySelector('[role="dialog"] [data-background-make]') !== null && ${menu} === null`,
+		`document.querySelector('[role="dialog"] [data-preference-choice="wizards.themes.font"]') !== null && ${menu} === null`,
 	);
 });
 
@@ -355,15 +355,17 @@ it("wears a person's own colors, font, size and background, and all of it again 
 	const written = '[data-color-field="Background color"] input:not([type="color"])';
 	const mine = `document.querySelectorAll('[data-preference-choice="wizards.themes.background"] input').length`;
 	const settings = `${world.path()}?modal=pi.chrome.me/wizards-themes`;
+	const backgrounds = `${world.path()}?modal=pi.chrome.me/wizards-backgrounds`;
 
-	await page.open(settings);
+	await page.open(backgrounds);
 	await once("the cards", `${mine} > 0`);
 	assert.equal(await js(`${scene} === null`), true, "no background until one is chosen");
+	const shipped = await js<number>(mine);
+	await page.open(settings);
 	await once(
 		"light",
-		`(document.querySelector('[data-preference-choice="pi.chrome.theme"] input[value="light"]').click(), ${root}.dataset.colorScheme === "light")`,
+		`(document.querySelector('[data-preference-choice="pi.chrome.theme"] input[value="light"]')?.click(), ${root}.dataset.colorScheme === "light")`,
 	);
-	const shipped = await js<number>(mine);
 	await pick("look", "own", `document.querySelector('${written}') !== null`);
 	await write(written, "hsl(150, 50%, 12%)");
 	await once("the page in it", `${token("background-canvas")} === "#0f2e1f"`);
@@ -382,6 +384,7 @@ it("wears a person's own colors, font, size and background, and all of it again 
 	assert.equal(await js(`getComputedStyle(document.body).fontSizeAdjust`), "0.506", "letters as large as Pi's");
 	await once("its file", `document.fonts.check('16px "Fira Mono"')`);
 
+	await page.open(backgrounds);
 	await pick("background", "waves", `${scene}?.dataset.wizardsScene === "waves"`);
 	assert.equal(await js(`getComputedStyle(${scene}).pointerEvents`), "none");
 	await press("data-background-make");
@@ -390,7 +393,7 @@ it("wears a person's own colors, font, size and background, and all of it again 
 	await press("data-background-save");
 	await once("the own one, chosen", `${mine} === ${shipped + 1} && ${scene}?.dataset.wizardsScene === "pixels"`);
 
-	await page.open(settings);
+	await page.open(backgrounds);
 	await once("the background again", `${scene}?.dataset.wizardsScene === "pixels"`);
 	assert.equal(await js(token("background-canvas")), "#0f2e1f");
 	assert.ok(Math.abs((await js<number>(size)) - before * 1.25) < 0.1);
@@ -402,6 +405,7 @@ it("wears a person's own colors, font, size and background, and all of it again 
 		"gone",
 		`([...document.querySelectorAll("button")].filter((one) => one.textContent.trim() === "Delete").at(-1)?.click(), ${mine} === ${shipped} && ${scene} === null)`,
 	);
+	await page.open(settings);
 	await pick("look", "contrast", `${root}.dataset.wizardsLook === "contrast"`);
 	await pick("style", "pixel", `${root}.dataset.wizardsShape === "pixel"`);
 });

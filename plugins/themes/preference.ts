@@ -144,8 +144,12 @@ export const SidebarGroups = themesPlugin.preference<boolean>("sidebar-groups", 
 	default: true,
 });
 
-/** The section of the settings, and the place in it where a background is made: `?modal=pi.chrome.me/wizards-themes/make`. */
+/** The sections of the settings, as in `?modal=pi.chrome.me/wizards-themes`. */
 export const SECTION = "wizards-themes";
+export const SIDEBAR_SECTION = "wizards-sidebar";
+export const BACKGROUNDS_SECTION = "wizards-backgrounds";
+
+/** The place where a background is made: `?modal=pi.chrome.me/wizards-backgrounds/make`. */
 export const MAKE = "make";
 /** The place where the avatar is changed. */
 export const AVATAR = "avatar";

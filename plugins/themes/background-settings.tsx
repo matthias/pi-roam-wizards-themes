@@ -12,7 +12,7 @@ import {
 	useMessages,
 	VisibilityIcon,
 } from "@earendil-works/pi-roam/v1/web";
-import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
+import { type PreferenceSectionProps, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { type CSSProperties, type ReactNode, useEffect, useEffectEvent, useId, useMemo, useRef, useState } from "react";
 import {
 	type BackgroundSettings,
@@ -25,7 +25,7 @@ import {
 	offeredScenes,
 	SHIPPED,
 } from "./backgrounds.ts";
-import { Choices, Options } from "./choices.tsx";
+import { Choices, OnOff, Options } from "./choices.tsx";
 import { CityFields } from "./city/city-fields.tsx";
 import { NO_CHOICE } from "./city/spot.ts";
 import { ColorField } from "./color-field.tsx";
@@ -35,6 +35,8 @@ import {
 	Background,
 	CityChoice,
 	Look,
+	MAKE,
+	MessageField,
 	OFF,
 	Own,
 	OwnBackgrounds,
@@ -44,6 +46,7 @@ import {
 } from "./preference.ts";
 import { Preview } from "./preview.tsx";
 import { SceneCanvas } from "./scene.tsx";
+import { useAskedDark } from "./scheme.ts";
 import styles from "./settings.module.css";
 import { wholeLook } from "./sheet.ts";
 import { useSlowPreference } from "./slow-set.ts";
@@ -107,8 +110,22 @@ export function BackgroundChoice({
 	);
 }
 
+/** The section of a person's settings for the background, and for what goes with it on the message field. */
+export function BackgroundsSection({ piece, onPiece }: PreferenceSectionProps) {
+	const { t } = useMessages(messages);
+	const isDark = useAskedDark();
+	return (
+		<div className={styles.section}>
+			<BackgroundMaking isAsked={piece[0] === MAKE} isDark={isDark} onAnswered={() => onPiece([], "replace")} />
+			<OnOff icon={<EditIcon />} preference={MessageField} title={t("messageField")}>
+				<span className={styles.note}>{t("messageFieldWhat")}</span>
+			</OnOff>
+		</div>
+	);
+}
+
 /** `isAsked`: the menu on the sidebar sent the person here to make one. */
-export function BackgroundSection({
+function BackgroundMaking({
 	isDark,
 	isAsked,
 	onAnswered,

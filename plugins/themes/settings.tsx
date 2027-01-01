@@ -1,39 +1,23 @@
 // The section of a person's settings for the themes: every theme as a small picture of the page in it, the colors of
-// their own, Pi Roam's own light and dark, the style, the font and the background.
+// their own, Pi Roam's own light and dark, the style and the font.
 
-import { EditIcon, ErrorLine, LayersIcon, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { ErrorLine, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { Theme as Scheme } from "@earendil-works/pi-roam/v1/web/chrome";
-import { type PreferenceSectionProps, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
-import { AvatarSection } from "./avatar/editor.tsx";
-import { BackgroundSection } from "./background-settings.tsx";
-import { Choices, OnOff } from "./choices.tsx";
+import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
+import { Choices } from "./choices.tsx";
 import { ColorField } from "./color-field.tsx";
 import { facesOf, useFontName } from "./font-choice.tsx";
 import { FONT_NAMES, FONTS, type FontName, SIZES } from "./fonts.ts";
 import { ALargeSmall, Contrast } from "./icons.tsx";
 import { messages } from "./messages.ts";
-import {
-	AVATAR,
-	CHOICES,
-	FontChoice,
-	FontSize,
-	Look,
-	MAKE,
-	MessageField,
-	Own,
-	SCHEMES,
-	SidebarGroups,
-	STYLES,
-	Style,
-	type StyleChoice,
-} from "./preference.ts";
+import { CHOICES, FontChoice, FontSize, Look, Own, SCHEMES, STYLES, Style, type StyleChoice } from "./preference.ts";
 import { Preview } from "./preview.tsx";
 import { useAskedDark } from "./scheme.ts";
 import styles from "./settings.module.css";
 import { lookOf } from "./sheet.ts";
 import { useSlowPreference } from "./slow-set.ts";
 
-export function ThemesSection({ piece, onPiece }: PreferenceSectionProps) {
+export function ThemesSection() {
 	const { t } = useMessages(messages);
 	const [look] = usePreference(Look);
 	const [style] = usePreference(Style);
@@ -111,14 +95,6 @@ export function ThemesSection({ piece, onPiece }: PreferenceSectionProps) {
 				preference={FontSize}
 				title={t("fontSize")}
 			/>
-			<div className={styles.apart}>
-				<BackgroundSection isAsked={piece[0] === MAKE} isDark={isDark} onAnswered={() => onPiece([], "replace")} />
-				<OnOff icon={<EditIcon />} preference={MessageField} title={t("messageField")}>
-					<span className={styles.note}>{t("messageFieldWhat")}</span>
-				</OnOff>
-			</div>
-			<OnOff icon={<LayersIcon />} preference={SidebarGroups} title={t("groups")} />
-			<AvatarSection isAsked={piece[0] === AVATAR} />
 		</div>
 	);
 }

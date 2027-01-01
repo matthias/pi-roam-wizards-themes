@@ -10,7 +10,7 @@ after(() => world?.close());
 
 const LAYER = `document.querySelector("[data-wizards-play]")`;
 const FIELD = `document.querySelector(".wizards-app input")`;
-const SETTINGS = "?modal=pi.chrome.me/wizards-themes";
+const SETTINGS = "?modal=pi.chrome.me/wizards-backgrounds";
 const LEFT = "[document.adoptedStyleSheets.length, document.body.children.length, CSS.highlights.size].join()";
 
 it("starts with pi, leaves the page alone, and is gone after Escape", async () => {

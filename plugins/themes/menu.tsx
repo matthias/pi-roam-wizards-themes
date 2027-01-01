@@ -33,6 +33,7 @@ import { Monitor, Moon, Sun } from "./icons.tsx";
 import { messages } from "./messages.ts";
 import { type OwnColors, ownTheme } from "./own.ts";
 import {
+	BACKGROUNDS_SECTION,
 	Background,
 	CHOICES,
 	type Choice,
@@ -253,7 +254,7 @@ function usePieces(onLeave: () => void) {
 	const nameOfPlace = usePlaceName();
 	const go = (...piece: string[]) => {
 		onLeave();
-		openModalRoute(MeModalRoute, [SECTION, ...piece]);
+		openModalRoute(MeModalRoute, piece);
 	};
 	const pieces: Pieces = {
 		style: {
@@ -267,12 +268,22 @@ function usePieces(onLeave: () => void) {
 			content: (
 				<BackgroundChoice isDark={isDark} layout="small">
 					{background === "city" ? (
-						<button className={styles.entry} data-wizards-pick="place" onClick={() => go()} type="button">
+						<button
+							className={styles.entry}
+							data-wizards-pick="place"
+							onClick={() => go(BACKGROUNDS_SECTION)}
+							type="button"
+						>
 							{t("place")}
 							<span className={styles.value}>{nameOfPlace(city)}</span>
 						</button>
 					) : null}
-					<button className={styles.entry} data-wizards-pick="make" onClick={() => go(MAKE)} type="button">
+					<button
+						className={styles.entry}
+						data-wizards-pick="make"
+						onClick={() => go(BACKGROUNDS_SECTION, MAKE)}
+						type="button"
+					>
 						{t("make")}
 						<AddIcon />
 					</button>
@@ -309,7 +320,7 @@ function ThemeRows({
 			{opening("background", nameOfBackground(background))}
 			{opening("font", nameOfFont(font))}
 			<hr />
-			<button className={styles.entry} data-wizards-pick="all" onClick={() => go()} type="button">
+			<button className={styles.entry} data-wizards-pick="all" onClick={() => go(SECTION)} type="button">
 				{t("all")}
 			</button>
 		</>

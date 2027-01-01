@@ -45,7 +45,7 @@ it("is on every message field with a background it fits, lets clicks through, an
 		for (const end = Date.now() + 20_000; !(await js(code)); await new Promise((done) => setTimeout(done, 100)))
 			if (Date.now() > end) throw new Error(`never: ${what}`);
 	};
-	await page.open(`${world.path()}?modal=pi.chrome.me/wizards-themes`);
+	await page.open(`${world.path()}?modal=pi.chrome.me/wizards-backgrounds`);
 	const pick = (background: string) =>
 		once(
 			`${background} picked`,

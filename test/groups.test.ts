@@ -40,6 +40,10 @@ it("folds the projects, also at the next visit, but not among the icons of a col
 	await js(`document.querySelector("[data-coding-rail-collapse]").click()`);
 	await once("folded again", `${PLACES} === 0`);
 
-	await js(`document.querySelector('[data-preference-choice="wizards.themes.sidebar-groups"] [role=switch]').click()`);
+	await page.open(`${world.path()}?modal=pi.chrome.me/wizards-sidebar`);
+	await once(
+		"turned off",
+		`(() => { const turn = document.querySelector('[data-preference-choice="wizards.themes.sidebar-groups"] [role=switch]'); if (turn?.getAttribute("aria-checked") === "true") turn.click(); return turn?.getAttribute("aria-checked") === "false"; })()`,
+	);
 	await once("no headings, nothing folded", `${heading("projects")} === 0 && ${PLACES} > 0`);
 });
