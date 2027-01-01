@@ -61,6 +61,45 @@
 	white-space: nowrap;
 }
 
+/* The row on the profile, and below it the editor. */
+.fold {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	margin-block: 0.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 9px;
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	cursor: pointer;
+}
+
+.fold > svg {
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+}
+
+.fold[aria-expanded="true"] > svg {
+	transform: rotate(180deg);
+}
+
+.fold:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+}
+
+.unfolded {
+	list-style: none;
+}
+
+.unfolded > * {
+	padding-block-start: 0;
+}
+
+.unfolded > * > :first-child {
+	border-block-start: 0;
+}
+
 .maker {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);

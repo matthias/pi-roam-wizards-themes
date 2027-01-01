@@ -67,11 +67,14 @@ it("is at the top of the sidebar with a menu, can be changed, and goes when it i
 	await once("a mohawk", `document.querySelector("${SPOT} canvas").toDataURL() !== ${JSON.stringify(first)}`);
 	const changed = await picture();
 	await new Promise((done) => setTimeout(done, 1000));
-	await page.open(`${world.path()}?modal=pi.chrome.me/wizards-avatar`);
+	await page.open(`${world.path()}?modal=pi.chrome.me/profile`);
 	await once(
 		"the same after a reload",
 		`document.querySelector("${SPOT} canvas")?.toDataURL() === ${JSON.stringify(changed)}`,
 	);
+	assert.ok(await js(`document.querySelector("${EDITOR}") === null`), "folded until someone wants it");
+	await js(`document.querySelector("[data-wizards-avatar-fold]").click()`);
+	await once("it unfolded", `document.querySelector("[data-wizards-avatar-any]") !== null`);
 	await js(`document.querySelector("[data-wizards-avatar-any]").click()`);
 	await once("someone else", `document.querySelector("${SPOT} canvas").toDataURL() !== ${JSON.stringify(changed)}`);
 	await js(`document.querySelector('[data-preference-choice="wizards.themes.avatar-shown"] [role=switch]').click()`);

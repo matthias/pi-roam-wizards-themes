@@ -57,7 +57,7 @@ The chat's agent needs the role **Work** on **This device**. Without it, Pi refu
 
 ### Then
 
-Open the settings and choose **Themes**, **Sidebar**, **Avatar** or **Backgrounds**, or right-click an empty part of the sidebar. Everyone picks their own.
+Open the settings and choose **Themes**, **Sidebar** or **Backgrounds**, or right-click an empty part of the sidebar. Everyone picks their own.
 
 **Check for updates** on the Plugins page finds new versions.
 
