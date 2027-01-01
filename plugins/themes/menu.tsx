@@ -135,7 +135,7 @@ export function PersonThemes({ onLeave }: { readonly onLeave: () => void }) {
 		<div className={styles.rows}>
 			<SchemeChoice />
 			<ColorDots />
-			<Opening content={<Rows onLeave={onLeave} />} piece="themes" title={t("themes")} />
+			<Opening content={<Rows onLeave={onLeave} />} piece="themes" title={t("themeSettings")} />
 		</div>
 	);
 }
@@ -201,7 +201,7 @@ function ThemeChoices({
 		</>
 	);
 	return onBack ? (
-		<Instead onBack={onBack} piece="themes" title={t("themes")}>
+		<Instead onBack={onBack} piece="themes" title={t("themeSettings")}>
 			{choices}
 		</Instead>
 	) : (
@@ -220,7 +220,7 @@ function ThemeMenu(props: { readonly isNarrow: boolean; readonly onLeave: () => 
 /** The menu on the sidebar, unless Sidebar has one with a row for this. */
 export function ThemeBarMenu() {
 	const { t } = useMessages(messages);
-	return useRegistry(BarRows) === undefined ? <BarMenu content={ThemeMenu} title={t("themes")} /> : null;
+	return useRegistry(BarRows) === undefined ? <BarMenu content={ThemeMenu} title={t("themeSettings")} /> : null;
 }
 
 export function ThemesRow({
@@ -236,7 +236,7 @@ export function ThemesRow({
 			content={<ThemeChoices isNarrow={false} onLeave={onLeave} />}
 			onShow={onShow}
 			piece="themes"
-			title={t("themes")}
+			title={t("themeSettings")}
 		/>
 	);
 }

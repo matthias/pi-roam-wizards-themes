@@ -36,7 +36,7 @@ export const ThemeParts = plugin("wizards.themes").registry<readonly ThemePart[]
 	version: 1,
 });
 
-/** Rows in the menu of the person at the top of the sidebar: `top`, or beside the way to their settings. */
+/** Rows in the menu of the person at the top of the sidebar: `top`, or below the way to their settings. */
 export type PersonRow = {
 	readonly part: string;
 	readonly slot: "top" | "settings";

@@ -1,40 +1,144 @@
 /* The headings over the groups of the sidebar (groups.tsx), in the type of Pi Roam's own labels there. */
 .heading {
-	margin: 0 0 calc(-1 * var(--semantic-dimension-space-gap-x-small));
-}
-
-.heading > button {
 	display: flex;
 	align-items: center;
-	gap: 0.125rem;
-	inline-size: 100%;
 	min-block-size: var(--semantic-dimension-size-medium);
-	padding: 0 var(--rail-row-end) 0 var(--rail-row-start);
-	border: 0;
+	margin: 0 0 calc(-1 * var(--semantic-dimension-space-gap-x-small));
 	border-radius: var(--semantic-dimension-radius-small);
-	background: none;
 	color: var(--semantic-color-text-secondary);
 	font: inherit;
 	font-size: 0.8125rem;
 	font-weight: 500;
-	text-align: start;
-	cursor: pointer;
 }
 
-.heading > button:hover {
+.heading:hover,
+.heading:has([data-popup-open]) {
 	background: var(--semantic-color-background-fill-ghost-neutral-hover);
 }
 
-.heading > button:focus-visible {
-	outline: 2px solid var(--semantic-color-focus-halo);
-	outline-offset: -2px;
+.heading button {
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
 }
 
 .heading svg {
+	flex: none;
 	inline-size: 1rem;
 	block-size: 1rem;
 }
 
-.heading > button[aria-expanded="false"] svg {
+.fold {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 0.125rem;
+	min-inline-size: 0;
+	min-block-size: var(--semantic-dimension-size-medium);
+	padding: 0 0 0 var(--rail-row-start);
+	border-radius: var(--semantic-dimension-radius-small);
+	text-align: start;
+}
+
+.fold > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fold[aria-expanded="false"] svg {
 	transform: rotate(-90deg);
+}
+
+/* As wide as the name needs while they are away. */
+.actions {
+	display: flex;
+	flex: none;
+	padding-inline-end: 0.125rem;
+}
+
+.action {
+	display: grid;
+	place-items: center;
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+	padding: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.action:is(:hover, [data-popup-open]) {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	color: var(--semantic-color-text-primary);
+}
+
+.heading button:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-halo);
+	outline-offset: -2px;
+}
+
+/* A mouse finds them on the heading, a finger always. */
+@media (hover: hover) {
+	.heading:not(:hover, :focus-within, :has([data-popup-open])) .actions {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
+@media (pointer: coarse) {
+	.action {
+		inline-size: 2.5rem;
+		block-size: 2.5rem;
+	}
+}
+
+.field {
+	flex: 1;
+	box-sizing: border-box;
+	min-inline-size: 0;
+	block-size: 1.5rem;
+	margin-inline: calc(var(--rail-row-start) - 0.375rem) 0.25rem;
+	padding: 0 calc(0.375rem - var(--semantic-dimension-border-width-small));
+	border: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-surface);
+	color: var(--semantic-color-text-primary);
+	font: inherit;
+}
+
+.own {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.own > section {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+/* Its first row is below the name of the group. */
+.note {
+	padding: 0.375rem var(--rail-row-end, 0.5rem) 0.375rem var(--rail-row-start, 0.5rem);
+	color: var(--semantic-color-text-secondary);
+	font-size: 0.8125rem;
+}
+
+.list {
+	min-inline-size: 0;
+}
+
+/* Many projects: the list scrolls, not the menu. */
+.choices {
+	max-block-size: min(20rem, 50vh);
+	overflow-y: auto;
+}
+
+.choices > button > span {
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }

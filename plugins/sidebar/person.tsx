@@ -18,6 +18,7 @@ import { useEffect, useState } from "react";
 import { PersonFace, PersonRows, SIDEBAR } from "./kit/places.ts";
 import { walk } from "./kit/popup.tsx";
 import settings from "./kit/settings.module.css";
+import { LanguageRow } from "./language.tsx";
 import { messages } from "./messages.ts";
 import styles from "./person.module.css";
 import { SIDEBAR_CAME } from "./sidebar-css.ts";
@@ -111,12 +112,14 @@ function PersonMenu({ name, onLeave }: { readonly name: string; readonly onLeave
 	return (
 		<div className={settings.menu}>
 			<div className={styles.who}>{name}</div>
+			<hr />
 			{top}
 			{top.length > 0 ? <hr /> : null}
-			{rowsAt("settings")}
 			<button className={settings.entry} data-wizards-pick="me" onClick={go} type="button">
 				{t("mySettings")}
 			</button>
+			{rowsAt("settings")}
+			<LanguageRow />
 			{isKept ? null : (
 				<>
 					<hr />

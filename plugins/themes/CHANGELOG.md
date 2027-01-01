@@ -10,6 +10,7 @@
 
 - The settings fit on one page. The style comes first, with a picture of each. Backgrounds and fonts show what you chose and open with a click, the font size too. Pi's own style is the first.
 - With Sidebar installed, a right click on the sidebar opens the menu of that plugin, with Themes as one row. Without it the menu is about the theme alone; "Show names" is now "Collapse sidebar" in the menu of Sidebar.
+- Light and dark are called Theme, and the row with all the rest Theme settings.
 
 ## [0.1.8] - 2026-12-31
 

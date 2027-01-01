@@ -10,9 +10,11 @@ import { PERSON, SIDEBAR } from "./kit/places.ts";
 const APP = `:root[${STYLE_ATTRIBUTE}="rounded"] [data-coding-app="desktop"]`;
 const BAR = `${APP} > ${SIDEBAR}`;
 const DENSE = `${BAR}[data-collapsed]`;
-const LINE = "[data-coding-item] > div:first-child";
+/** Pi Roam marks its pinned chats another way than all other rows. */
+const PINNED_CHAT = "[data-coding-pinned-item]";
+const LINE = `:is([data-coding-item], ${PINNED_CHAT}) > div:first-child`;
 const ARCHIVE = "[data-coding-archive-fold]";
-const CHAT = '[data-coding-item-of="session"]';
+const CHAT = `:is([data-coding-item-of="session"], ${PINNED_CHAT})`;
 /** A row that begins with an icon. In one step: a `:has()` within another is no CSS. */
 const WITH_ICON = ":has(> div > :is(button, span):first-child svg)";
 const CHAT_ICON = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>')}")`;

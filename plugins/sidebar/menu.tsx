@@ -5,10 +5,11 @@ import { MeModalRoute } from "@earendil-works/pi-roam/v1/web/chrome";
 import { openModalRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { isArranging, makeGroup } from "./arranging.ts";
 import { BarMenu } from "./kit/bar-menu.tsx";
 import { Options } from "./kit/choices.tsx";
 import { BarRows, SIDEBAR } from "./kit/places.ts";
-import { Opening } from "./kit/popup.tsx";
+import { Instead, Opening } from "./kit/popup.tsx";
 import styles from "./kit/settings.module.css";
 import { messages } from "./messages.ts";
 import { PersonShown, SECTION, SidebarGroups } from "./preference.ts";
@@ -24,7 +25,14 @@ function Rows({ isNarrow, onLeave }: { readonly isNarrow: boolean; readonly onLe
 	/** Shown in place of the menu where it is narrow. */
 	const [shown, setShown] = useState<string>();
 	const Shown = rows.find(({ piece }) => piece === shown)?.instead;
-	if (Shown) return <Shown onBack={() => setShown(undefined)} onLeave={onLeave} />;
+	const goBack = () => setShown(undefined);
+	if (Shown) return <Shown onBack={goBack} onLeave={onLeave} />;
+	if (shown === "things")
+		return (
+			<Instead onBack={goBack} piece="things" title={t("things")}>
+				<ThingsList />
+			</Instead>
+		);
 	const go = () => {
 		onLeave();
 		openModalRoute(MeModalRoute, [SECTION]);
@@ -37,7 +45,8 @@ function Rows({ isNarrow, onLeave }: { readonly isNarrow: boolean; readonly onLe
 			{document.querySelector("[data-ia-group]") ? null : (
 				<PreferenceRow piece="groups" preference={SidebarGroups} title={t("groups")} />
 			)}
-			<ThingsRow />
+			<ThingsRow onShow={isNarrow ? () => setShown("things") : undefined} />
+			<NewGroupRow onLeave={onLeave} />
 			{rows.length > 0 ? <hr /> : null}
 			{rows.map(({ piece, component: Row }) => (
 				<Row key={piece} onLeave={onLeave} onShow={isNarrow ? () => setShown(piece) : undefined} />
@@ -50,7 +59,23 @@ function Rows({ isNarrow, onLeave }: { readonly isNarrow: boolean; readonly onLe
 	);
 }
 
-function CheckRow({
+/** A new group of one's own, which is named in the sidebar right away. */
+export function NewGroupRow({ item, onLeave }: { readonly item?: string; readonly onLeave: () => void }) {
+	const { t } = useMessages(messages);
+	const action = useAction();
+	if (!isArranging()) return null;
+	const make = () => {
+		onLeave();
+		void action.overlap((ctx) => makeGroup(t("newGroup"), ctx, item));
+	};
+	return (
+		<button className={styles.entry} data-wizards-pick="new-group" onClick={make} type="button">
+			{t("newGroup")}
+		</button>
+	);
+}
+
+export function CheckRow({
 	piece,
 	title,
 	isOn,
@@ -70,7 +95,7 @@ function CheckRow({
 			role="menuitemcheckbox"
 			type="button"
 		>
-			{title}
+			<span>{title}</span>
 			{isOn ? <CheckIcon /> : null}
 		</button>
 	);
@@ -146,7 +171,21 @@ const readThings = () =>
 	THINGS.find((one) => one === document.querySelector<HTMLElement>(SWITCH)?.dataset.codingThingsSwitch);
 
 /** Which things the sidebar lists: files, boards and the like. */
-function ThingsRow() {
+export function ThingsRow({ onShow }: { readonly onShow?: (() => void) | undefined }) {
+	const { t } = useMessages(messages);
+	const shown = useSidebar(readThings);
+	return shown === undefined ? null : (
+		<Opening
+			content={<ThingsList />}
+			onShow={onShow}
+			piece="things"
+			title={t("things")}
+			value={t(`things_${shown}`)}
+		/>
+	);
+}
+
+export function ThingsList() {
 	const { t } = useMessages(messages);
 	const shown = useSidebar(readThings);
 	/** What the button is on its way to. */
@@ -156,23 +195,15 @@ function ThingsRow() {
 		if (shown === wanted) setWanted(undefined);
 		else press(SWITCH);
 	}, [wanted, shown]);
-	if (shown === undefined) return null;
-	return (
-		<Opening
-			content={
-				<Options
-					chosen={wanted ?? shown}
-					label={(value) => t(`things_${value}`)}
-					layout="list"
-					name="sidebar-things"
-					onPick={setWanted}
-					options={THINGS}
-					title={t("things")}
-				/>
-			}
-			piece="things"
+	return shown === undefined ? null : (
+		<Options
+			chosen={wanted ?? shown}
+			label={(value) => t(`things_${value}`)}
+			layout="list"
+			name="sidebar-things"
+			onPick={setWanted}
+			options={THINGS}
 			title={t("things")}
-			value={t(`things_${wanted ?? shown}`)}
 		/>
 	);
 }

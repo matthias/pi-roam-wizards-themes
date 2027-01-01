@@ -27,7 +27,7 @@ type Look<Value> = {
 	readonly children?: ReactNode;
 };
 
-export function Choices<Value extends string | number>({
+export function Choices<Value extends string | number | null>({
 	preference,
 	...look
 }: Look<Value> & { readonly preference: Preference<Value & JsonValue> }) {
@@ -37,7 +37,7 @@ export function Choices<Value extends string | number>({
 		<Options
 			{...look}
 			// One that is not offered now counts as the first, which is none.
-			chosen={look.options.includes(chosen) ? chosen : look.options[0]!}
+			chosen={look.options.includes(chosen) ? chosen : (look.options[0] as Value)}
 			error={action.error}
 			name={preference.name}
 			onPick={(value) => void action.overlap((ctx) => set(value as Value & JsonValue, ctx))}
@@ -45,7 +45,7 @@ export function Choices<Value extends string | number>({
 	);
 }
 
-export function Options<Value extends string | number>({
+export function Options<Value extends string | number | null>({
 	title,
 	options,
 	label,
@@ -100,7 +100,7 @@ export function Options<Value extends string | number>({
 								if (detail > 0 || value === chosen) onPress?.(value);
 							}}
 							type="radio"
-							value={value}
+							value={value ?? ""}
 						/>
 						{picture?.(value) ?? mark?.(value)}
 						{isUnnamed ? null : <span className={isList ? styles.value : styles.name}>{label(value)}</span>}

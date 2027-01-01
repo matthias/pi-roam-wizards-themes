@@ -592,6 +592,7 @@
 
 :is(.menu, .rows) .row {
 	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
 	gap: 0;
 	min-block-size: var(--row);
 	margin: 0;
@@ -703,6 +704,11 @@
 	justify-content: flex-start;
 }
 
+.entry:disabled {
+	color: var(--semantic-color-text-tertiary, var(--semantic-color-text-secondary));
+	cursor: default;
+}
+
 .entry:focus-visible,
 .line:has(:focus-visible) {
 	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
@@ -714,7 +720,7 @@
 }
 
 @media (hover: hover) {
-	:is(.entry, .line):hover {
+	:is(.entry:enabled, .line):hover {
 		background: var(--semantic-color-background-fill-secondary-hover);
 	}
 }

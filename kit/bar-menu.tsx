@@ -19,7 +19,8 @@ const DRAWER = "[data-coding-drawer]";
 const isBeside = (target: EventTarget | null) =>
 	target instanceof Element &&
 	target.closest(`${SIDEBAR}, ${DRAWER}`) !== null &&
-	target.closest("[data-coding-item]") === null;
+	// A row has a menu of Pi Roam's, a heading one of its own.
+	target.closest("[data-coding-item], [data-coding-pinned-item], [data-wizards-heading-menu]") === null;
 
 const focusable = (one: Element | null) =>
 	one instanceof HTMLElement && one !== document.body && one.isConnected ? one : false;

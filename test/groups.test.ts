@@ -86,3 +86,63 @@ it("has a menu of its own with what the sidebar shows", async () => {
 	await js(`${row("collapse")}.click()`);
 	await once("a narrow sidebar", `${side}.hasAttribute("data-collapsed") && ${row("collapse")} === null`);
 });
+
+it("has groups of one's own, which a place can go into, and pins what isn't a chat", async () => {
+	const { page } = world!;
+	const js = <T>(code: string) => page.browser.evaluate<T>(code);
+	const once = async (what: string, code: string) => {
+		for (const end = Date.now() + 15_000; !(await js(code)); await new Promise((done) => setTimeout(done, 80)))
+			if (Date.now() > end) throw new Error(`never: ${what}`);
+	};
+	const pick = (piece: string) => `document.querySelector('[data-wizards-pick="${piece}"]')`;
+	const press = (what: string, target: string) => once(what, `(${target}?.click(), ${target} !== null)`);
+	const row = `[data-coding-item-of="level"], [data-coding-item]:has([data-coding-row-name])`;
+	const menuOf = (within: string) =>
+		`document.querySelector('${within}')?.querySelector('${row}')?.querySelector("a")?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 60, clientY: 200 }))`;
+	const item = (title: string) =>
+		`[...document.querySelectorAll("[role=menuitem]")].find((one) => one.textContent.trim() === "${title}")`;
+
+	await page.open(world!.path());
+	await once("the sidebar", `document.querySelector("aside[data-coding-sidebar]") !== null`);
+	if (await js(`document.querySelector("aside[data-coding-sidebar]").hasAttribute("data-collapsed")`))
+		await js(`document.querySelector("[data-coding-rail-collapse]").click()`);
+	// Folded by the first test.
+	await js(`document.querySelector('[data-wizards-group="projects"][aria-expanded="false"]')?.click()`);
+	const heading = (own: string) => `document.querySelector('${own} [data-wizards-heading-button=arrange]')`;
+	await press("the menu of the projects", heading(`h3:has([data-wizards-group="projects"])`));
+	await press("a new group", pick("new-group"));
+	await once("its name asked for", `document.activeElement?.matches("[data-wizards-own] input")`);
+	await js(
+		`(() => { const field = document.activeElement; Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(field, "Customers"); field.blur(); })()`,
+	);
+	await once(
+		"its name",
+		`document.querySelector("[data-wizards-own] [data-wizards-group]")?.textContent === "Customers"`,
+	);
+
+	await press("what can be added", `document.querySelector("[data-wizards-own] [data-wizards-heading-button=add]")`);
+	await press("what is there", pick("existing"));
+	const studio = `document.querySelector("[data-wizards-flyout=existing] [role=menuitemcheckbox]")`;
+	await press("the place", studio);
+	const inOwn = `document.querySelector("[data-wizards-own-rows] [data-coding-item]") !== null`;
+	const inRest = `document.querySelector("[data-wizards-rest] [data-coding-item]") !== null`;
+	await once("the place in the group, and only there", `${inOwn} && !(${inRest})`);
+
+	await page.open(world!.path());
+	await once("still there at the next visit", inOwn);
+	await js(menuOf("[data-wizards-own-rows]"));
+	await once("its menu", `${item("Pin")} !== undefined`);
+	await js(`${item("Pin")}.click()`);
+	await once("pinned", `document.querySelector("[data-wizards-pins] [data-coding-item]") !== null && !(${inOwn})`);
+
+	await press("the menu of the group", heading("[data-wizards-own]"));
+	await press("no group", pick("remove"));
+	await once("no group any more", `document.querySelector("[data-wizards-own]") === null`);
+	await js(menuOf("[data-wizards-pins]"));
+	await once("its menu again", `${item("Unpin")} !== undefined`);
+	await js(`${item("Unpin")}.click()`);
+	await once(
+		"all as in Pi Roam",
+		`document.querySelector("[data-wizards-pins], [data-wizards-rest]") === null && document.querySelector('[data-coding-section="pi.coding.places"]').checkVisibility()`,
+	);
+});
