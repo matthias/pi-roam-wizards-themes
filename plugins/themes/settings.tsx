@@ -46,6 +46,7 @@ export function ThemesSection(props: PreferenceSectionProps) {
 					preference={Style}
 					title={t("style")}
 				/>
+				<Choices label={(value) => t(value)} options={SCHEMES} preference={Scheme} title={t("scheme")} />
 				<Choices
 					label={(value) => t(value)}
 					layout="five"
@@ -90,7 +91,6 @@ export function ThemesSection(props: PreferenceSectionProps) {
 						</div>
 					) : null}
 				</Choices>
-				<Choices label={(value) => t(value)} options={SCHEMES} preference={Scheme} title={t("scheme")} />
 			</Group>
 			{useRegistry(ThemeParts)?.map(({ part, component: Part }) => (
 				<Part key={part} {...props} />
