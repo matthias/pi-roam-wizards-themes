@@ -1,4 +1,4 @@
-// The five icons Pi has none of, from Lucide (icons-LICENSE.txt).
+// The icons Pi has none of, from Lucide (icons-LICENSE.txt).
 
 import type { SVGProps } from "react";
 
@@ -19,26 +19,6 @@ function Icon({ size = 24, ...rest }: IconProps) {
 			xmlns="http://www.w3.org/2000/svg"
 			{...rest}
 		/>
-	);
-}
-
-export function ALargeSmall(props: IconProps) {
-	return (
-		<Icon {...props}>
-			<path d="m15 16 2.536-7.328a1.02 1.02 1 0 1 1.928 0L22 16" />
-			<path d="M15.697 14h5.606" />
-			<path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16" />
-			<path d="M3.304 13h6.392" />
-		</Icon>
-	);
-}
-
-export function Contrast(props: IconProps) {
-	return (
-		<Icon {...props}>
-			<circle cx="12" cy="12" r="10" />
-			<path d="M12 18a6 6 0 0 0 0-12z" />
-		</Icon>
 	);
 }
 

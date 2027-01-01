@@ -1,4 +1,4 @@
-// A release, step by step; RELEASING.md says when and in which order. The same file is in all three repositories.
+// A release, step by step; RELEASING.md says when and in which order. The file is much the same in all three repositories.
 //   node scripts/release.ts            the next release's notes, and commits that changed a plugin without an entry
 //   node scripts/release.ts check      every changelog can be read and every version is the same
 //   node scripts/release.ts cut [patch|minor|major]   version and changelogs, as one commit on release/v…; pushes nothing
@@ -35,10 +35,10 @@ function stop(why: string): never {
 }
 
 const version: string = json("package.json").version;
-/** Every plugin; those people choose have a README, and only they have a changelog. */
+/** Every plugin; those people get by themselves have a changelog. */
 const all = readdirSync(join(ROOT, "plugins")).filter((name) => existsSync(join(ROOT, "plugins", name, "plugin.json")));
-const plugins = all.filter((name) => existsSync(join(ROOT, "plugins", name, "README.md")));
 const changelog = (plugin: string): string => `plugins/${plugin}/CHANGELOG.md`;
+const plugins = all.filter((name) => existsSync(join(ROOT, changelog(name))));
 const title = (plugin: string): string => json(`plugins/${plugin}/plugin.json`).title;
 
 type Entries = Map<string, string[]>;
@@ -112,7 +112,6 @@ function check(): void {
 	if (lock.version !== version || lock.packages[""].version !== version)
 		stop(`package-lock.json is not ${version}: npm install --package-lock-only`);
 	for (const plugin of plugins) {
-		if (!existsSync(join(ROOT, changelog(plugin)))) stop(`${changelog(plugin)} is missing`);
 		const found = releases(changelog(plugin));
 		// Pi shows what is new since the version a person had, so each has a heading, also without news.
 		if (there(`v${version}`) && !found.has(version)) stop(`${changelog(plugin)} has no ${version}`);

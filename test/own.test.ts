@@ -3,41 +3,42 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
-import { type BackgroundSettings, backgroundOf, type OwnBackground, SHIPPED } from "../plugins/themes/backgrounds.ts";
-import { moonAt, sunAt } from "../plugins/themes/city/heavens.ts";
-import { CITIES, citiesWith, cityNear, cityOf, cityOfZone, hoursAhead, keyOf } from "../plugins/themes/city/places.ts";
-import { spotFor, timeFor } from "../plugins/themes/city/spot.ts";
-import { parseColor } from "../plugins/themes/color.ts";
-import { FONT_NAMES, SIZES } from "../plugins/themes/fonts.ts";
-import { edgesOf, glassOf, paletteOf, THROUGH } from "../plugins/themes/glass.ts";
-import { type OwnColors, ownSheets } from "../plugins/themes/own.ts";
+import { parseColor } from "../kit/color.ts";
+import { CHOICES, Look, Own, Style, wholeLook } from "../kit/look.ts";
+import { type OwnColors, ownSheets } from "../kit/own.ts";
+import { contrast, type Tokens } from "../kit/tokens.ts";
 import {
-	Background,
-	CHOICES,
-	FontChoice,
-	FontSize,
-	Look,
-	OFF,
-	Own,
-	OwnBackgrounds,
-	readableBackgrounds,
-	ShowThrough,
-	Style,
-} from "../plugins/themes/preference.ts";
-import { LANDMARKS } from "../plugins/themes/scenes/landmarks.ts";
-import { SCENE_NAMES, SCENES } from "../plugins/themes/scenes.ts";
-import { type Chosen, sheetOf, wholeLook } from "../plugins/themes/sheet.ts";
-import { contrast, type Tokens } from "../plugins/themes/tokens.ts";
+	type BackgroundSettings,
+	backgroundOf,
+	type OwnBackground,
+	SHIPPED,
+} from "../plugins/backgrounds/backgrounds.ts";
+import { moonAt, sunAt } from "../plugins/backgrounds/city/heavens.ts";
+import {
+	CITIES,
+	citiesWith,
+	cityNear,
+	cityOf,
+	cityOfZone,
+	hoursAhead,
+	keyOf,
+} from "../plugins/backgrounds/city/places.ts";
+import { spotFor, timeFor } from "../plugins/backgrounds/city/spot.ts";
+import { edgesOf, glassOf, paletteOf, THROUGH } from "../plugins/backgrounds/glass.ts";
+import { Background, OFF, OwnBackgrounds, readableBackgrounds } from "../plugins/backgrounds/preference.ts";
+import { LANDMARKS } from "../plugins/backgrounds/scenes/landmarks.ts";
+import { SCENE_NAMES, SCENES } from "../plugins/backgrounds/scenes.ts";
+import { sheetOf as glassSheetOf } from "../plugins/backgrounds/sheet.ts";
+import { FONT_NAMES, SIZES } from "../plugins/themes/fonts.ts";
+import { FontChoice, FontSize } from "../plugins/themes/preference.ts";
+import { type Chosen, sheetOf } from "../plugins/themes/sheet.ts";
 
 const DEFAULT: Chosen = {
-	look: Look.default,
+	look: "pi",
 	own: Own.default,
 	style: Style.default,
 	font: FontChoice.default,
 	size: FontSize.default,
-	background: Background.default,
-	ownBackgrounds: readableBackgrounds(OwnBackgrounds.default),
-	through: ShowThrough.default,
 };
 
 const PARTS = ["00", "40", "80", "c0", "ff"];
@@ -112,7 +113,7 @@ it("sets every text color it changes for the light and for the dark", () => {
 	for (const look of CHOICES)
 		for (const background of SCENE_NAMES)
 			for (const through of THROUGH) {
-				const css = sheetOf({ ...DEFAULT, look, background, through });
+				const css = glassSheetOf({ look, own: Own.default, background, ownBackgrounds: [], through });
 				const blocks = css.split("}").filter((block) => block.includes("--wizards-glass:"));
 				assert.ok(blocks.length >= 2);
 				for (const block of blocks)

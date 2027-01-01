@@ -2,7 +2,7 @@
 
 ## With every change
 
-- What a person using a plugin notices gets a line in `plugins/<plugin>/CHANGELOG.md`, in the same commit. Refactoring, tests and docs get none.
+- What a person notices gets a line in `plugins/themes/CHANGELOG.md`, in the same commit, whichever part it is in: people get all of them as the one plugin Themes. Refactoring, tests and docs get none.
 - It goes under `## [Unreleased]` at the top; add that heading if it is missing. Sections, in this order: **Breaking**, **New**, **Changed**, **Fixed**.
 - One line per entry, in plain words: what is different for the person, not how it was done. After **Breaking**, say what to do.
 - Released versions stay as they are.
@@ -20,7 +20,7 @@ At most one release a day, unless the last one is broken. A broken release is fo
 
 ## Version
 
-One version for `package.json` and `plugin.json`. The other repositories have their own.
+One version for `package.json` and every `plugin.json`. The other repositories have their own.
 
 - **0.2.0** (minor): something new, or something breaking.
 - **0.1.1** (patch): changes and fixes.
@@ -59,8 +59,9 @@ Start from GitHub's `main`.
 
 ## Where people get it
 
-`git:github.com/matthias/pi-roam-wizards-themes` names no branch, so Pi follows GitHub's default branch. That is `plugin`: the plugin alone, at the top and without a `package.json`, as Pi runs npm for any source that has one and the Mac app has none. Only a release writes to it, through `scripts/plugin-branch.sh`.
+`git:github.com/matthias/pi-roam-wizards-themes` names no branch, so Pi follows GitHub's default branch. That is `plugin`: the released plugin, at the top and without a `package.json`, as Pi runs npm for any source that has one and the Mac app has none. Only a release writes to it, through `scripts/plugin-branch.sh`.
 
+- One repository is one plugin for a Pi without npm. So a release joins the four folders in `plugins` into one, named Themes, with `scripts/joined.ts`. Several plugins in one repository need a `package.json`, and with that npm.
 - `plugin` stays the default branch. With `main` as the default, everybody's next update would ask for npm.
 - The README's pictures are on the branch `media`, so they aren't installed with the plugin.
 - Pull requests go to `main`; GitHub suggests `plugin`, so pick it: `gh pr create --base main`.

@@ -3,10 +3,10 @@
 import assert from "node:assert/strict";
 import { after, it } from "node:test";
 import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
-import { isNewYearTime, OWN_SCENES, offeredScenes, SHIPPED } from "../plugins/themes/backgrounds.ts";
-import { MessageField } from "../plugins/themes/preference.ts";
-import { DRESS_OF } from "../plugins/themes/seasons/match.ts";
-import { yearOf } from "../plugins/themes/seasons/newyear.ts";
+import { isNewYearTime, OWN_SCENES, offeredScenes, SHIPPED } from "../plugins/backgrounds/backgrounds.ts";
+import { MessageField } from "../plugins/backgrounds/preference.ts";
+import { DRESS_OF } from "../plugins/backgrounds/seasons/match.ts";
+import { yearOf } from "../plugins/backgrounds/seasons/newyear.ts";
 import { openWorld, type World } from "./world.ts";
 
 let world: World | undefined;
@@ -45,7 +45,7 @@ it("is on every message field with a background it fits, lets clicks through, an
 		for (const end = Date.now() + 20_000; !(await js(code)); await new Promise((done) => setTimeout(done, 100)))
 			if (Date.now() > end) throw new Error(`never: ${what}`);
 	};
-	await page.open(`${world.path()}?modal=pi.chrome.me/wizards-themes`);
+	await page.open(`${world.path()}?modal=pi.chrome.me/wizards-backgrounds`);
 	const pick = (background: string) =>
 		once(
 			`${background} picked`,
@@ -75,7 +75,9 @@ it("is on every message field with a background it fits, lets clicks through, an
 		})()`);
 	const seasons = `[...document.querySelectorAll("canvas[data-wizards-season]")].map((one) => one.parentElement.id + one.dataset.wizardsSeason).join()`;
 	await add("a");
-	await turn(true);
+	const choice = `document.querySelector('[data-preference-choice="wizards.themes.message-field"]')`;
+	await pick("off");
+	await once("no switch without a background", `${choice} === null`);
 	assert.equal(await js(seasons), "", "nothing without a background");
 	for (const background of offeredScenes()) {
 		const season = DRESS_OF[background];
@@ -91,7 +93,7 @@ it("is on every message field with a background it fits, lets clicks through, an
 		);
 	}
 	await pick("arcade");
-	await once("nothing fits space", `${seasons} === ""`);
+	await once("nothing fits space, and no switch", `${seasons} === "" && ${choice} === null`);
 	await pick("mountains");
 	await add("b");
 	await once("a field that comes later", `${seasons} === "asnow,bsnow"`);

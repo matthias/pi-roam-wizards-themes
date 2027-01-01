@@ -4,10 +4,10 @@ import assert from "node:assert/strict";
 import { after, it } from "node:test";
 import { readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
 import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
-import { offeredScenes } from "../plugins/themes/backgrounds.ts";
-import { Look } from "../plugins/themes/preference.ts";
-import { THEMES, type Theme } from "../plugins/themes/themes.ts";
-import { contrast, deepOf, PI_TOKENS, tokensOf } from "../plugins/themes/tokens.ts";
+import { Look } from "../kit/look.ts";
+import { THEMES, type Theme } from "../kit/themes.ts";
+import { contrast, deepOf, PI_TOKENS, tokensOf } from "../kit/tokens.ts";
+import { offeredScenes } from "../plugins/backgrounds/backgrounds.ts";
 import { openWorld, type World } from "./world.ts";
 
 let world: World | undefined;
@@ -78,7 +78,7 @@ it("colors the page and the apps in it with the theme a person picks, and again 
 		})()`,
 		);
 	const picture = (name: string) =>
-		`getComputedStyle(${radio("wizards.themes.look", name)}.parentElement.querySelector("svg")).getPropertyValue("--semantic-color-background-canvas")`;
+		`getComputedStyle(${radio("wizards.themes.look", name)}.parentElement.querySelector("span")).getPropertyValue("--semantic-color-background-canvas")`;
 	const blue = `${canvas} === "rgb(238, 245, 250)"`;
 	await once("the cards", `${radio("wizards.themes.look", "pi")} !== null`);
 	const painted = (hex: string) =>
@@ -159,6 +159,8 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	const width = `${side}.getBoundingClientRect().width`;
 	const top = `document.querySelector('[data-coding-app="desktop"] > main').getBoundingClientRect().top`;
 	const menu = `document.querySelector("[data-wizards-bar-menu]")`;
+	/** Opens the menu, then Themes in it. */
+	const deeper = `(document.querySelector('[data-wizards-bar-menu] [data-wizards-pick="themes"]') ?? { click: () => ${side}.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 20, clientY: 500 })) }).click()`;
 	/** Asks for the menu and picks from it until `done` holds: a pick before the preferences are read is refused. */
 	const pick = (what: string, done: string) =>
 		once(
@@ -167,7 +169,7 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 			if (${done}) return true;
 			const item = document.querySelector('[data-wizards-pick="${what}"]');
 			if (item) item.click();
-			else ${side}.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 20, clientY: 500 }));
+			else ${deeper};
 			return false;
 		})()`,
 		);
@@ -183,7 +185,7 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 			const row = document.querySelector('[data-wizards-pick="${preference}"]');
 			if (input) input.click();
 			else if (row) row.click();
-			else ${side}.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 20, clientY: 500 }));
+			else ${deeper};
 			return false;
 		})()`,
 		);
@@ -195,15 +197,16 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	assert.equal(await js(top), 0, "Pi's own frame, as picked before");
 	await choose("style", "rounded", `${top} === 8`);
 	assert.equal(await js(`${menu} !== null`), true, "the menu stays open");
-	const beside = `document.querySelector("[data-wizards-flyout]")`;
+	const beside = `document.querySelector(":is([data-wizards-flyout=style], [data-wizards-flyout=background])")`;
+	const themes = `document.querySelector("[data-wizards-flyout=themes]")`;
 	assert.equal(
-		await js(`[...${menu}.querySelectorAll("*")].filter((one) =>
-			one.getBoundingClientRect().right > ${menu}.getBoundingClientRect().right).length`),
+		await js(`[${menu}, ${themes}].flatMap((menu) => [...menu.querySelectorAll("*")].filter((one) =>
+			one.getBoundingClientRect().right > menu.getBoundingClientRect().right)).length`),
 		0,
 		"nothing goes over the menu's edge",
 	);
 	await leave();
-	await once("only the choice of styles closed", `${beside} === null && ${menu} !== null`);
+	await once("only the choice of styles closed", `${beside} === null && ${themes} !== null`);
 	const key = (name: string) =>
 		js<string>(`(() => {
 			document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "${name}", bubbles: true, cancelable: true }));
@@ -216,7 +219,9 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	await key("ArrowRight");
 	await once("the styles again", `${beside}?.contains(document.activeElement)`);
 	await key("ArrowLeft");
-	await once("back in the menu", `${beside} === null && document.activeElement.dataset.wizardsPick === "style"`);
+	await once("back among the themes", `${beside} === null && document.activeElement.dataset.wizardsPick === "style"`);
+	await key("ArrowLeft");
+	await once("back in the menu", `${themes} === null && document.activeElement.dataset.wizardsPick === "themes"`);
 	await leave();
 	await once("the menu closed", `${menu} === null`);
 	assert.ok((await js<number>(width)) > 200);
@@ -282,12 +287,15 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	await once("the menu gone and the address as before", `${menu} === null && !location.search.includes("/make")`);
 	await js("history.back()");
 	await once("the settings closed", `!location.search.includes("modal=")`);
-	await pick("names", `${menu} !== null`);
+	await pick("themes", `${themes} !== null`);
 	await go("all");
 	await once(
 		"the settings",
-		`document.querySelector('[role="dialog"] [data-background-make]') !== null && ${menu} === null`,
+		`document.querySelector('[role="dialog"] [data-wizards-open="font"]') !== null && ${menu} === null`,
 	);
+	const inSettings = (mark: string) => `document.querySelector('[role="dialog"] ${mark}')`;
+	await once("the backgrounds on the same page", `${inSettings('[data-wizards-open="background"]')} !== null`);
+	assert.equal(await js(`${inSettings('[data-me-section="wizards-backgrounds"]')}.offsetWidth`), 0, "and not twice");
 });
 
 it("dresses a page whose head did not, or did it as an older version", async () => {
@@ -355,15 +363,17 @@ it("wears a person's own colors, font, size and background, and all of it again 
 	const written = '[data-color-field="Background color"] input:not([type="color"])';
 	const mine = `document.querySelectorAll('[data-preference-choice="wizards.themes.background"] input').length`;
 	const settings = `${world.path()}?modal=pi.chrome.me/wizards-themes`;
+	const backgrounds = `${world.path()}?modal=pi.chrome.me/wizards-backgrounds`;
 
-	await page.open(settings);
+	await page.open(backgrounds);
 	await once("the cards", `${mine} > 0`);
 	assert.equal(await js(`${scene} === null`), true, "no background until one is chosen");
+	const shipped = await js<number>(mine);
+	await page.open(settings);
 	await once(
 		"light",
-		`(document.querySelector('[data-preference-choice="pi.chrome.theme"] input[value="light"]').click(), ${root}.dataset.colorScheme === "light")`,
+		`(document.querySelector('[data-preference-choice="pi.chrome.theme"] input[value="light"]')?.click(), ${root}.dataset.colorScheme === "light")`,
 	);
-	const shipped = await js<number>(mine);
 	await pick("look", "own", `document.querySelector('${written}') !== null`);
 	await write(written, "hsl(150, 50%, 12%)");
 	await once("the page in it", `${token("background-canvas")} === "#0f2e1f"`);
@@ -377,11 +387,14 @@ it("wears a person's own colors, font, size and background, and all of it again 
 
 	const size = `Number.parseFloat(getComputedStyle(${root}).fontSize)`;
 	const before = await js<number>(size);
+	assert.equal(await js(`document.querySelector('[data-preference-choice="wizards.themes.font"]')`), null, "folded");
+	await press("data-wizards-open='font'");
 	await pick("font-size", "125", `Math.abs(${size} - ${before * 1.25}) < 0.1`);
 	await pick("font", "fira-mono", `getComputedStyle(document.body).fontFamily.includes("Fira Mono")`);
 	assert.equal(await js(`getComputedStyle(document.body).fontSizeAdjust`), "0.506", "letters as large as Pi's");
 	await once("its file", `document.fonts.check('16px "Fira Mono"')`);
 
+	await page.open(backgrounds);
 	await pick("background", "waves", `${scene}?.dataset.wizardsScene === "waves"`);
 	assert.equal(await js(`getComputedStyle(${scene}).pointerEvents`), "none");
 	await press("data-background-make");
@@ -390,7 +403,7 @@ it("wears a person's own colors, font, size and background, and all of it again 
 	await press("data-background-save");
 	await once("the own one, chosen", `${mine} === ${shipped + 1} && ${scene}?.dataset.wizardsScene === "pixels"`);
 
-	await page.open(settings);
+	await page.open(backgrounds);
 	await once("the background again", `${scene}?.dataset.wizardsScene === "pixels"`);
 	assert.equal(await js(token("background-canvas")), "#0f2e1f");
 	assert.ok(Math.abs((await js<number>(size)) - before * 1.25) < 0.1);
@@ -402,6 +415,7 @@ it("wears a person's own colors, font, size and background, and all of it again 
 		"gone",
 		`([...document.querySelectorAll("button")].filter((one) => one.textContent.trim() === "Delete").at(-1)?.click(), ${mine} === ${shipped} && ${scene} === null)`,
 	);
+	await page.open(settings);
 	await pick("look", "contrast", `${root}.dataset.wizardsLook === "contrast"`);
 	await pick("style", "pixel", `${root}.dataset.wizardsShape === "pixel"`);
 });

@@ -2,7 +2,7 @@
 
 import { after, it } from "node:test";
 import { DESKTOP } from "@earendil-works/pi-roam/v1/testing";
-import { offeredScenes } from "../plugins/themes/backgrounds.ts";
+import { offeredScenes } from "../plugins/backgrounds/backgrounds.ts";
 import { openWorld, type World } from "./world.ts";
 
 let world: World | undefined;
@@ -42,7 +42,7 @@ it("shows every background as a finished picture, small and behind the page", as
 	const pictured = (where: string, root: string) =>
 		once(`pictures in ${where}, still plain:`, `${plain(root)} === ""`, plain(root));
 	const press = (mark: string) => once(mark, `(document.querySelector("[${mark}]")?.click(), true)`);
-	const settings = `${world.path()}?modal=pi.chrome.me/wizards-themes`;
+	const settings = `${world.path()}?modal=pi.chrome.me/wizards-backgrounds`;
 	const cards = '[data-preference-choice="wizards.themes.background"]';
 
 	await page.open(settings);
@@ -74,7 +74,9 @@ it("shows every background as a finished picture, small and behind the page", as
 		button: "right",
 		clickCount: 1,
 	});
-	await once("the menu", `document.querySelector("[data-wizards-pick=background]") !== null`);
+	await once("the menu", `document.querySelector("[data-wizards-pick=themes]") !== null`);
+	await press("data-wizards-pick=themes");
+	await once("the themes", `document.querySelector("[data-wizards-pick=background]") !== null`);
 	await press("data-wizards-pick=background");
 	await pictured("the menu", "body");
 });

@@ -1,54 +1,51 @@
-// The section of a person's settings where they pick their theme, and its hold on every page.
+// The themes on every page, and the section of a person's settings where they pick theirs.
 
-import { defineFacet, type JsonValue, type Preference, Translations } from "@earendil-works/pi-roam/v1";
-import { MyPreferences, readPreferenceValue } from "@earendil-works/pi-roam/v1/preferences";
-import { DrawIcon, pageHold, useHeld } from "@earendil-works/pi-roam/v1/web";
-import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
+import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
+import { DrawIcon, pageHold } from "@earendil-works/pi-roam/v1/web";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useLayoutEffect, useMemo } from "react";
 import { loadFonts } from "./app-fonts.ts";
-import { AvatarSpot } from "./avatar/spot.tsx";
 import { offerFonts } from "./font-files.ts";
-import { GROUP_SECTIONS } from "./groups.tsx";
 import { dressPage } from "./head.ts";
 import { useHostHeader } from "./host-header.ts";
-import { BarMenu } from "./menu.tsx";
-import { messages } from "./messages.ts";
-import { hasGame, mayPlay, play, whenAsked } from "./play/play.ts";
+import { remember, useKnown } from "./kit/known.ts";
+import { ATTRIBUTE, Look, lookOf, Own, STYLE_ATTRIBUTE, Style } from "./kit/look.ts";
+import { BarRows, inOrder, PersonRows, ThemeParts, ThemeRows } from "./kit/places.ts";
 import {
-	ATTRIBUTE,
-	AvatarShown,
-	Background,
-	CityChoice,
+	FontInstead,
+	FontRow,
+	PersonThemes,
+	StyleInstead,
+	StyleRow,
+	ThemeBarMenu,
+	ThemesInstead,
+	ThemesRow,
+} from "./menu.tsx";
+import { messages } from "./messages.ts";
+import { themesPlugin } from "./plugin.ts";
+import {
 	FontChoice,
 	FontSize,
-	Look,
-	MessageField,
-	MyAvatar,
 	OWN_GROUND,
-	Own,
-	OwnBackgrounds,
 	REMEMBERED,
 	REMEMBERED_SHEET,
 	REMEMBERED_STYLE,
-	readableBackgrounds,
 	SECTION,
-	ShowThrough,
-	STYLE_ATTRIBUTE,
-	Style,
 } from "./preference.ts";
-import { PageScene } from "./scene.tsx";
-import { useAskedDark } from "./scheme.ts";
-import { dressFields } from "./seasons/field.ts";
-import { DRESS_OF } from "./seasons/match.ts";
 import { ThemesSection } from "./settings.tsx";
-import { type Chosen, lookOf, PI_SIZE, type Scenery, sceneryOf, sheetOf } from "./sheet.ts";
-import { SidebarExtras } from "./sidebar.tsx";
+import { type Chosen, PI_SIZE, sheetOf } from "./sheet.ts";
 
-export default defineFacet((_host, self) => {
+export default defineFacet((host, self) => {
+	host.serve(ThemeRows, { compose: inOrder });
+	host.serve(ThemeParts, { compose: inOrder });
 	dressPage();
 	self.contribute(Translations, messages.translations);
-	self.contribute(CodingRailSections, GROUP_SECTIONS);
+	self.contribute(ThemeRows, [
+		{ piece: "style", order: 10, component: StyleRow, instead: StyleInstead },
+		{ piece: "font", order: 30, component: FontRow, instead: FontInstead },
+	]);
+	self.contribute(BarRows, [{ piece: "themes", order: 10, component: ThemesRow, instead: ThemesInstead }]);
+	self.contribute(PersonRows, [{ part: themesPlugin.id("themes"), slot: "top", order: 10, component: PersonThemes }]);
 	pageHold(self, LookHold);
 	preferenceSection(self, {
 		name: SECTION,
@@ -58,12 +55,9 @@ export default defineFacet((_host, self) => {
 	});
 });
 
-const CURRENT = ["current"] as const;
-
 /** Shows what the person chose; until their preferences are read, the page keeps what the head script put there. */
 function LookHold() {
 	const chosen = useChosen();
-	const isDark = useAskedDark();
 	const { look, style, font, size } = chosen ?? {};
 	useShown(look, ATTRIBUTE, REMEMBERED);
 	useShown(style, STYLE_ATTRIBUTE, REMEMBERED_STYLE);
@@ -79,48 +73,7 @@ function LookHold() {
 		)
 			loadFonts();
 	}, [style, font]);
-	const scenery = useMemo(() => chosen && sceneryOf(chosen), [chosen]);
-	useSeason(chosen, scenery, isDark);
-	const isPlayed = usePlay(scenery, isDark);
-	const avatar = useKnown(MyAvatar);
-	const isShown = useKnown(AvatarShown);
-	return (
-		<>
-			{scenery ? (
-				<PageScene isPlayed={isPlayed} palette={scenery.palettes[isDark ? 1 : 0]} settings={scenery.settings} />
-			) : null}
-			{style === "rounded" ? <SidebarExtras /> : null}
-			{chosen ? <BarMenu /> : null}
-			{avatar && isShown ? <AvatarSpot avatar={avatar} /> : null}
-		</>
-	);
-}
-
-/** What is on the message fields. Made anew when the colors around it change: it reads from the page how dark it is. */
-function useSeason(chosen: Chosen | undefined, scenery: Scenery | undefined, isDark: boolean): void {
-	const isAsked = useKnown(MessageField);
-	const season = isAsked && scenery ? DRESS_OF[scenery.settings.scene] : undefined;
-	const { look, own } = chosen ?? {};
-	// biome-ignore lint/correctness/useExhaustiveDependencies: the colors are not used here, but read from the page.
-	useEffect(() => (season ? dressFields(season) : undefined), [season, isDark, look, own]);
-}
-
-/** The play mode of the background, from the moment someone asks for it to the end. In the background's colors. */
-function usePlay(scenery: Scenery | undefined, isDark: boolean): boolean {
-	const [isPlayed, setPlayed] = useState(false);
-	const scene = scenery?.settings.scene;
-	const palette = scenery?.palettes[isDark ? 1 : 0];
-	const game = hasGame(scene) ? scene : undefined;
-	useEffect(() => {
-		// Another background, another game: this one is over.
-		setPlayed(false);
-		return game === undefined ? undefined : whenAsked(() => setPlayed((was) => !was && mayPlay()));
-	}, [game]);
-	useEffect(
-		() => (isPlayed && game && palette ? play(game, palette, () => setPlayed(false)) : undefined),
-		[isPlayed, game, palette],
-	);
-	return isPlayed;
+	return chosen ? <ThemeBarMenu /> : null;
 }
 
 /** All of it at once; `undefined` until it is read. */
@@ -130,44 +83,10 @@ function useChosen(): Chosen | undefined {
 	const style = useKnown(Style);
 	const font = useKnown(FontChoice);
 	const size = useKnown(FontSize);
-	const background = useKnown(Background);
-	const ownBackgrounds = useKnown(OwnBackgrounds);
-	const city = useKnown(CityChoice);
-	const through = useKnown(ShowThrough);
 	return useMemo(
-		() =>
-			look && own && style && font && size && background && ownBackgrounds && city && through
-				? {
-						look,
-						own,
-						style,
-						font,
-						size,
-						background,
-						ownBackgrounds: readableBackgrounds(ownBackgrounds),
-						city,
-						through,
-					}
-				: undefined,
-		[look, own, style, font, size, background, ownBackgrounds, city, through],
+		() => (look && own && style && font && size ? { look, own, style, font, size } : undefined),
+		[look, own, style, font, size],
 	);
-}
-
-function useKnown<Value extends JsonValue>(preference: Preference<Value>): Value | undefined {
-	const hold = useHeld(MyPreferences, { key: preference.name }, CURRENT);
-	const current = hold.kind === "ready" ? hold.held.data.current : undefined;
-	return useMemo(
-		() => (current === undefined ? undefined : readPreferenceValue(preference, current)),
-		[preference, current],
-	);
-}
-
-function remember(key: string, value: string): void {
-	try {
-		localStorage.setItem(key, value);
-	} catch {
-		// No storage here: the next page starts as Pi Roam comes.
-	}
 }
 
 /** Puts a choice on `<html>`, and keeps it for the next page's first frame. `pi` is Pi Roam as it comes. */

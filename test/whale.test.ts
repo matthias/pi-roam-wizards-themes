@@ -37,7 +37,7 @@ it("opens a link or a tab it lands on, and presses nothing else", async () => {
 		});
 
 	const choice = `document.querySelector('[data-preference-choice="wizards.themes.background"] input[value="sky"]')`;
-	await world.page.open(`${world.path()}?modal=pi.chrome.me/wizards-themes`);
+	await world.page.open(`${world.path()}?modal=pi.chrome.me/wizards-backgrounds`);
 	await once("the choice", `(${choice}?.checked || ${choice}?.click(), ${choice}?.checked === true)`);
 	await once("the background", `document.querySelector('[data-wizards-scene="sky"]') !== null`);
 	await world.page.open(world.path());

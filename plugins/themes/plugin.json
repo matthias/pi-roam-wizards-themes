@@ -3,6 +3,6 @@
 	"name": "wizards.themes",
 	"version": "0.1.8",
 	"title": "Themes",
-	"description": "Colors, fonts and moving backgrounds for Pi and the wizards apps in it. Everyone picks their own in the settings, under Themes.",
+	"description": "Colors, styles, fonts and moving backgrounds for Pi and the wizards apps in it, and groups, pins and your avatar in the sidebar.",
 	"icon": "draw"
 }

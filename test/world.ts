@@ -1,4 +1,4 @@
-// A Pi with Themes and two pages in a place, open in a browser.
+// A Pi with the plugins and two pages in a place, open in a browser.
 
 import { cpSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -13,15 +13,27 @@ import {
 	thingsStore,
 	type Viewport,
 } from "@earendil-works/pi-roam/v1/testing";
+import { joinPlugins } from "../scripts/joined.ts";
 import { PageKind } from "./page/contract.ts";
 
 const HERE = fileURLToPath(new URL("./", import.meta.url));
 
-/** The plugin's folder alone, as people get it: nothing from the repository around it can be reached. */
-export function alone(name: string): string {
-	const to = `${HERE}../.data/${name}`;
+export const PLUGINS = ["themes", "sidebar", "avatar", "backgrounds"] as const;
+export type PluginName = (typeof PLUGINS)[number];
+
+/** A plugin's folder alone, as people get it: nothing from the repository around it can be reached. */
+export function alone(plugin: PluginName, name = `installed-${process.pid}`): string {
+	const to = `${HERE}../.data/${name}/${plugin}`;
 	rmSync(to, { recursive: true, force: true });
-	cpSync(`${HERE}../plugins/themes`, to, { recursive: true });
+	cpSync(`${HERE}../plugins/${plugin}`, to, { recursive: true, dereference: true });
+	return to;
+}
+
+/** All of them as one plugin, as a release has them. */
+export function joined(name = `installed-${process.pid}`): string {
+	const to = `${HERE}../.data/${name}/joined`;
+	rmSync(to, { recursive: true, force: true });
+	joinPlugins(to);
 	return to;
 }
 
@@ -32,11 +44,15 @@ export type World = {
 	close(): Promise<void>;
 };
 
-export async function openWorld(viewport: Viewport): Promise<World> {
+export async function openWorld(viewport: Viewport, installed: readonly PluginName[] = PLUGINS): Promise<World> {
 	let path = "";
 	const page = await openPage(
 		{
-			plugins: [alone(`installed-${process.pid}`), `${HERE}page`, TEST_PLACES],
+			plugins: [
+				...(installed.length === PLUGINS.length ? [joined()] : installed.map((plugin) => alone(plugin))),
+				`${HERE}page`,
+				TEST_PLACES,
+			],
 			viewport,
 			colorScheme: "light",
 			as: async (server, ctx) => {
