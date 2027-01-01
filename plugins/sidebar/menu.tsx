@@ -31,7 +31,7 @@ function Rows({ isNarrow, onLeave }: { readonly isNarrow: boolean; readonly onLe
 	};
 	return (
 		<div className={styles.menu}>
-			<NamesRow />
+			<CollapseRow onLeave={onLeave} />
 			<PreferenceRow piece="person" preference={PersonShown} title={t("personShown")} />
 			{/* UX-reframe's sidebar has groups of its own. */}
 			{document.querySelector("[data-ia-group]") ? null : (
@@ -116,14 +116,26 @@ function watchSidebar(onChange: () => void): () => void {
 	return () => watch.disconnect();
 }
 
-const readNames = () =>
-	document.querySelector(COLLAPSE) ? !document.querySelector(SIDEBAR)?.hasAttribute("data-collapsed") : undefined;
+const readCollapsed = () =>
+	document.querySelector(COLLAPSE) ? document.querySelector(SIDEBAR)?.hasAttribute("data-collapsed") : undefined;
 
-function NamesRow() {
+/** Says what it does in Pi Roam's words. The sidebar is another one after it, so the menu goes. */
+function CollapseRow({ onLeave }: { readonly onLeave: () => void }) {
 	const { t } = useMessages(messages);
-	const hasNames = useSidebar(readNames);
-	if (hasNames === undefined) return null;
-	return <CheckRow isOn={hasNames} onTurn={() => press(COLLAPSE)} piece="names" title={t("names")} />;
+	const isCollapsed = useSidebar(readCollapsed);
+	if (isCollapsed === undefined) return null;
+	const turn = () => {
+		onLeave();
+		press(COLLAPSE);
+	};
+	return (
+		<>
+			<button className={styles.entry} data-wizards-pick="collapse" onClick={turn} type="button">
+				{t(isCollapsed ? "expand" : "collapse")}
+			</button>
+			<hr />
+		</>
+	);
 }
 
 /** What Pi Roam's button for the things goes through, a press each. */

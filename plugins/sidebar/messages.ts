@@ -4,7 +4,7 @@ import { sidebarPlugin } from "./plugin.ts";
 
 export const messages = sidebarPlugin.messages({
 	en: {
-		personShown: "Your menu at the top",
+		personShown: "Show profile at the top",
 		person: (name: string) => `${name}: your menu`,
 		mySettings: "Your settings",
 		signOut: "Sign out",
@@ -13,7 +13,8 @@ export const messages = sidebarPlugin.messages({
 		group_pinned: "Pinned",
 		group_projects: "Projects",
 		group_more: "More",
-		names: "Show names",
+		collapse: "Collapse sidebar",
+		expand: "Expand sidebar",
 		things: "Things",
 		things_none: "None",
 		things_content: "Contents",
@@ -21,7 +22,7 @@ export const messages = sidebarPlugin.messages({
 		all: "All sidebar settings",
 	},
 	de: {
-		personShown: "Dein Menü oben",
+		personShown: "Profil oben anzeigen",
 		person: (name: string) => `${name}: dein Menü`,
 		mySettings: "Deine Einstellungen",
 		signOut: "Abmelden",
@@ -30,7 +31,8 @@ export const messages = sidebarPlugin.messages({
 		group_pinned: "Angeheftet",
 		group_projects: "Projekte",
 		group_more: "Mehr",
-		names: "Beschriftung zeigen",
+		collapse: "Seitenleiste einklappen",
+		expand: "Seitenleiste ausklappen",
 		things: "Dinge",
 		things_none: "Keine",
 		things_content: "Inhalte",

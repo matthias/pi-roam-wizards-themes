@@ -76,9 +76,13 @@ it("has a menu of its own with what the sidebar shows", async () => {
 	// Pi Roam's button goes through them one by one, so this is two presses.
 	await js(`${things("none")}.click()`);
 	await once("no things", `${side}.querySelector("[data-coding-things-switch=none]") !== null`);
-	await js(`${row("names")}.click()`);
-	await once("a narrow sidebar", `${side}.hasAttribute("data-collapsed")`);
-	assert.equal(await js(`${row("names")}.ariaChecked`), "false");
 	await js(`${row("sidebar")}.click()`);
 	await once("the settings", `location.search.includes("modal=pi.chrome.me/wizards-sidebar")`);
+	await page.open(world!.path());
+	await once(
+		"the menu again",
+		`(${row("collapse")} ?? (${side}?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 20, clientY: 500 })), null)) !== null`,
+	);
+	await js(`${row("collapse")}.click()`);
+	await once("a narrow sidebar", `${side}.hasAttribute("data-collapsed") && ${row("collapse")} === null`);
 });
