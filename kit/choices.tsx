@@ -9,7 +9,8 @@ import { type ReactNode, useId } from "react";
 import styles from "./settings.module.css";
 
 type Columns = "three" | "four" | "five" | "six";
-const COLUMNS: readonly unknown[] = ["three", "four", "five", "six"] satisfies Columns[];
+/** Those with the names below the cards. In `five` the cards say their names themselves. */
+const COLUMNS: readonly unknown[] = ["three", "four", "six"] satisfies Columns[];
 
 type Look<Value> = {
 	readonly title: string;

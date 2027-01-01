@@ -50,7 +50,7 @@ export function ThemesSection(props: PreferenceSectionProps) {
 				label={(value) => t(value)}
 				layout="five"
 				options={CHOICES}
-				picture={(value) => <Swatch className={styles.picture} isDark={isDark} look={value} own={own} />}
+				picture={(value) => <Swatch isDark={isDark} look={value} name={t(value)} own={own} />}
 				preference={Look}
 				title={t("colors")}
 			>

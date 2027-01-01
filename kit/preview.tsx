@@ -3,6 +3,7 @@
 import { type CSSProperties, useMemo } from "react";
 import { type Choice, lookOf, RAIL, type StyleChoice } from "./look.ts";
 import type { OwnColors } from "./own.ts";
+import styles from "./settings.module.css";
 
 const color = (token: string) => `var(--semantic-color-${token})`;
 const CANVAS = color("background-canvas");
@@ -17,34 +18,30 @@ function useTokens(look: Choice, own: OwnColors, isDark: boolean): CSSProperties
 	}, [look, own, isDark]);
 }
 
-/** Only the colors: the sidebar, the page, its text, and what stands out. */
+/** Only the colors, with their name in them: the sidebar, the page, its text, and what stands out. */
 export function Swatch({
 	look,
 	own,
 	isDark,
-	className,
+	name,
 }: {
 	readonly look: Choice;
 	readonly own: OwnColors;
 	readonly isDark: boolean;
-	readonly className: string | undefined;
+	readonly name: string;
 }) {
 	return (
-		<svg
+		<span
 			aria-hidden="true"
-			className={className}
-			focusable="false"
-			style={useTokens(look, own, isDark)}
-			viewBox="0 0 90 40"
+			className={`${styles.picture} ${styles.colors}`}
+			style={{
+				...useTokens(look, own, isDark),
+				borderInlineStartColor: RAIL[look === "pi" ? "pi" : "theme"],
+			}}
 		>
-			<rect fill={CANVAS} height="40" width="90" />
-			<rect fill={RAIL[look === "pi" ? "pi" : "theme"]} height="40" width="24" />
-			<g fill={INK}>
-				<rect height="3" opacity="0.8" rx="1.5" width="24" x="33" y="13" />
-				<rect height="3" opacity="0.35" rx="1.5" width="30" x="33" y="23" />
-			</g>
-			<circle cx="76" cy="20" fill={color("background-fill-primary")} r="5" />
-		</svg>
+			<span className={styles.accent} />
+			{name}
+		</span>
 	);
 }
 

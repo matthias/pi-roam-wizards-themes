@@ -78,7 +78,7 @@ it("colors the page and the apps in it with the theme a person picks, and again 
 		})()`,
 		);
 	const picture = (name: string) =>
-		`getComputedStyle(${radio("wizards.themes.look", name)}.parentElement.querySelector("svg")).getPropertyValue("--semantic-color-background-canvas")`;
+		`getComputedStyle(${radio("wizards.themes.look", name)}.parentElement.querySelector("span")).getPropertyValue("--semantic-color-background-canvas")`;
 	const blue = `${canvas} === "rgb(238, 245, 250)"`;
 	await once("the cards", `${radio("wizards.themes.look", "pi")} !== null`);
 	const painted = (hex: string) =>
