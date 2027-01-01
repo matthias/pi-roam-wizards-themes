@@ -7,12 +7,13 @@ import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { remember, useKnown } from "./kit/known.ts";
 import { Look, Own } from "./kit/look.ts";
-import { ThemeRows } from "./kit/places.ts";
+import { ThemeParts, ThemeRows } from "./kit/places.ts";
 import { useAskedDark } from "./kit/scheme.ts";
 import { BackgroundInstead, BackgroundRow } from "./menu.tsx";
 import { messages } from "./messages.ts";
 import { dressPage, REMEMBERED } from "./page-css.ts";
 import { hasGame, mayPlay, play, whenAsked } from "./play/play.ts";
+import { backgroundsPlugin } from "./plugin.ts";
 import {
 	Background,
 	CityChoice,
@@ -25,7 +26,7 @@ import {
 import { PageScene } from "./scene.tsx";
 import { dressFields } from "./seasons/field.ts";
 import { DRESS_OF } from "./seasons/match.ts";
-import { BackgroundsSection } from "./settings.tsx";
+import { BackgroundsPart, BackgroundsSection } from "./settings.tsx";
 import { type Chosen, type Scenery, sceneryOf, sheetOf } from "./sheet.ts";
 
 export default defineFacet((_host, self) => {
@@ -38,6 +39,7 @@ export default defineFacet((_host, self) => {
 		icon: ImageIcon,
 		component: BackgroundsSection,
 	});
+	self.contribute(ThemeParts, [{ part: backgroundsPlugin.id("backgrounds"), order: 10, component: BackgroundsPart }]);
 	self.contribute(ThemeRows, [
 		{ piece: "background", order: 20, component: BackgroundRow, instead: BackgroundInstead },
 	]);

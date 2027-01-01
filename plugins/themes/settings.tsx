@@ -1,15 +1,17 @@
-// The section of a person's settings for the themes: every theme as a small picture of the page in it, the colors of
-// their own, Pi Roam's own light and dark, the style and the font.
+// The section of a person's settings for the themes: the styles and the colors as small pictures of the page, light
+// and dark, what other plugins here add, and the font.
 
-import { ErrorLine, ShapesIcon, useMessages } from "@earendil-works/pi-roam/v1/web";
+import { ErrorLine, KeyboardArrowDownIcon, useMessages, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import { Theme as Scheme } from "@earendil-works/pi-roam/v1/web/chrome";
-import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
+import { type PreferenceSectionProps, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
+import { useId, useState } from "react";
 import { facesOf, useFontName } from "./font-choice.tsx";
-import { FONT_NAMES, FONTS, type FontName, SIZES } from "./fonts.ts";
-import { ALargeSmall, Contrast } from "./icons.tsx";
+import { AS_TALL, FONT_NAMES, type FontName, SIZES } from "./fonts.ts";
+import { ALargeSmall, Contrast, TypeIcon } from "./icons.tsx";
 import { Choices } from "./kit/choices.tsx";
 import { ColorField } from "./kit/color-field.tsx";
 import { CHOICES, Look, lookOf, Own, STYLES, Style, type StyleChoice } from "./kit/look.ts";
+import { ThemeParts } from "./kit/places.ts";
 import { Preview } from "./kit/preview.tsx";
 import { useAskedDark } from "./kit/scheme.ts";
 import styles from "./kit/settings.module.css";
@@ -18,16 +20,32 @@ import { useColorWords } from "./menu.tsx";
 import { messages } from "./messages.ts";
 import { FontChoice, FontSize, SCHEMES } from "./preference.ts";
 
-export function ThemesSection() {
+export function ThemesSection(props: PreferenceSectionProps) {
 	const { t } = useMessages(messages);
 	const [look] = usePreference(Look);
 	const [style] = usePreference(Style);
 	const [own, setOwn, problem] = useSlowPreference(Own);
 	const isDark = useAskedDark();
 	const words = useColorWords();
-	const nameOf = useFontName();
 	return (
 		<div className={styles.section}>
+			<Choices
+				label={(value) => t(value)}
+				layout="three"
+				options={STYLES}
+				picture={(value) => (
+					<Preview
+						className={styles.picture}
+						isDark={isDark}
+						letters={facesOf("style", value).heading}
+						look={look}
+						own={own}
+						style={value}
+					/>
+				)}
+				preference={Style}
+				title={t("style")}
+			/>
 			<Choices
 				label={(value) => t(value)}
 				options={CHOICES}
@@ -80,23 +98,12 @@ export function ThemesSection() {
 				preference={Scheme}
 				title={t("scheme")}
 			/>
-			<Choices
-				icon={<ShapesIcon />}
-				label={(value) => t(value)}
-				options={STYLES}
-				preference={Style}
-				title={t("style")}
-			/>
-			<div className={styles.apart}>
-				<Choices
-					label={nameOf}
-					layout="wide"
-					options={FONT_NAMES}
-					picture={(value) => <Sample font={value} name={nameOf(value)} style={style} />}
-					preference={FontChoice}
-					title={t("font")}
-				/>
-			</div>
+			{useRegistry(ThemeParts)?.map(({ part, component: Part }) => (
+				<div className={styles.apart} key={part}>
+					<Part {...props} />
+				</div>
+			))}
+			<FontField style={style} />
 			<Choices
 				icon={<ALargeSmall aria-hidden="true" size={20} strokeWidth={1.75} />}
 				label={(value) => `${value} %`}
@@ -108,27 +115,60 @@ export function ThemesSection() {
 	);
 }
 
-/** The font's name written in it, and what kind it is. */
-function Sample({
-	font,
-	name,
-	style,
-}: {
-	readonly font: FontName;
-	readonly name: string;
-	readonly style: StyleChoice;
-}) {
+/** The font in use, which opens all of them. */
+function FontField({ style }: { readonly style: StyleChoice }) {
 	const { t } = useMessages(messages);
-	const { text, heading } = facesOf(font, style);
-	const category = font === "style" ? undefined : FONTS[font].category;
+	const [font] = usePreference(FontChoice);
+	const [isOpen, setOpen] = useState(false);
+	const nameOf = useFontName();
+	const id = useId();
 	return (
-		<span className={styles.sample}>
-			<span className={styles.sampleName} style={{ fontFamily: heading }}>
-				{name}
-			</span>
-			<span className={styles.sampleText} style={{ fontFamily: text }}>
-				Aa Bb 123 {category === undefined || category === "system" ? "" : t(category)}
-			</span>
+		<div className={styles.row}>
+			<div className={styles.title} id={id}>
+				<TypeIcon aria-hidden="true" size={20} strokeWidth={1.75} />
+				{t("font")}
+			</div>
+			<button
+				aria-expanded={isOpen}
+				aria-labelledby={`${id} ${id}-name`}
+				className={styles.chosen}
+				data-wizards-open="font"
+				onClick={() => setOpen(!isOpen)}
+				type="button"
+			>
+				<Letters font={font} style={style} />
+				<span className={styles.sampleName} id={`${id}-name`}>
+					{nameOf(font)}
+				</span>
+				<KeyboardArrowDownIcon />
+			</button>
+			{isOpen ? (
+				<Choices
+					label={nameOf}
+					layout="tiles"
+					options={FONT_NAMES}
+					picture={(value) => (
+						<span className={styles.sample}>
+							<Letters font={value} style={style} />
+							<span className={styles.sampleName}>{nameOf(value)}</span>
+						</span>
+					)}
+					preference={FontChoice}
+					title={t("font")}
+				/>
+			) : null}
+		</div>
+	);
+}
+
+function Letters({ font, style }: { readonly font: FontName; readonly style: StyleChoice }) {
+	return (
+		<span
+			aria-hidden="true"
+			className={styles.letters}
+			style={{ fontFamily: facesOf(font, style).heading, fontSizeAdjust: AS_TALL }}
+		>
+			Aa
 		</span>
 	);
 }

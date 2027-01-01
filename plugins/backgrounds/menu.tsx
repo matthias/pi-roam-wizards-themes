@@ -5,11 +5,12 @@ import { MeModalRoute } from "@earendil-works/pi-roam/v1/web/chrome";
 import { openModalRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { usePlaceName } from "./city/city-fields.tsx";
+import { THEMES_PAGE } from "./kit/places.ts";
 import { Instead, Opening } from "./kit/popup.tsx";
 import { useAskedDark } from "./kit/scheme.ts";
 import styles from "./kit/settings.module.css";
 import { messages } from "./messages.ts";
-import { Background, CityChoice, MAKE, SECTION } from "./preference.ts";
+import { Background, CityChoice, MAKE, PLACE } from "./preference.ts";
 import { BackgroundChoice, useBackgroundName } from "./settings.tsx";
 
 type Leave = { readonly onLeave: () => void };
@@ -20,14 +21,14 @@ function Content({ onLeave }: Leave) {
 	const [background] = usePreference(Background);
 	const [city] = usePreference(CityChoice);
 	const nameOfPlace = usePlaceName();
-	const go = (...piece: string[]) => {
+	const go = (piece: string) => {
 		onLeave();
-		openModalRoute(MeModalRoute, [SECTION, ...piece]);
+		openModalRoute(MeModalRoute, [THEMES_PAGE, piece]);
 	};
 	return (
 		<BackgroundChoice isDark={isDark} layout="small">
 			{background === "city" ? (
-				<button className={styles.entry} data-wizards-pick="place" onClick={() => go()} type="button">
+				<button className={styles.entry} data-wizards-pick="place" onClick={() => go(PLACE)} type="button">
 					{t("place")}
 					<span className={styles.value}>{nameOfPlace(city)}</span>
 				</button>

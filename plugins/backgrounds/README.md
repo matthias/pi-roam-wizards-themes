@@ -1,6 +1,6 @@
 # Backgrounds
 
-Moving backgrounds for [Pi Roam](https://pi.dev/roam). Everyone picks their own in the settings, under Backgrounds. They take on the colors of the plugin Themes, if you have it.
+Moving backgrounds for [Pi Roam](https://pi.dev/roam). Everyone picks their own in the settings, under Backgrounds. With the plugin Themes they take on its colors, and the choice is on its page, under Themes.
 
 <table>
 <tr>
@@ -19,7 +19,7 @@ There are eight more, most of them quieter, and one for New Year, from 25 Decemb
 
 It works beside the [wizards apps](https://github.com/matthias/pi-roam-wizards-apps).
 
-With some of them the message field moves too: snow lies on it in the mountains, flowers grow on it under the sky. One switch in the settings, under **Backgrounds**, turns that off.
+With some of them the message field moves too: snow lies on it in the mountains, flowers grow on it under the sky. One switch in the same settings turns that off.
 
 ## Bored?
 

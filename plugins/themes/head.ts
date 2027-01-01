@@ -21,6 +21,9 @@ const block = (tokens: Tokens) =>
 		.map(([name, value]) => `--${name}:${value}`)
 		.join(";")}}`;
 
+/** Backgrounds has a page of its own in the settings for those without Themes. Here it is a part of the page of Themes. */
+const PAGE_CSS = `li:has(> [data-me-section="wizards-backgrounds"]){display:none}`;
+
 /** A theme with a ground shows it as the light and a deeper tone of it as the dark. */
 const css = `${themes
 	.map(({ name, sheets: [light, dark], scheme }) => {
@@ -29,7 +32,7 @@ const css = `${themes
 			? `${here}${block(light)}@media (prefers-color-scheme: dark){${here}:not([data-color-scheme="light"])${block(dark)}}${here}[data-color-scheme="dark"]${block(dark)}`
 			: `${here}${block(light)}${here}[${GROUND}="deep"]${block(dark)}`;
 	})
-	.join("")}${SHAPE_CSS}\n${FRAME_CSS}`;
+	.join("")}${SHAPE_CSS}\n${FRAME_CSS}\n${PAGE_CSS}`;
 
 const SHEETS = {
 	css,

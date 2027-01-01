@@ -48,8 +48,8 @@
 	grid-column: 1 / -1;
 }
 
-.onOff,
-.section .onOff {
+/* Twice, so it stays beside its title where the page is narrow. */
+.onOff.onOff {
 	grid-template-columns: minmax(0, 1fr) auto;
 }
 
@@ -122,14 +122,55 @@
 	block-size: 1rem;
 }
 
-.wide {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+.three {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tiles {
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+/* What is chosen, in a field that opens the tiles below it. */
+.chosen {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-medium);
+	inline-size: 100%;
+	padding: var(--semantic-dimension-space-padding-x-small) var(--semantic-dimension-space-padding-medium);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-large);
+	background: var(--semantic-color-background-surface);
+	color: var(--semantic-color-text-primary);
+	font: inherit;
+	text-align: start;
+	outline: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	cursor: pointer;
+}
+
+.chosen > svg {
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	color: var(--semantic-color-text-secondary);
+}
+
+.chosen[aria-expanded="true"] > svg {
+	rotate: 180deg;
+}
+
+.chosen:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+
+.letters {
+	font-size: 1.5rem;
+	line-height: 2rem;
 }
 
 .sample {
 	display: grid;
-	gap: 0.125rem;
-	padding: var(--semantic-dimension-space-padding-medium);
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-medium);
 	background: var(--semantic-color-background-surface);
 	color: var(--semantic-color-text-primary);
 	font-weight: 400;
@@ -138,22 +179,24 @@
 
 .sampleName {
 	overflow: hidden;
-	font-size: 1.125rem;
-	line-height: 1.5rem;
+	font-size: 0.8125rem;
+	line-height: 1.25rem;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-.sampleText {
-	color: var(--semantic-color-text-secondary);
-	font-size: 0.8125rem;
-	line-height: 1.25rem;
+.chosen .sampleName {
+	font-size: inherit;
+}
+
+.row > .gallery {
+	padding-block: var(--semantic-dimension-space-padding-small) 0;
 }
 
 .mark svg {
 	position: absolute;
-	inset-block-start: var(--semantic-dimension-space-padding-medium);
-	inset-inline-end: var(--semantic-dimension-space-padding-medium);
+	inset-block-start: var(--semantic-dimension-space-padding-small);
+	inset-inline-end: var(--semantic-dimension-space-padding-small);
 	inline-size: 1.25rem;
 	block-size: 1.25rem;
 }
@@ -162,6 +205,11 @@
 .apart > .gallery {
 	padding-block-start: var(--semantic-dimension-space-padding-large);
 	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+/* Where a link leads to on a page: clear of its edge. */
+.goal {
+	scroll-margin-block-start: var(--semantic-dimension-space-padding-medium);
 }
 
 .actions {
@@ -369,6 +417,12 @@
 	}
 }
 
+@media (hover: hover) {
+	.chosen:not(:focus-visible):hover {
+		outline-color: var(--semantic-color-border-primary);
+	}
+}
+
 @media (pointer: coarse) {
 	.part {
 		min-block-size: 2.75rem;
@@ -390,8 +444,9 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
-	.wide {
-		grid-template-columns: minmax(0, 1fr);
+	.cards.three {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--semantic-dimension-space-gap-small);
 	}
 
 	.row {

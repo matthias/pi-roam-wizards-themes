@@ -10,7 +10,7 @@ import { dressPage } from "./head.ts";
 import { useHostHeader } from "./host-header.ts";
 import { remember, useKnown } from "./kit/known.ts";
 import { ATTRIBUTE, Look, lookOf, Own, STYLE_ATTRIBUTE, Style } from "./kit/look.ts";
-import { inOrder, PersonRows, ThemeRows } from "./kit/places.ts";
+import { inOrder, PersonRows, ThemeParts, ThemeRows } from "./kit/places.ts";
 import { BarMenu, FontInstead, FontRow, PersonThemes, StyleInstead, StyleRow } from "./menu.tsx";
 import { messages } from "./messages.ts";
 import { themesPlugin } from "./plugin.ts";
@@ -28,6 +28,7 @@ import { type Chosen, PI_SIZE, sheetOf } from "./sheet.ts";
 
 export default defineFacet((host, self) => {
 	host.serve(ThemeRows, { compose: inOrder });
+	host.serve(ThemeParts, { compose: inOrder });
 	dressPage();
 	self.contribute(Translations, messages.translations);
 	self.contribute(ThemeRows, [

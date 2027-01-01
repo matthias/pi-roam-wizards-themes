@@ -286,8 +286,14 @@ it("sets the page into the frame, keeps the collapsed sidebar's icons, and has a
 	await go("all");
 	await once(
 		"the settings",
-		`document.querySelector('[role="dialog"] [data-preference-choice="wizards.themes.font"]') !== null && ${menu} === null`,
+		`document.querySelector('[role="dialog"] [data-wizards-open="font"]') !== null && ${menu} === null`,
 	);
+	const inSettings = (mark: string) => `document.querySelector('[role="dialog"] ${mark}')`;
+	await once(
+		"the backgrounds on the same page",
+		`${inSettings('[data-preference-choice="wizards.themes.background"]')} !== null`,
+	);
+	assert.equal(await js(`${inSettings('[data-me-section="wizards-backgrounds"]')}.offsetWidth`), 0, "and not twice");
 });
 
 it("dresses a page whose head did not, or did it as an older version", async () => {
@@ -380,6 +386,8 @@ it("wears a person's own colors, font, size and background, and all of it again 
 	const size = `Number.parseFloat(getComputedStyle(${root}).fontSize)`;
 	const before = await js<number>(size);
 	await pick("font-size", "125", `Math.abs(${size} - ${before * 1.25}) < 0.1`);
+	assert.equal(await js(`document.querySelector('[data-preference-choice="wizards.themes.font"]')`), null, "folded");
+	await press("data-wizards-open='font'");
 	await pick("font", "fira-mono", `getComputedStyle(document.body).fontFamily.includes("Fira Mono")`);
 	assert.equal(await js(`getComputedStyle(document.body).fontSizeAdjust`), "0.506", "letters as large as Pi's");
 	await once("its file", `document.fonts.check('16px "Fira Mono"')`);

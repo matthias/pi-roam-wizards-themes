@@ -84,3 +84,5 @@ export const MessageField = themesNames.preference<boolean>("message-field", {
 export const SECTION = "wizards-backgrounds";
 /** The place where a background is made: `?modal=pi.chrome.me/wizards-backgrounds/make`. */
 export const MAKE = "make";
+/** The piece that shows the backgrounds, further down on the page of Themes. */
+export const PLACE = "background";

@@ -114,7 +114,7 @@ All of it is in the settings too, under **Themes**.
 
 ## Goes with
 
-Backgrounds, Sidebar and Avatar were part of Themes until 0.1.8 and are plugins of their own now. Each works without the others. What you had chosen stays.
+Backgrounds, Sidebar and Avatar were part of Themes until 0.1.8 and are plugins of their own now. Each works without the others. The choice of backgrounds is still on the page of Themes. What you had chosen stays.
 
 ## License
 

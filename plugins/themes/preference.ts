@@ -4,6 +4,7 @@
 
 import { oneOf } from "@earendil-works/pi-roam/v1";
 import { FONT_NAMES, type FontName, type Size } from "./fonts.ts";
+import { THEMES_PAGE } from "./kit/places.ts";
 import { themesPlugin } from "./plugin.ts";
 
 export const FontChoice = themesPlugin.preference<FontName>("font", {
@@ -19,7 +20,7 @@ export const FontSize = themesPlugin.preference<Size>("font-size", {
 });
 
 /** The section of the settings, as in `?modal=pi.chrome.me/wizards-themes`. */
-export const SECTION = "wizards-themes";
+export const SECTION = THEMES_PAGE;
 
 export const REMEMBERED_STYLE = themesPlugin.id("remembered-style");
 

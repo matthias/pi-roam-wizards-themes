@@ -43,6 +43,7 @@ import {
 	MessageField,
 	OFF,
 	OwnBackgrounds,
+	PLACE,
 	readableBackgrounds,
 	ShowThrough,
 } from "./preference.ts";
@@ -116,11 +117,28 @@ export function BackgroundChoice({
 }
 
 /** The section of a person's settings for the background, and for what goes with it on the message field. */
-export function BackgroundsSection({ piece, onPiece }: PreferenceSectionProps) {
-	const { t } = useMessages(messages);
-	const isDark = useAskedDark();
+export function BackgroundsSection(props: PreferenceSectionProps) {
 	return (
 		<div className={styles.section}>
+			<BackgroundsPart {...props} />
+		</div>
+	);
+}
+
+/** The same on the page of Themes. */
+export function BackgroundsPart({ piece, onPiece }: PreferenceSectionProps) {
+	const { t } = useMessages(messages);
+	const isDark = useAskedDark();
+	const place = useRef<HTMLDivElement>(null);
+	const arrive = useEffectEvent(() => {
+		place.current?.scrollIntoView({ block: "start" });
+		onPiece([], "replace");
+	});
+	useEffect(() => {
+		if (piece[0] === PLACE) arrive();
+	}, [piece]);
+	return (
+		<div className={styles.goal} ref={place}>
 			<BackgroundMaking isAsked={piece[0] === MAKE} isDark={isDark} onAnswered={() => onPiece([], "replace")} />
 			<OnOff icon={<EditIcon />} preference={MessageField} title={t("messageField")}>
 				<span className={styles.note}>{t("messageFieldWhat")}</span>

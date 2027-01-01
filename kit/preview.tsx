@@ -16,12 +16,15 @@ export function Preview({
 	style,
 	isDark,
 	className,
+	letters,
 }: {
 	readonly look: Choice;
 	readonly own: OwnColors;
 	readonly style: StyleChoice;
 	readonly isDark: boolean;
 	readonly className: string | undefined;
+	/** The font of a heading written out, in place of a line for it. */
+	readonly letters?: string | undefined;
 }) {
 	const tokens = useMemo(() => {
 		const sheet = lookOf(look, own).sheets[isDark ? 1 : 0];
@@ -74,7 +77,13 @@ export function Preview({
 			/>
 			<g fill={INK}>
 				<rect height="3" opacity="0.6" rx="1.5" width="36" x="123" y="18.5" />
-				<rect height="4" opacity="0.8" rx="2" width="50" x="60" y="37" />
+				{letters === undefined ? (
+					<rect height="4" opacity="0.8" rx="2" width="50" x="60" y="37" />
+				) : (
+					<text style={{ fontFamily: letters, fontSize: 17, fontWeight: 500 }} x="60" y="42">
+						Aa
+					</text>
+				)}
 				<rect height="3" opacity="0.35" rx="1.5" width="94" x="60" y="48" />
 				<rect height="3" opacity="0.35" rx="1.5" width="80" x="60" y="56" />
 				<rect height="3" opacity="0.35" rx="1.5" width="46" x="60" y="64" />

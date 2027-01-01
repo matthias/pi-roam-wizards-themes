@@ -6,6 +6,10 @@
 
 - Themes has colors, styles and fonts only. Backgrounds, Sidebar (your menu at the top and the groups) and Avatar are plugins of their own: install the ones you want. What you had chosen stays.
 
+### Changed
+
+- In the settings, the style comes first, with a picture of each. The fonts take one row, which opens all of them.
+
 ## [0.1.8] - 2026-12-31
 
 ### New

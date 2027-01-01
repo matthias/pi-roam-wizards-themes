@@ -15,9 +15,9 @@ type Look<Value> = {
 	readonly label: (value: Value) => ReactNode;
 	/** With one the options are cards. */
 	readonly picture?: (value: Value) => ReactNode;
-	/** `wide`: cards two in a row, whose pictures say their names themselves. In a menu, without the title: `dots` and
-	 * `small`, as many cards in a row as fit; `list`, a row for each. `icons`: the parts of a bar as icons, by `mark`. */
-	readonly layout?: "wide" | "dots" | "small" | "list" | "icons";
+	/** `three`: cards three in a row. `tiles`: small ones without the title, whose pictures say their names themselves. In a
+	 * menu, without the title: `dots` and `small`, as many cards in a row as fit; `list`, a row for each. `icons`: the parts of a bar as icons, by `mark`. */
+	readonly layout?: "three" | "tiles" | "dots" | "small" | "list" | "icons";
 	readonly mark?: (value: Value) => ReactNode;
 	/** A press on the one that is chosen, or a click on another. */
 	readonly onPress?: (value: Value) => void;
@@ -65,9 +65,9 @@ export function Options<Value extends string | number>({
 }) {
 	const id = useId();
 	const isList = layout === "list";
-	const isBare = isList || layout === "dots" || layout === "small";
+	const isBare = isList || layout === "tiles" || layout === "dots" || layout === "small";
 	/** Names that are not written beside their option. */
-	const isUnnamed = layout !== undefined && !isList;
+	const isUnnamed = layout !== undefined && layout !== "three" && !isList;
 	const cards = layout ? `${styles.cards} ${styles[layout]}` : styles.cards;
 	return (
 		<div
@@ -86,7 +86,7 @@ export function Options<Value extends string | number>({
 					<label
 						className={isList ? styles.line : picture ? styles.card : styles.part}
 						key={value}
-						title={isUnnamed && layout !== "wide" ? String(label(value)) : undefined}
+						title={isUnnamed && layout !== "tiles" ? String(label(value)) : undefined}
 					>
 						<input
 							aria-label={isUnnamed ? String(label(value)) : undefined}
@@ -102,9 +102,9 @@ export function Options<Value extends string | number>({
 							value={value}
 						/>
 						{picture?.(value) ?? mark?.(value)}
-						{isUnnamed && layout !== "wide" ? null : (
-							<span className={isList ? styles.value : layout ? styles.mark : styles.name}>
-								{layout === "wide" ? null : label(value)}
+						{isUnnamed && layout !== "tiles" ? null : (
+							<span className={isList ? styles.value : isUnnamed ? styles.mark : styles.name}>
+								{isUnnamed ? null : label(value)}
 								{picture && value === chosen ? <CheckIcon /> : null}
 							</span>
 						)}

@@ -2,6 +2,7 @@
 // something there without needing it: where the owner isn't installed, nothing is drawn.
 
 import { plugin } from "@earendil-works/pi-roam/v1";
+import type { PreferenceSectionProps } from "@earendil-works/pi-roam/v1/web/preferences";
 import type { ComponentType } from "react";
 
 /** A row in the menu of Themes that opens a choice. */
@@ -14,6 +15,19 @@ export type ThemeRow = {
 	readonly instead: ComponentType<{ readonly onLeave: () => void; readonly onBack: () => void }>;
 };
 export const ThemeRows = plugin("wizards.themes").registry<readonly ThemeRow[], readonly ThemeRow[]>("menu-rows", {
+	version: 1,
+});
+
+/** The page of Themes in a person's settings, as its address names it. */
+export const THEMES_PAGE = "wizards-themes";
+
+/** A part of that page, between the colors and the font. */
+export type ThemePart = {
+	readonly part: string;
+	readonly order: number;
+	readonly component: ComponentType<PreferenceSectionProps>;
+};
+export const ThemeParts = plugin("wizards.themes").registry<readonly ThemePart[], readonly ThemePart[]>("page-parts", {
 	version: 1,
 });
 
