@@ -8,7 +8,7 @@
 
 ### Changed
 
-- The settings fit on one page, in three groups: look, background, text. The style comes first, with a picture of each. Backgrounds and fonts show what you chose and open with a click.
+- The settings fit on one page. The style comes first, with a picture of each. Backgrounds and fonts show what you chose and open with a click, the font size too.
 
 ## [0.1.8] - 2026-12-31
 

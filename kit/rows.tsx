@@ -1,21 +1,8 @@
-// The parts a page of settings is made of, as Pi Roam's own: groups of rows under a small heading, and a row that says
-// what is chosen and opens all there is to choose from.
+// A row of the settings that says what is chosen, as Pi Roam's own do, and opens all there is to choose from.
 
 import { KeyboardArrowDownIcon } from "@earendil-works/pi-roam/v1/web";
 import { type ReactNode, useId, useState } from "react";
 import styles from "./settings.module.css";
-
-export function Group({ title, children }: { readonly title: string; readonly children: ReactNode }) {
-	const id = useId();
-	return (
-		<section aria-labelledby={id} className={styles.group}>
-			<h3 className={styles.heading} id={id}>
-				{title}
-			</h3>
-			{children}
-		</section>
-	);
-}
 
 export function Fold({
 	piece,

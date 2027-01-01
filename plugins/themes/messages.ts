@@ -4,8 +4,6 @@ import { themesPlugin } from "./plugin.ts";
 
 export const messages = themesPlugin.messages({
 	en: {
-		look: "Look",
-		text: "Text",
 		colors: "Colors",
 		themes: "Themes",
 		style: "Style",
@@ -38,11 +36,11 @@ export const messages = themesPlugin.messages({
 		fontStyle: "As the style",
 		fontSystem: "System",
 		fontSize: "Font size",
+		headline: "Headline",
+		normalText: "Normal text",
 		all: "All theme settings",
 	},
 	de: {
-		look: "Aussehen",
-		text: "Text",
 		colors: "Farben",
 		themes: "Themes",
 		style: "Stil",
@@ -75,6 +73,8 @@ export const messages = themesPlugin.messages({
 		fontStyle: "Wie der Stil",
 		fontSystem: "System",
 		fontSize: "Schriftgröße",
+		headline: "Überschrift",
+		normalText: "Normaler Text",
 		all: "Alle Theme-Einstellungen",
 	},
 });

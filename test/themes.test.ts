@@ -382,9 +382,9 @@ it("wears a person's own colors, font, size and background, and all of it again 
 
 	const size = `Number.parseFloat(getComputedStyle(${root}).fontSize)`;
 	const before = await js<number>(size);
-	await pick("font-size", "125", `Math.abs(${size} - ${before * 1.25}) < 0.1`);
 	assert.equal(await js(`document.querySelector('[data-preference-choice="wizards.themes.font"]')`), null, "folded");
 	await press("data-wizards-open='font'");
+	await pick("font-size", "125", `Math.abs(${size} - ${before * 1.25}) < 0.1`);
 	await pick("font", "fira-mono", `getComputedStyle(document.body).fontFamily.includes("Fira Mono")`);
 	assert.equal(await js(`getComputedStyle(document.body).fontSizeAdjust`), "0.506", "letters as large as Pi's");
 	await once("its file", `document.fonts.check('16px "Fira Mono"')`);

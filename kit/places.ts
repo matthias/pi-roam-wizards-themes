@@ -21,7 +21,7 @@ export const ThemeRows = plugin("wizards.themes").registry<readonly ThemeRow[], 
 /** The page of Themes in a person's settings, as its address names it. */
 export const THEMES_PAGE = "wizards-themes";
 
-/** A part of that page, between the colors and the font. */
+/** Rows on that page, below the colors. */
 export type ThemePart = {
 	readonly part: string;
 	readonly order: number;

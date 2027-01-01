@@ -11,7 +11,7 @@ import { ColorField } from "./kit/color-field.tsx";
 import { CHOICES, Look, lookOf, Own, STYLES, Style, type StyleChoice } from "./kit/look.ts";
 import { ThemeParts } from "./kit/places.ts";
 import { Preview, Swatch } from "./kit/preview.tsx";
-import { Fold, Group } from "./kit/rows.tsx";
+import { Fold } from "./kit/rows.tsx";
 import { useAskedDark } from "./kit/scheme.ts";
 import styles from "./kit/settings.module.css";
 import { useSlowPreference } from "./kit/slow-set.ts";
@@ -28,113 +28,112 @@ export function ThemesSection(props: PreferenceSectionProps) {
 	const words = useColorWords();
 	return (
 		<div className={styles.section}>
-			<Group title={t("look")}>
-				<Choices
-					label={(value) => t(value)}
-					layout="three"
-					options={STYLES}
-					picture={(value) => (
-						<Preview
-							className={styles.picture}
-							isDark={isDark}
-							letters={facesOf("style", value).heading}
-							look={look}
-							own={own}
-							style={value}
+			<Choices
+				label={(value) => t(value)}
+				layout="three"
+				options={STYLES}
+				picture={(value) => (
+					<Preview
+						className={styles.picture}
+						isDark={isDark}
+						letters={facesOf("style", value).heading}
+						look={look}
+						own={own}
+						style={value}
+					/>
+				)}
+				preference={Style}
+				title={t("style")}
+			/>
+			<Choices label={(value) => t(value)} options={SCHEMES} preference={Scheme} title={t("scheme")} />
+			<Choices
+				label={(value) => t(value)}
+				layout="five"
+				options={CHOICES}
+				picture={(value) => <Swatch className={styles.picture} isDark={isDark} look={value} own={own} />}
+				preference={Look}
+				title={t("colors")}
+			>
+				{look === "own" ? (
+					<div className={styles.fields}>
+						<ColorField
+							label={t("mainColor")}
+							onChange={(main) => setOwn({ ...own, main })}
+							value={own.main}
+							words={words}
 						/>
-					)}
-					preference={Style}
-					title={t("style")}
-				/>
-				<Choices label={(value) => t(value)} options={SCHEMES} preference={Scheme} title={t("scheme")} />
-				<Choices
-					label={(value) => t(value)}
-					layout="five"
-					options={CHOICES}
-					picture={(value) => <Swatch className={styles.picture} isDark={isDark} look={value} own={own} />}
-					preference={Look}
-					title={t("colors")}
-				>
-					{look === "own" ? (
-						<div className={styles.fields}>
-							<ColorField
-								label={t("mainColor")}
-								onChange={(main) => setOwn({ ...own, main })}
-								value={own.main}
-								words={words}
-							/>
-							<ColorField
-								fallback={{
-									color: lookOf("own", { ...own, ground: "" }).sheets[isDark ? 1 : 0][
-										"semantic-color-background-canvas"
-									]!,
-									text: t("groundNone"),
-								}}
-								label={t("groundColor")}
-								onChange={(ground) => setOwn({ ...own, ground })}
-								value={own.ground}
-								words={words}
-							/>
-							<ColorField
-								fallback={{
-									color: lookOf("own", { ...own, text: "" }).sheets[isDark ? 1 : 0][
-										"semantic-color-text-primary"
-									]!,
-									text: t("textNone"),
-								}}
-								label={t("textColor")}
-								onChange={(text) => setOwn({ ...own, text })}
-								value={own.text}
-								words={words}
-							/>
-							<ErrorLine text={problem} />
-						</div>
-					) : null}
-				</Choices>
-			</Group>
+						<ColorField
+							fallback={{
+								color: lookOf("own", { ...own, ground: "" }).sheets[isDark ? 1 : 0][
+									"semantic-color-background-canvas"
+								]!,
+								text: t("groundNone"),
+							}}
+							label={t("groundColor")}
+							onChange={(ground) => setOwn({ ...own, ground })}
+							value={own.ground}
+							words={words}
+						/>
+						<ColorField
+							fallback={{
+								color: lookOf("own", { ...own, text: "" }).sheets[isDark ? 1 : 0][
+									"semantic-color-text-primary"
+								]!,
+								text: t("textNone"),
+							}}
+							label={t("textColor")}
+							onChange={(text) => setOwn({ ...own, text })}
+							value={own.text}
+							words={words}
+						/>
+						<ErrorLine text={problem} />
+					</div>
+				) : null}
+			</Choices>
 			{useRegistry(ThemeParts)?.map(({ part, component: Part }) => (
 				<Part key={part} {...props} />
 			))}
-			<Group title={t("text")}>
-				<FontField style={style} />
-				<Choices label={(value) => `${value} %`} options={SIZES} preference={FontSize} title={t("fontSize")} />
-			</Group>
+			<FontField style={style} />
 		</div>
 	);
 }
 
-/** The font in use, which opens all of them. */
+/** The font in use, which opens all of them and the size. */
 function FontField({ style }: { readonly style: StyleChoice }) {
 	const { t } = useMessages(messages);
 	const [font] = usePreference(FontChoice);
+	const [size] = usePreference(FontSize);
 	const nameOf = useFontName();
 	return (
-		<Fold piece="font" picture={<Letters font={font} style={style} />} title={t("font")} value={nameOf(font)}>
+		<Fold
+			piece="font"
+			picture={<Sample font={font} style={style} />}
+			title={t("font")}
+			value={size === 100 ? nameOf(font) : `${nameOf(font)}, ${size} %`}
+		>
 			<Choices
 				label={nameOf}
-				layout="tiles"
+				layout="four"
 				options={FONT_NAMES}
-				picture={(value) => (
-					<span className={styles.sample}>
-						<Letters font={value} style={style} />
-						<span className={styles.sampleName}>{nameOf(value)}</span>
-					</span>
-				)}
+				picture={(value) => <Sample font={value} style={style} />}
 				preference={FontChoice}
 				title={t("font")}
 			/>
+			<Choices label={(value) => `${value} %`} options={SIZES} preference={FontSize} title={t("fontSize")} />
 		</Fold>
 	);
 }
 
-function Letters({ font, style }: { readonly font: FontName; readonly style: StyleChoice }) {
+/** A headline and text in the font. */
+function Sample({ font, style }: { readonly font: FontName; readonly style: StyleChoice }) {
+	const { t } = useMessages(messages);
+	const { text, heading } = facesOf(font, style);
 	return (
-		<span
-			aria-hidden="true"
-			className={styles.letters}
-			style={{ fontFamily: facesOf(font, style).heading, fontSizeAdjust: AS_TALL }}
-		>
-			Aa
+		<span aria-hidden="true" className={styles.sample} style={{ fontFamily: text, fontSizeAdjust: AS_TALL }}>
+			<span className={styles.sampleHead} style={{ fontFamily: heading }}>
+				{t("headline")}
+			</span>
+			<span>{t("normalText")}</span>
 		</span>
 	);
 }

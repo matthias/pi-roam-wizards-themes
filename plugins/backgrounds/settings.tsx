@@ -31,7 +31,7 @@ import { Choices, OnOff, Options } from "./kit/choices.tsx";
 import { ColorField, type ColorWords } from "./kit/color-field.tsx";
 import { Look, Own, STYLE_ATTRIBUTE, type StyleChoice, wholeLook } from "./kit/look.ts";
 import { Preview } from "./kit/preview.tsx";
-import { Fold, Group } from "./kit/rows.tsx";
+import { Fold } from "./kit/rows.tsx";
 import { useAskedDark } from "./kit/scheme.ts";
 import styles from "./kit/settings.module.css";
 import { useSlowPreference } from "./kit/slow-set.ts";
@@ -132,7 +132,6 @@ export function BackgroundsPart({
 	onPiece,
 	isOpenFirst = false,
 }: PreferenceSectionProps & { readonly isOpenFirst?: boolean }) {
-	const { t } = useMessages(messages);
 	const isDark = useAskedDark();
 	const place = useRef<HTMLDivElement>(null);
 	const arrive = useEffectEvent(() => {
@@ -144,14 +143,12 @@ export function BackgroundsPart({
 	}, [piece]);
 	return (
 		<div className={styles.goal} ref={place}>
-			<Group title={t("background")}>
-				<BackgroundMaking
-					isAsked={piece[0] === MAKE}
-					isDark={isDark}
-					isOpenFirst={isOpenFirst || piece.length > 0}
-					onAnswered={() => onPiece([], "replace")}
-				/>
-			</Group>
+			<BackgroundMaking
+				isAsked={piece[0] === MAKE}
+				isDark={isDark}
+				isOpenFirst={isOpenFirst || piece.length > 0}
+				onAnswered={() => onPiece([], "replace")}
+			/>
 		</div>
 	);
 }
@@ -179,6 +176,7 @@ function BackgroundMaking({
 	const [draft, setDraft] = useState<OwnBackground>();
 	const tokens = useMemo(() => wholeLook(look, colors, isDark), [look, colors, isDark]);
 	const nameOf = useBackgroundName();
+	const thumb = `${styles.picture} ${styles.thumb}`;
 	const settings = backgroundOf(chosen, own, city);
 	const mine = own.find(({ id }) => id === chosen);
 	const make = () => {
@@ -222,17 +220,14 @@ function BackgroundMaking({
 			<Fold
 				isOpenFirst={isOpenFirst}
 				picture={
-					settings && (
-						<Picture
-							across={SMALL}
-							className={`${styles.picture} ${styles.thumb}`}
-							settings={settings}
-							tokens={tokens}
-						/>
+					settings ? (
+						<Picture across={SMALL} className={thumb} settings={settings} tokens={tokens} />
+					) : (
+						<Preview className={thumb} isDark={isDark} look={look} own={colors} style={styleOfPage()} />
 					)
 				}
 				piece="background"
-				title={t("picture")}
+				title={t("background")}
 				value={nameOf(chosen)}
 			>
 				<BackgroundChoice isDark={isDark} layout="six">

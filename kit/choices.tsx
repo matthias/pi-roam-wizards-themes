@@ -8,8 +8,8 @@ import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { type ReactNode, useId } from "react";
 import styles from "./settings.module.css";
 
-type Columns = "three" | "five" | "six";
-const COLUMNS: readonly unknown[] = ["three", "five", "six"] satisfies Columns[];
+type Columns = "three" | "four" | "five" | "six";
+const COLUMNS: readonly unknown[] = ["three", "four", "five", "six"] satisfies Columns[];
 
 type Look<Value> = {
 	readonly title: string;
@@ -17,9 +17,8 @@ type Look<Value> = {
 	readonly label: (value: Value) => ReactNode;
 	/** With one the options are cards. */
 	readonly picture?: (value: Value) => ReactNode;
-	/** `three`, `five`: so many cards beside the title. `six`: below it, without it. `tiles`: small ones without the title, whose pictures say their names themselves. In a
-	 * menu, without the title: `dots` and `small`, as many cards in a row as fit; `list`, a row for each. `icons`: the parts of a bar as icons, by `mark`. */
-	readonly layout?: Columns | "tiles" | "dots" | "small" | "list" | "icons";
+	/** `three`, `five`: so many cards beside the title. `four`, `six`: without it. In a menu, without the title: `dots` and `small`, as many cards in a row as fit; `list`, a row for each. `icons`: the parts of a bar as icons, by `mark`. */
+	readonly layout?: Columns | "dots" | "small" | "list" | "icons";
 	readonly mark?: (value: Value) => ReactNode;
 	/** A press on the one that is chosen, or a click on another. */
 	readonly onPress?: (value: Value) => void;
@@ -66,7 +65,7 @@ export function Options<Value extends string | number>({
 }) {
 	const id = useId();
 	const isList = layout === "list";
-	const isBare = isList || layout === "six" || layout === "tiles" || layout === "dots" || layout === "small";
+	const isBare = isList || layout === "four" || layout === "six" || layout === "dots" || layout === "small";
 	/** Names that are not written beside their option. */
 	const isUnnamed = layout !== undefined && !COLUMNS.includes(layout) && !isList;
 	const isBeside = layout === "three" || layout === "five";
@@ -87,7 +86,7 @@ export function Options<Value extends string | number>({
 					<label
 						className={isList ? styles.line : picture ? styles.card : styles.part}
 						key={value}
-						title={isUnnamed && layout !== "tiles" ? String(label(value)) : undefined}
+						title={isUnnamed ? String(label(value)) : undefined}
 					>
 						<input
 							aria-label={isUnnamed ? String(label(value)) : undefined}
@@ -103,12 +102,7 @@ export function Options<Value extends string | number>({
 							value={value}
 						/>
 						{picture?.(value) ?? mark?.(value)}
-						{isUnnamed && layout !== "tiles" ? null : (
-							<span className={isList ? styles.value : isUnnamed ? styles.mark : styles.name}>
-								{isUnnamed ? null : label(value)}
-								{layout === "tiles" && value === chosen ? <CheckIcon /> : null}
-							</span>
-						)}
+						{isUnnamed ? null : <span className={isList ? styles.value : styles.name}>{label(value)}</span>}
 						{isList && value === chosen ? <CheckIcon /> : null}
 					</label>
 				))}
